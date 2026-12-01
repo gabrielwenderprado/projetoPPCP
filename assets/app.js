@@ -9,6 +9,86 @@ let obtentionType = 'all';
 let stockFilter = 'all';
 const THEME_STORAGE_KEY = 'pcm-dashboard-theme';
 const CHRISTMAS_THEME_STORAGE_KEY = 'pcm-christmas-theme-v1';
+const LOCAL_EXPLOSION_DB = 'pcm-dashboard-local-data';
+const LOCAL_EXPLOSION_STORE = 'snapshots';
+const LOCAL_EXPLOSION_KEY = 'explosao';
+let LOCAL_EXPLOSION_OVERRIDE_ACTIVE = false;
+
+function openLocalExplosionDatabase() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('Este navegador não permite guardar dados locais.'));
+    const request = window.indexedDB.open(LOCAL_EXPLOSION_DB, 1);
+    request.onupgradeneeded = () => {
+      const database = request.result;
+      if (!database.objectStoreNames.contains(LOCAL_EXPLOSION_STORE)) database.createObjectStore(LOCAL_EXPLOSION_STORE);
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Não foi possível abrir o armazenamento local.'));
+  });
+}
+
+function validateLocalExplosionData(payload) {
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('O ficheiro não contém um objecto JSON válido.');
+  if (!Array.isArray(payload.items) || payload.items.length === 0) throw new Error('Este JSON não tem a lista de materiais da Explosão.');
+  if (!payload.models || typeof payload.models !== 'object' || Array.isArray(payload.models)) throw new Error('Este JSON não tem o mapa de modelos da Explosão.');
+  const validItem = payload.items.some(item => item && typeof item === 'object' && String(item.code || '').trim() && Number.isFinite(Number(item.stock)));
+  if (!validItem) throw new Error('Não encontrei materiais com código e estoque numérico neste JSON.');
+  const validModel = Object.values(payload.models).some(components => Array.isArray(components));
+  if (!validModel) throw new Error('O mapa de modelos não tem estruturas compatíveis com a Explosão.');
+  return payload;
+}
+
+async function readLocalExplosionOverride() {
+  let database;
+  try {
+    database = await openLocalExplosionDatabase();
+    const value = await new Promise((resolve, reject) => {
+      const transaction = database.transaction(LOCAL_EXPLOSION_STORE, 'readonly');
+      const request = transaction.objectStore(LOCAL_EXPLOSION_STORE).get(LOCAL_EXPLOSION_KEY);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error || new Error('Falha ao ler a Explosão local.'));
+      transaction.onabort = () => reject(transaction.error || new Error('Leitura local interrompida.'));
+    });
+    if (!value?.payload) return null;
+    validateLocalExplosionData(value.payload);
+    return value;
+  } catch (error) {
+    console.warn('Não foi possível ler a Explosão guardada neste computador; será usada a base oficial.', error);
+    return null;
+  } finally {
+    if (database) database.close();
+  }
+}
+
+async function saveLocalExplosionOverride(record) {
+  const database = await openLocalExplosionDatabase();
+  try {
+    await new Promise((resolve, reject) => {
+      const transaction = database.transaction(LOCAL_EXPLOSION_STORE, 'readwrite');
+      transaction.objectStore(LOCAL_EXPLOSION_STORE).put(record, LOCAL_EXPLOSION_KEY);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error('Não foi possível guardar os dados locais.'));
+      transaction.onabort = () => reject(transaction.error || new Error('Gravação local interrompida.'));
+    });
+  } finally {
+    database.close();
+  }
+}
+
+async function removeLocalExplosionOverride() {
+  const database = await openLocalExplosionDatabase();
+  try {
+    await new Promise((resolve, reject) => {
+      const transaction = database.transaction(LOCAL_EXPLOSION_STORE, 'readwrite');
+      transaction.objectStore(LOCAL_EXPLOSION_STORE).delete(LOCAL_EXPLOSION_KEY);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error('Não foi possível repor a base oficial.'));
+      transaction.onabort = () => reject(transaction.error || new Error('Reposição da base interrompida.'));
+    });
+  } finally {
+    database.close();
+  }
+}
 
 // Aplica o tema escolhido e alterna automaticamente a imagem do cabeçalho via CSS.
 function applyTheme(theme) {
@@ -2872,8 +2952,8 @@ Obrigado!.`);
 // Lê o JSON local e inicia a primeira renderização do dashboard.
 async function load() {
   try {
-    const [dataResponse, historyResponse, consumablesResponse, planoResponse, annualPlanResponse, productionMapResponse, pinsResponse, cylindersResponse, cabinsResponse, sheetMetalResponse, programacaoResponse, calferResponse] = await Promise.all([
-      fetch('data/explosao.json'),
+    const [dataResponse, historyResponse, consumablesResponse, planoResponse, annualPlanResponse, productionMapResponse, pinsResponse, cylindersResponse, cabinsResponse, sheetMetalResponse, programacaoResponse, calferResponse, localExplosionOverride] = await Promise.all([
+      fetch('data/explosao.json').catch(() => null),
       fetch('data/historico-estoque.json'),
       fetch('data/consumiveis.json'),
       fetch('data/plano-mes.json'),
@@ -2884,9 +2964,17 @@ async function load() {
       fetch('data/cabines.json'),
       fetch('data/chaparias.json'),
       fetch('data/programacao-modelos.json'),
-      fetch('data/calfer.json')
+      fetch('data/calfer.json'),
+      readLocalExplosionOverride()
     ]);
-    DATA = await dataResponse.json();
+    if (localExplosionOverride?.payload) {
+      DATA = localExplosionOverride.payload;
+      LOCAL_EXPLOSION_OVERRIDE_ACTIVE = true;
+    } else {
+      if (!dataResponse?.ok) throw new Error('Base oficial indisponível e não existe Explosão local válida.');
+      DATA = await dataResponse.json();
+      LOCAL_EXPLOSION_OVERRIDE_ACTIVE = false;
+    }
     STOCK_HISTORY = historyResponse.ok ? await historyResponse.json() : { records: [] };
     CONSUMABLES = consumablesResponse.ok ? await consumablesResponse.json() : { items: [], months: [] };
     DATA.planMonth = planoResponse.ok ? await planoResponse.json() : { models: [], months: [] };
@@ -2906,11 +2994,97 @@ async function load() {
     CABINS.items = (CABINS.items || []).map(item => ({ ...item, unit: item.unit || 'UN' }));
     syncPlanMonthDemands();
     $('#source-file').textContent = DATA.sourceFile;
-    $('#updated-at').textContent = `Base carregada · ${DATA.generatedAt}`;
+    $('#updated-at').textContent = LOCAL_EXPLOSION_OVERRIDE_ACTIVE
+      ? `Explosão local neste navegador · ${localExplosionOverride.fileName || 'ficheiro importado'}`
+      : `Base carregada · ${DATA.generatedAt}`;
+    $('#restore-official-data').hidden = !LOCAL_EXPLOSION_OVERRIDE_ACTIVE;
     render();
   } catch (error) {
-    $('#app').innerHTML = '<div class="panel empty">Não foi possível carregar data/explosao.json. Abra a pasta com um servidor local, como a extensão Live Server do VS Code.</div>';
+    console.error('Falha ao carregar os dados do dashboard:', error);
+    $('#app').innerHTML = '<div class="panel empty">Não foi possível carregar os dados. Confirme a ligação e a disponibilidade de data/explosao.json.</div>';
   }
+}
+
+function bindLocalExplosionUpload() {
+  const input = $('#local-data-file');
+  const dropzone = $('#local-data-dropzone');
+  const restoreButton = $('#restore-official-data');
+  if (!input || !dropzone || !restoreButton) return;
+
+  const importFile = async file => {
+    if (!file) return;
+    try {
+      const extension = String(file.name || '').split('.').pop().toLowerCase();
+      let payload;
+      if (extension === 'json') {
+        payload = validateLocalExplosionData(JSON.parse(await file.text()));
+      } else if (extension === 'xlsx' || extension === 'xlsm') {
+        if (file.size > 60 * 1024 * 1024) throw new Error('O Excel excede o limite de 60 MB para conversão no navegador.');
+        dropzone.classList.add('is-loading');
+        dropzone.setAttribute('aria-busy', 'true');
+        input.disabled = true;
+        const copy = dropzone.querySelector('.local-data-upload-copy b');
+        if (copy) copy.textContent = 'A preparar Excel…';
+        payload = validateLocalExplosionData(await window.convertExplosionWorkbook(file, message => {
+          if (copy) copy.textContent = message;
+          dropzone.title = message;
+        }));
+      } else {
+        throw new Error('Seleccione um ficheiro .xlsm, .xlsx ou o JSON de Explosão.');
+      }
+      await saveLocalExplosionOverride({ payload, fileName: file.name, importedAt: new Date().toISOString() });
+      await load();
+      window.alert(extension === 'json'
+        ? 'Explosão aplicada apenas neste navegador. Para actualizar a base de todos, envie o ficheiro ao responsável do sistema.'
+        : 'Excel convertido e Explosão principal aplicada apenas neste navegador. Os snapshots auxiliares continuam na base oficial. Para actualizar a base de todos, envie o Excel ao responsável do sistema.');
+    } catch (error) {
+      console.error('Falha ao importar a Explosão:', error);
+      window.alert(`Não foi possível aplicar este ficheiro. ${error.message || 'Confirme que é um Excel ou JSON de Explosão válido.'}`);
+    } finally {
+      input.value = '';
+      input.disabled = false;
+      dropzone.classList.remove('is-loading');
+      dropzone.removeAttribute('aria-busy');
+      dropzone.title = 'Seleccione ou arraste um Excel (.xlsm/.xlsx) ou o JSON de Explosão';
+      const copy = dropzone.querySelector('.local-data-upload-copy');
+      if (copy) {
+        const heading = copy.querySelector('b');
+        const note = copy.querySelector('small');
+        if (heading) heading.textContent = 'Actualizar dados';
+        if (note) note.textContent = 'Excel / JSON · local';
+      }
+      dropzone.classList.remove('drag-over');
+    }
+  };
+
+  input.addEventListener('change', () => void importFile(input.files?.[0]));
+  ['dragenter', 'dragover'].forEach(eventName => dropzone.addEventListener(eventName, event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dropzone.classList.add('drag-over');
+  }));
+  ['dragleave', 'dragend'].forEach(eventName => dropzone.addEventListener(eventName, event => {
+    event.preventDefault();
+    event.stopPropagation();
+    dropzone.classList.remove('drag-over');
+  }));
+  dropzone.addEventListener('drop', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    void importFile(event.dataTransfer?.files?.[0]);
+  });
+  restoreButton.addEventListener('click', async () => {
+    restoreButton.disabled = true;
+    try {
+      await removeLocalExplosionOverride();
+      await load();
+    } catch (error) {
+      console.error('Falha ao repor a base oficial:', error);
+      window.alert(`Não foi possível repor a base oficial. ${error.message || ''}`);
+    } finally {
+      restoreButton.disabled = false;
+    }
+  });
 }
 
 document.querySelectorAll('.nav-item').forEach(button => button.onclick = () => {
@@ -2922,6 +3096,7 @@ document.querySelectorAll('.nav-item').forEach(button => button.onclick = () => 
 
 $('#mobile-menu').onclick = () => $('#sidebar').classList.toggle('open');
 $('#refresh-data').onclick = load;
+bindLocalExplosionUpload();
 $('#theme-toggle').onclick = () => {
   const nextTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
   try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (error) { /* mantém a sessão atual */ }

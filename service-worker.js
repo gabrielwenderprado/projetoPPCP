@@ -1,6 +1,6 @@
-const CACHE_NAME = 'dashboard-estoque-v24-niguri-pin-consumption-fix';
+const CACHE_NAME = 'dashboard-estoque-v26-excel-local-import';
 const APP_FILES = [
-  './', './index.html', './assets/app.js?v=20261126-performance-v26', './assets/styles.css',
+  './', './index.html', './assets/exceljs.min.js?v=4.4.0', './assets/explosion-import.js?v=20261201-excel-import-v1', './assets/app.js?v=20261201-local-explosion-v28', './assets/styles.css',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './data/explosao.json', './data/mapa-produtivo.json', './data/plano-mes.json', './data/programacao-modelos.json', './data/chaparias.json',
   './data/cabines.json', './data/pinos.json', './data/cilindros.json', './data/plano-anual.json',

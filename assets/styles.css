@@ -1974,6 +1974,35 @@ html, body { width:100%; max-width:100%; min-width:320px; overflow-x:hidden; }
   .release-week-summary { grid-template-columns:minmax(0,1fr); }
 }
 
+.local-data-upload { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:6px 11px; border:1px dashed #6e8eaa; border-radius:10px; background:rgba(255,255,255,.9); color:#183a5b; cursor:pointer; transition:background .15s ease,border-color .15s ease,transform .15s ease; }
+.local-data-upload:hover, .local-data-upload.drag-over { border-color:#1769a6; background:#e8f3fc; transform:translateY(-1px); }
+.local-data-upload.is-loading { border-style:solid; border-color:#1769a6; background:#e8f3fc; cursor:wait; }
+.local-data-upload.is-loading .local-data-upload-icon { animation:local-upload-pulse .9s ease-in-out infinite alternate; }
+@keyframes local-upload-pulse { to { opacity:.45; transform:translateY(-2px); } }
+.local-data-upload-icon { display:grid; place-items:center; width:25px; height:25px; flex:none; border-radius:7px; background:#1769a6; color:#fff; font-size:17px; font-weight:800; }
+.local-data-upload-copy { display:grid; gap:2px; line-height:1.15; }
+.local-data-upload-copy b { font-size:11px; }
+.local-data-upload-copy small { color:#61778d; font-size:9px; }
+.restore-official-data { min-height:34px; padding:6px 9px; border:1px solid #b9c9d8; border-radius:8px; background:#fff; color:#35536f; font-size:11px; font-weight:700; cursor:pointer; }
+.restore-official-data:hover { background:#f0f5fa; }
+.restore-official-data:disabled { opacity:.55; cursor:wait; }
+body.dark-theme .local-data-upload, body.dark-theme .restore-official-data { background:#122941; border-color:#46617a; color:#e4edf5; }
+body.dark-theme .local-data-upload.drag-over { background:#1a3b5d; border-color:#7bb8e8; }
+body.dark-theme .local-data-upload-copy small { color:#b4c4d3; }
+
+@media (max-width:760px) {
+  .local-data-upload { min-height:34px; gap:5px; padding:4px 7px; }
+  .local-data-upload-icon { width:22px; height:22px; font-size:15px; }
+  .local-data-upload-copy b { font-size:10px; }
+  .local-data-upload-copy { display:none; }
+  .restore-official-data { min-height:32px; padding:5px 7px; font-size:10px; }
+}
+
+@media (max-width:380px) {
+  .local-data-upload { gap:4px; padding:4px 6px; }
+  .local-data-upload-copy b { font-size:9px; }
+}
+
 body.dark-theme .release-mobile-card { background:#0d2035; border-color:#294763; }
 body.dark-theme .release-mobile-model, body.dark-theme .release-method-note { color:#9fb4ca; }
 body.dark-theme .release-mobile-block.critical-list { background:#3b2227; color:#ffb4aa; }

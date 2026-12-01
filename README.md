@@ -20,7 +20,9 @@ Para permitir acesso pela mesma rede Wi‑Fi, descubra o IPv4 do computador com 
 
 ## Como atualizar os dados da planilha
 
-O navegador não lê automaticamente uma planilha Excel local por motivos de segurança. Para atualizar os dados no Windows, arraste o novo ficheiro `.xlsm` sobre `atualizar-dados.bat`. O script chama o orquestrador completo e regrava `data/explosao.json`, `data/plano-mes.json`, `data/pinos.json`, `data/cilindros.json` e `data/historico-estoque.json`, validando o schema de cada ficheiro antes de terminar.
+No cabeçalho do dashboard, clique em **Actualizar dados** e seleccione um ficheiro `.xlsm` ou `.xlsx` para converter a Explosão no próprio navegador. Também continua a ser possível seleccionar o `explosao.json` já convertido. Em ambos os casos, o override fica apenas no IndexedDB deste navegador e não é enviado a um servidor. Este upload aplica o snapshot principal da Explosão; os snapshots auxiliares continuam iguais aos da base oficial, tal como no upload de JSON. Para actualizar os ficheiros oficiais e sincronizar todas as pessoas, use o processo abaixo.
+
+Para atualizar globalmente os dados no Windows, arraste o novo ficheiro `.xlsm` sobre `atualizar-dados.bat`. O orquestrador gera e valida os snapshots ligados à Explosão (`data/explosao.json`, `data/plano-mes.json`, `data/pinos.json`, `data/cilindros.json`, `data/cabines.json`, `data/historico-estoque.json`, `data/calfer.json`, `data/chaparias.json` e `data/programacao-modelos.json`) e, quando existe a aba `planoAnual`, também `data/plano-anual.json`. Consumíveis só são actualizados se houver uma aba `consumiveis` ou uma fonte separada; o Mapa Produtivo requer a respectiva planilha de planeamento.
 
 No Linux ou macOS, execute:
 

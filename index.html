@@ -146,6 +146,12 @@
             <span class="user-badge" id="current-user-label"></span>
             <span class="updated" id="updated-at">Atualizando...</span>
             <button class="christmas-toggle dashboard-christmas-toggle" id="dashboard-christmas-toggle" type="button" aria-label="Desativar tema natalino"><span aria-hidden="true">❄</span><span class="christmas-toggle-label">Natal ativado</span></button>
+            <label class="local-data-upload" id="local-data-dropzone" for="local-data-file" title="Seleccione ou arraste um Excel (.xlsm/.xlsx) ou o JSON de Explosão" aria-label="Actualizar dados apenas neste navegador: seleccionar ou arrastar um Excel ou o JSON de Explosão">
+              <input id="local-data-file" type="file" accept=".xlsm,.xlsx,.json,application/vnd.ms-excel,application/vnd.ms-excel.sheet.macroEnabled.12,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json" hidden />
+              <span class="local-data-upload-icon" aria-hidden="true">⇧</span>
+              <span class="local-data-upload-copy"><b>Actualizar dados</b><small>Excel / JSON · local</small></span>
+            </label>
+            <button class="restore-official-data" id="restore-official-data" type="button" hidden>Base oficial</button>
             <button class="theme-toggle" id="theme-toggle" type="button" title="Alternar tema" aria-label="Alternar tema"><span class="theme-toggle-icon">☾</span><span class="theme-toggle-label">Escuro</span></button>
             <button class="icon-button" id="refresh-data" title="Recarregar dados" aria-label="Recarregar dados">↻</button>
             <button class="logout-button" id="logout-button" type="button">Sair</button>
@@ -159,6 +165,7 @@
 
   <!-- Carrega a lógica de autenticação, dados, filtros e telas. -->
   <script src="assets/exceljs.min.js?v=4.4.0"></script>
-  <script src="assets/app.js?v=20261126-performance-v26"></script>
+  <script src="assets/explosion-import.js?v=20261201-excel-import-v1"></script>
+  <script src="assets/app.js?v=20261201-local-explosion-v28"></script>
 </body>
 </html>
