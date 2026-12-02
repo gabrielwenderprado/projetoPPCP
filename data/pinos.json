@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-01.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-02.12.2026.xlsm",
   "sourceSheet": "PinosAnual",
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "models": [
     "18LDDI",
     "15LDDI",
@@ -716,7 +716,7 @@
       "code": "02.02.01.0000085285",
       "description": "PINO ENGRENAGEM DE APOIO - AS",
       "unit": "UN",
-      "stock": 410,
+      "stock": 368,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -2822,7 +2822,7 @@
       "code": "02.02.01.0000083442",
       "description": "PINO ARTICULAÇAO BRAÇO INF. - AS",
       "unit": "UN",
-      "stock": 356,
+      "stock": 349,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -3407,7 +3407,7 @@
       "code": "01.02.07.0000000014",
       "description": "PINO QUEBRA DEDO 3/8\" X 1.3/4\"",
       "unit": "UN",
-      "stock": 1203,
+      "stock": 1196,
       "modelNeeds": {
         "18LDDI": 1,
         "13LDI": 1,
@@ -3758,7 +3758,7 @@
       "code": "02.02.01.0000078138",
       "description": "PINO ARTICULAÇÃO TORRE - AS",
       "unit": "UN",
-      "stock": 19,
+      "stock": 39,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -3875,7 +3875,7 @@
       "code": "02.02.01.0000082257",
       "description": "PINO FIX. CRUZETA EXTERNA - AS",
       "unit": "UN",
-      "stock": 93,
+      "stock": 77,
       "modelNeeds": {
         "18LDDI": 2,
         "15LDDI": 0,
@@ -3992,7 +3992,7 @@
       "code": "02.02.01.0000082263",
       "description": "PINO FIXAÇAO CILINDROS - AS",
       "unit": "UN",
-      "stock": 117,
+      "stock": 109,
       "modelNeeds": {
         "18LDDI": 2,
         "15LDDI": 0,
@@ -4109,7 +4109,7 @@
       "code": "02.02.01.0000083443",
       "description": "PINO FIX. CILINDRO BASE - AS",
       "unit": "UN",
-      "stock": 312,
+      "stock": 305,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4226,7 +4226,7 @@
       "code": "02.02.01.0000083444",
       "description": "PINO ARTICULAÇAO BASE - AS",
       "unit": "UN",
-      "stock": 446,
+      "stock": 439,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4811,7 +4811,7 @@
       "code": "02.03.01.0000080793",
       "description": "PINO FIXAÇÃO CESTO",
       "unit": "UN",
-      "stock": 44,
+      "stock": 50,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 1,
@@ -4928,7 +4928,7 @@
       "code": "02.03.01.0000083452",
       "description": "PINO FIXAÇAO CESTO",
       "unit": "UN",
-      "stock": 288,
+      "stock": 281,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -6917,7 +6917,7 @@
       "code": "02.02.01.0000087867",
       "description": "PINO FIX. CRUZETA INTERNA - AS",
       "unit": "UN",
-      "stock": 42,
+      "stock": 34,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7034,7 +7034,7 @@
       "code": "02.02.01.0000087868",
       "description": "PINO ARTIC. LANÇAS - AS",
       "unit": "UN",
-      "stock": 43,
+      "stock": 35,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7151,7 +7151,7 @@
       "code": "02.03.01.0000001729",
       "description": "PINO BOLA (PONTO DE ATERRAMENTO)",
       "unit": "UN",
-      "stock": 180,
+      "stock": 166,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -7268,7 +7268,7 @@
       "code": "02.03.01.0000085021",
       "description": "PINO FIXACAO CILINDRO NIVELAMENTO",
       "unit": "UN",
-      "stock": 20,
+      "stock": 13,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7385,7 +7385,7 @@
       "code": "02.03.01.0000085022",
       "description": "PINO FIXACAO CILINDRO NIVELAMENTO",
       "unit": "UN",
-      "stock": 20,
+      "stock": 13,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7502,7 +7502,7 @@
       "code": "02.03.01.0000085110",
       "description": "PINO SUPERIOR NIVELAMENTO",
       "unit": "UN",
-      "stock": 21,
+      "stock": 14,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 1,

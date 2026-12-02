@@ -1,13 +1,13 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-01.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-02.12.2026.xlsm",
   "sourceSheet": "Programacao",
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "columns": "AA:AF",
   "models": [
     {
       "name": "PED  12/2027",
       "column": 27,
-      "total": 1585585,
+      "total": 1587685,
       "days": [
         {
           "row": 6,
@@ -118,6 +118,10 @@
           "quantity": 700
         },
         {
+          "row": 720,
+          "quantity": 1700
+        },
+        {
           "row": 782,
           "quantity": 200
         },
@@ -184,6 +188,10 @@
         {
           "row": 3012,
           "quantity": 3000
+        },
+        {
+          "row": 3610,
+          "quantity": 200
         },
         {
           "row": 3857,
@@ -478,6 +486,10 @@
           "quantity": 500
         },
         {
+          "row": 6283,
+          "quantity": 200
+        },
+        {
           "row": 6295,
           "quantity": 700
         },
@@ -502,19 +514,15 @@
     {
       "name": "TOTAL PEDIDOS",
       "column": 28,
-      "total": 3874932.2,
+      "total": 3888721.2,
       "days": [
         {
           "row": 6,
-          "quantity": 60000
+          "quantity": 20000
         },
         {
           "row": 7,
           "quantity": 20
-        },
-        {
-          "row": 8,
-          "quantity": 600
         },
         {
           "row": 9,
@@ -530,7 +538,7 @@
         },
         {
           "row": 24,
-          "quantity": 10
+          "quantity": 40
         },
         {
           "row": 25,
@@ -542,23 +550,27 @@
         },
         {
           "row": 32,
-          "quantity": 50
+          "quantity": 122
         },
         {
           "row": 33,
-          "quantity": 136
+          "quantity": 336
         },
         {
           "row": 34,
-          "quantity": 136
+          "quantity": 346
         },
         {
           "row": 35,
-          "quantity": 112
+          "quantity": 536
         },
         {
           "row": 43,
           "quantity": 104
+        },
+        {
+          "row": 44,
+          "quantity": 16
         },
         {
           "row": 50,
@@ -601,6 +613,14 @@
           "quantity": 300
         },
         {
+          "row": 101,
+          "quantity": 12
+        },
+        {
+          "row": 105,
+          "quantity": 20
+        },
+        {
           "row": 123,
           "quantity": 50
         },
@@ -634,7 +654,7 @@
         },
         {
           "row": 145,
-          "quantity": 4
+          "quantity": 14
         },
         {
           "row": 146,
@@ -642,11 +662,11 @@
         },
         {
           "row": 147,
-          "quantity": 8
+          "quantity": 18
         },
         {
           "row": 148,
-          "quantity": 4
+          "quantity": 24
         },
         {
           "row": 149,
@@ -657,8 +677,12 @@
           "quantity": 1
         },
         {
+          "row": 153,
+          "quantity": 20
+        },
+        {
           "row": 154,
-          "quantity": 8
+          "quantity": 48
         },
         {
           "row": 155,
@@ -678,7 +702,7 @@
         },
         {
           "row": 159,
-          "quantity": 8
+          "quantity": 28
         },
         {
           "row": 160,
@@ -707,10 +731,6 @@
         {
           "row": 185,
           "quantity": 1000
-        },
-        {
-          "row": 189,
-          "quantity": 60
         },
         {
           "row": 194,
@@ -774,7 +794,7 @@
         },
         {
           "row": 219,
-          "quantity": 20
+          "quantity": 45
         },
         {
           "row": 220,
@@ -830,7 +850,11 @@
         },
         {
           "row": 327,
-          "quantity": 50
+          "quantity": 122
+        },
+        {
+          "row": 331,
+          "quantity": 8
         },
         {
           "row": 333,
@@ -859,6 +883,10 @@
         {
           "row": 350,
           "quantity": 1320
+        },
+        {
+          "row": 353,
+          "quantity": 20
         },
         {
           "row": 356,
@@ -894,11 +922,11 @@
         },
         {
           "row": 379,
-          "quantity": 69
+          "quantity": 59
         },
         {
           "row": 381,
-          "quantity": 440
+          "quantity": 560
         },
         {
           "row": 384,
@@ -1202,7 +1230,7 @@
         },
         {
           "row": 583,
-          "quantity": 12
+          "quantity": 44
         },
         {
           "row": 590,
@@ -1215,6 +1243,10 @@
         {
           "row": 608,
           "quantity": 3
+        },
+        {
+          "row": 609,
+          "quantity": 40
         },
         {
           "row": 616,
@@ -1233,8 +1265,12 @@
           "quantity": 3000
         },
         {
+          "row": 636,
+          "quantity": 6
+        },
+        {
           "row": 637,
-          "quantity": 2
+          "quantity": 4
         },
         {
           "row": 644,
@@ -1270,15 +1306,23 @@
         },
         {
           "row": 657,
-          "quantity": 56500
+          "quantity": 32500
         },
         {
           "row": 658,
           "quantity": 26000
         },
         {
+          "row": 659,
+          "quantity": 80
+        },
+        {
+          "row": 662,
+          "quantity": 40
+        },
+        {
           "row": 663,
-          "quantity": 18000
+          "quantity": 30200
         },
         {
           "row": 664,
@@ -1287,6 +1331,22 @@
         {
           "row": 665,
           "quantity": 36200
+        },
+        {
+          "row": 666,
+          "quantity": 20
+        },
+        {
+          "row": 667,
+          "quantity": 20
+        },
+        {
+          "row": 668,
+          "quantity": 40
+        },
+        {
+          "row": 669,
+          "quantity": 20
         },
         {
           "row": 670,
@@ -1329,10 +1389,6 @@
           "quantity": 2000
         },
         {
-          "row": 696,
-          "quantity": 100
-        },
-        {
           "row": 697,
           "quantity": 1000
         },
@@ -1342,7 +1398,7 @@
         },
         {
           "row": 700,
-          "quantity": 300
+          "quantity": 100
         },
         {
           "row": 702,
@@ -1354,11 +1410,15 @@
         },
         {
           "row": 720,
-          "quantity": 1600
+          "quantity": 3400
         },
         {
           "row": 722,
           "quantity": 2000
+        },
+        {
+          "row": 729,
+          "quantity": 1000
         },
         {
           "row": 730,
@@ -1371,10 +1431,6 @@
         {
           "row": 736,
           "quantity": 2500
-        },
-        {
-          "row": 737,
-          "quantity": 300
         },
         {
           "row": 738,
@@ -1418,7 +1474,7 @@
         },
         {
           "row": 763,
-          "quantity": 27
+          "quantity": 37
         },
         {
           "row": 768,
@@ -1437,8 +1493,12 @@
           "quantity": 500
         },
         {
+          "row": 790,
+          "quantity": 10
+        },
+        {
           "row": 791,
-          "quantity": 120
+          "quantity": 130
         },
         {
           "row": 794,
@@ -1505,6 +1565,18 @@
           "quantity": 100
         },
         {
+          "row": 833,
+          "quantity": 2000
+        },
+        {
+          "row": 835,
+          "quantity": 5000
+        },
+        {
+          "row": 837,
+          "quantity": 5000
+        },
+        {
           "row": 838,
           "quantity": 60000
         },
@@ -1517,12 +1589,16 @@
           "quantity": 15000
         },
         {
+          "row": 847,
+          "quantity": 1000
+        },
+        {
           "row": 848,
           "quantity": 2800
         },
         {
           "row": 849,
-          "quantity": 1200
+          "quantity": 800
         },
         {
           "row": 850,
@@ -1562,7 +1638,7 @@
         },
         {
           "row": 877,
-          "quantity": 24000
+          "quantity": 18000
         },
         {
           "row": 879,
@@ -1578,11 +1654,15 @@
         },
         {
           "row": 886,
-          "quantity": 8
+          "quantity": 28
         },
         {
           "row": 889,
-          "quantity": 8500
+          "quantity": 34500
+        },
+        {
+          "row": 890,
+          "quantity": 20
         },
         {
           "row": 891,
@@ -1598,7 +1678,7 @@
         },
         {
           "row": 898,
-          "quantity": 7000
+          "quantity": 10000
         },
         {
           "row": 899,
@@ -1611,6 +1691,10 @@
         {
           "row": 912,
           "quantity": 1200
+        },
+        {
+          "row": 913,
+          "quantity": 2200
         },
         {
           "row": 919,
@@ -1627,6 +1711,10 @@
         {
           "row": 925,
           "quantity": 4360
+        },
+        {
+          "row": 926,
+          "quantity": 500
         },
         {
           "row": 927,
@@ -1657,10 +1745,6 @@
           "quantity": 1600
         },
         {
-          "row": 948,
-          "quantity": 1000
-        },
-        {
           "row": 949,
           "quantity": 5000
         },
@@ -1674,7 +1758,7 @@
         },
         {
           "row": 955,
-          "quantity": 1200
+          "quantity": 2200
         },
         {
           "row": 956,
@@ -1693,10 +1777,6 @@
           "quantity": 40
         },
         {
-          "row": 965,
-          "quantity": 200
-        },
-        {
           "row": 973,
           "quantity": 1600
         },
@@ -1711,10 +1791,6 @@
         {
           "row": 1006,
           "quantity": 12000
-        },
-        {
-          "row": 1015,
-          "quantity": 60
         },
         {
           "row": 1019,
@@ -1738,7 +1814,7 @@
         },
         {
           "row": 1062,
-          "quantity": 400
+          "quantity": 600
         },
         {
           "row": 1082,
@@ -1777,6 +1853,14 @@
           "quantity": 2
         },
         {
+          "row": 1203,
+          "quantity": 40
+        },
+        {
+          "row": 1218,
+          "quantity": 20
+        },
+        {
           "row": 1229,
           "quantity": 30
         },
@@ -1795,6 +1879,10 @@
         {
           "row": 1259,
           "quantity": 50
+        },
+        {
+          "row": 1268,
+          "quantity": 25
         },
         {
           "row": 1276,
@@ -1857,20 +1945,12 @@
           "quantity": 50
         },
         {
-          "row": 1380,
-          "quantity": 800
-        },
-        {
-          "row": 1381,
-          "quantity": 50
-        },
-        {
           "row": 1384,
           "quantity": 10000
         },
         {
           "row": 1386,
-          "quantity": 350
+          "quantity": 1050
         },
         {
           "row": 1389,
@@ -1883,10 +1963,6 @@
         {
           "row": 1395,
           "quantity": 50
-        },
-        {
-          "row": 1405,
-          "quantity": 100
         },
         {
           "row": 1406,
@@ -1903,10 +1979,6 @@
         {
           "row": 1450,
           "quantity": 500
-        },
-        {
-          "row": 1456,
-          "quantity": 800
         },
         {
           "row": 1462,
@@ -1937,16 +2009,16 @@
           "quantity": 210
         },
         {
+          "row": 1508,
+          "quantity": 14
+        },
+        {
           "row": 1511,
           "quantity": 677
         },
         {
           "row": 1529,
           "quantity": 5
-        },
-        {
-          "row": 1578,
-          "quantity": 200
         },
         {
           "row": 1582,
@@ -1958,19 +2030,19 @@
         },
         {
           "row": 1589,
-          "quantity": 160
+          "quantity": 200
         },
         {
           "row": 1590,
-          "quantity": 240
+          "quantity": 280
         },
         {
           "row": 1591,
-          "quantity": 240
+          "quantity": 280
         },
         {
           "row": 1592,
-          "quantity": 57200
+          "quantity": 33200
         },
         {
           "row": 1610,
@@ -1982,7 +2054,7 @@
         },
         {
           "row": 1613,
-          "quantity": 356
+          "quantity": 196
         },
         {
           "row": 1620,
@@ -2002,7 +2074,7 @@
         },
         {
           "row": 1683,
-          "quantity": 50
+          "quantity": 122
         },
         {
           "row": 1692,
@@ -2010,19 +2082,11 @@
         },
         {
           "row": 1700,
-          "quantity": 80
+          "quantity": 40
         },
         {
           "row": 1704,
           "quantity": 52
-        },
-        {
-          "row": 1705,
-          "quantity": 90
-        },
-        {
-          "row": 1710,
-          "quantity": 20
         },
         {
           "row": 1719,
@@ -2034,6 +2098,14 @@
         },
         {
           "row": 1729,
+          "quantity": 6000
+        },
+        {
+          "row": 1735,
+          "quantity": 2000
+        },
+        {
+          "row": 1736,
           "quantity": 1000
         },
         {
@@ -2041,24 +2113,20 @@
           "quantity": 16400
         },
         {
-          "row": 1750,
-          "quantity": 3900
+          "row": 1739,
+          "quantity": 500
         },
         {
-          "row": 1751,
-          "quantity": 800
+          "row": 1750,
+          "quantity": 1300
         },
         {
           "row": 1771,
-          "quantity": 8900
-        },
-        {
-          "row": 1784,
-          "quantity": 4000
+          "quantity": 1800
         },
         {
           "row": 1785,
-          "quantity": 8000
+          "quantity": 6000
         },
         {
           "row": 1790,
@@ -2070,7 +2138,7 @@
         },
         {
           "row": 1803,
-          "quantity": 20
+          "quantity": 45
         },
         {
           "row": 1813,
@@ -2129,6 +2197,10 @@
           "quantity": 300
         },
         {
+          "row": 1879,
+          "quantity": 2
+        },
+        {
           "row": 1890,
           "quantity": 240
         },
@@ -2158,15 +2230,11 @@
         },
         {
           "row": 1928,
-          "quantity": 400
+          "quantity": 800
         },
         {
           "row": 1939,
           "quantity": 1000
-        },
-        {
-          "row": 1950,
-          "quantity": 8000
         },
         {
           "row": 1964,
@@ -2218,11 +2286,11 @@
         },
         {
           "row": 2022,
-          "quantity": 50
+          "quantity": 250
         },
         {
           "row": 2044,
-          "quantity": 162
+          "quantity": 168
         },
         {
           "row": 2045,
@@ -2243,10 +2311,6 @@
         {
           "row": 2068,
           "quantity": 40
-        },
-        {
-          "row": 2073,
-          "quantity": 3000
         },
         {
           "row": 2078,
@@ -2278,7 +2342,7 @@
         },
         {
           "row": 2155,
-          "quantity": 1
+          "quantity": 41
         },
         {
           "row": 2157,
@@ -2318,7 +2382,7 @@
         },
         {
           "row": 2261,
-          "quantity": 3
+          "quantity": 15
         },
         {
           "row": 2264,
@@ -2330,11 +2394,7 @@
         },
         {
           "row": 2302,
-          "quantity": 1550
-        },
-        {
-          "row": 2314,
-          "quantity": 60
+          "quantity": 250
         },
         {
           "row": 2321,
@@ -2343,6 +2403,10 @@
         {
           "row": 2338,
           "quantity": 100
+        },
+        {
+          "row": 2350,
+          "quantity": 200
         },
         {
           "row": 2353,
@@ -2366,7 +2430,7 @@
         },
         {
           "row": 2400,
-          "quantity": 100
+          "quantity": 700
         },
         {
           "row": 2419,
@@ -2375,6 +2439,10 @@
         {
           "row": 2464,
           "quantity": 2
+        },
+        {
+          "row": 2517,
+          "quantity": 500
         },
         {
           "row": 2523,
@@ -2413,18 +2481,6 @@
           "quantity": 200
         },
         {
-          "row": 2616,
-          "quantity": 3
-        },
-        {
-          "row": 2617,
-          "quantity": 3
-        },
-        {
-          "row": 2619,
-          "quantity": 6
-        },
-        {
           "row": 2624,
           "quantity": 30
         },
@@ -2435,6 +2491,10 @@
         {
           "row": 2636,
           "quantity": 480
+        },
+        {
+          "row": 2637,
+          "quantity": 1000
         },
         {
           "row": 2650,
@@ -2454,15 +2514,15 @@
         },
         {
           "row": 2682,
-          "quantity": 55
+          "quantity": 105
         },
         {
           "row": 2692,
           "quantity": 30
         },
         {
-          "row": 2721,
-          "quantity": 1
+          "row": 2828,
+          "quantity": 1000
         },
         {
           "row": 2829,
@@ -2473,12 +2533,56 @@
           "quantity": 20
         },
         {
+          "row": 2882,
+          "quantity": 500
+        },
+        {
           "row": 2883,
           "quantity": 2000
         },
         {
           "row": 2908,
           "quantity": 20
+        },
+        {
+          "row": 2910,
+          "quantity": 20
+        },
+        {
+          "row": 2912,
+          "quantity": 20
+        },
+        {
+          "row": 2915,
+          "quantity": 20
+        },
+        {
+          "row": 2917,
+          "quantity": 20
+        },
+        {
+          "row": 2919,
+          "quantity": 10
+        },
+        {
+          "row": 2920,
+          "quantity": 10
+        },
+        {
+          "row": 2922,
+          "quantity": 60
+        },
+        {
+          "row": 2928,
+          "quantity": 20
+        },
+        {
+          "row": 2929,
+          "quantity": 20
+        },
+        {
+          "row": 2930,
+          "quantity": 10
         },
         {
           "row": 2934,
@@ -2490,7 +2594,7 @@
         },
         {
           "row": 2951,
-          "quantity": 300
+          "quantity": 1800
         },
         {
           "row": 2963,
@@ -2503,10 +2607,6 @@
         {
           "row": 2966,
           "quantity": 8600
-        },
-        {
-          "row": 2967,
-          "quantity": 3200
         },
         {
           "row": 2970,
@@ -2529,16 +2629,32 @@
           "quantity": 3000
         },
         {
+          "row": 3019,
+          "quantity": 1000
+        },
+        {
+          "row": 3022,
+          "quantity": 500
+        },
+        {
           "row": 3030,
           "quantity": 90
         },
         {
           "row": 3036,
-          "quantity": 3600
+          "quantity": 5600
+        },
+        {
+          "row": 3064,
+          "quantity": 1000
+        },
+        {
+          "row": 3077,
+          "quantity": 500
         },
         {
           "row": 3078,
-          "quantity": 8800
+          "quantity": 11800
         },
         {
           "row": 3114,
@@ -2565,12 +2681,24 @@
           "quantity": 4000
         },
         {
+          "row": 3140,
+          "quantity": 500
+        },
+        {
           "row": 3145,
           "quantity": 26000
         },
         {
           "row": 3178,
           "quantity": 100
+        },
+        {
+          "row": 3280,
+          "quantity": 4000
+        },
+        {
+          "row": 3285,
+          "quantity": 1000
         },
         {
           "row": 3287,
@@ -2629,6 +2757,10 @@
           "quantity": 91
         },
         {
+          "row": 3424,
+          "quantity": 30
+        },
+        {
           "row": 3444,
           "quantity": 50
         },
@@ -2645,8 +2777,16 @@
           "quantity": 2
         },
         {
+          "row": 3506,
+          "quantity": 4
+        },
+        {
           "row": 3512,
-          "quantity": 33
+          "quantity": 83
+        },
+        {
+          "row": 3514,
+          "quantity": 30
         },
         {
           "row": 3532,
@@ -2673,6 +2813,10 @@
           "quantity": 50
         },
         {
+          "row": 3610,
+          "quantity": 500
+        },
+        {
           "row": 3671,
           "quantity": 60
         },
@@ -2689,24 +2833,12 @@
           "quantity": 3600
         },
         {
-          "row": 3705,
-          "quantity": 1400
-        },
-        {
-          "row": 3706,
-          "quantity": 1400
-        },
-        {
           "row": 3711,
           "quantity": 2000
         },
         {
           "row": 3714,
           "quantity": 1000
-        },
-        {
-          "row": 3718,
-          "quantity": 10
         },
         {
           "row": 3719,
@@ -2726,7 +2858,7 @@
         },
         {
           "row": 3749,
-          "quantity": 28
+          "quantity": 38
         },
         {
           "row": 3750,
@@ -2749,10 +2881,6 @@
           "quantity": 3
         },
         {
-          "row": 3776,
-          "quantity": 14
-        },
-        {
           "row": 3782,
           "quantity": 4
         },
@@ -2773,8 +2901,12 @@
           "quantity": 30
         },
         {
+          "row": 3837,
+          "quantity": 40
+        },
+        {
           "row": 3847,
-          "quantity": 1350
+          "quantity": 100
         },
         {
           "row": 3853,
@@ -2817,12 +2949,16 @@
           "quantity": 14950
         },
         {
+          "row": 3977,
+          "quantity": 120
+        },
+        {
           "row": 3979,
           "quantity": 200
         },
         {
           "row": 3984,
-          "quantity": 13000
+          "quantity": 18000
         },
         {
           "row": 3993,
@@ -2838,15 +2974,11 @@
         },
         {
           "row": 4004,
-          "quantity": 6
+          "quantity": 14
         },
         {
           "row": 4005,
           "quantity": 54
-        },
-        {
-          "row": 4027,
-          "quantity": 14
         },
         {
           "row": 4032,
@@ -2871,6 +3003,10 @@
         {
           "row": 4081,
           "quantity": 20
+        },
+        {
+          "row": 4082,
+          "quantity": 4
         },
         {
           "row": 4089,
@@ -2903,10 +3039,6 @@
         {
           "row": 4166,
           "quantity": 180
-        },
-        {
-          "row": 4171,
-          "quantity": 200
         },
         {
           "row": 4172,
@@ -2993,8 +3125,12 @@
           "quantity": 2000
         },
         {
+          "row": 4254,
+          "quantity": 20
+        },
+        {
           "row": 4262,
-          "quantity": 12
+          "quantity": 20
         },
         {
           "row": 4263,
@@ -3086,7 +3222,7 @@
         },
         {
           "row": 4308,
-          "quantity": 75
+          "quantity": 55
         },
         {
           "row": 4309,
@@ -3118,7 +3254,7 @@
         },
         {
           "row": 4317,
-          "quantity": 120
+          "quantity": 90
         },
         {
           "row": 4318,
@@ -3182,15 +3318,27 @@
         },
         {
           "row": 4365,
-          "quantity": 6
+          "quantity": 14
+        },
+        {
+          "row": 4366,
+          "quantity": 8
         },
         {
           "row": 4367,
-          "quantity": 12
+          "quantity": 20
+        },
+        {
+          "row": 4369,
+          "quantity": 8
         },
         {
           "row": 4370,
-          "quantity": 10
+          "quantity": 18
+        },
+        {
+          "row": 4377,
+          "quantity": 100
         },
         {
           "row": 4388,
@@ -3202,7 +3350,7 @@
         },
         {
           "row": 4406,
-          "quantity": 25
+          "quantity": 35
         },
         {
           "row": 4407,
@@ -3241,12 +3389,20 @@
           "quantity": 1
         },
         {
+          "row": 4422,
+          "quantity": 12
+        },
+        {
+          "row": 4423,
+          "quantity": 12
+        },
+        {
           "row": 4424,
           "quantity": 20
         },
         {
           "row": 4429,
-          "quantity": 40
+          "quantity": 60
         },
         {
           "row": 4430,
@@ -3266,7 +3422,7 @@
         },
         {
           "row": 4445,
-          "quantity": 50
+          "quantity": 200
         },
         {
           "row": 4464,
@@ -3278,11 +3434,15 @@
         },
         {
           "row": 4466,
-          "quantity": 16400
+          "quantity": 12300
         },
         {
           "row": 4469,
           "quantity": 3000
+        },
+        {
+          "row": 4474,
+          "quantity": 50
         },
         {
           "row": 4498,
@@ -3341,6 +3501,10 @@
           "quantity": 11
         },
         {
+          "row": 4543,
+          "quantity": 16
+        },
+        {
           "row": 4548,
           "quantity": 810
         },
@@ -3393,6 +3557,18 @@
           "quantity": 4
         },
         {
+          "row": 4643,
+          "quantity": 20
+        },
+        {
+          "row": 4647,
+          "quantity": 20
+        },
+        {
+          "row": 4666,
+          "quantity": 60
+        },
+        {
           "row": 4697,
           "quantity": 51
         },
@@ -3433,6 +3609,14 @@
           "quantity": 15
         },
         {
+          "row": 4778,
+          "quantity": 10
+        },
+        {
+          "row": 4779,
+          "quantity": 10
+        },
+        {
           "row": 4806,
           "quantity": 2
         },
@@ -3447,6 +3631,10 @@
         {
           "row": 4823,
           "quantity": 200
+        },
+        {
+          "row": 4836,
+          "quantity": 50
         },
         {
           "row": 4903,
@@ -3554,7 +3742,7 @@
         },
         {
           "row": 4978,
-          "quantity": 780
+          "quantity": 130
         },
         {
           "row": 4983,
@@ -3670,11 +3858,11 @@
         },
         {
           "row": 5138,
-          "quantity": 20
+          "quantity": 40
         },
         {
           "row": 5140,
-          "quantity": 820
+          "quantity": 720
         },
         {
           "row": 5153,
@@ -3683,6 +3871,34 @@
         {
           "row": 5172,
           "quantity": 3
+        },
+        {
+          "row": 5173,
+          "quantity": 10
+        },
+        {
+          "row": 5174,
+          "quantity": 10
+        },
+        {
+          "row": 5175,
+          "quantity": 10
+        },
+        {
+          "row": 5178,
+          "quantity": 10
+        },
+        {
+          "row": 5181,
+          "quantity": 20
+        },
+        {
+          "row": 5183,
+          "quantity": 32
+        },
+        {
+          "row": 5189,
+          "quantity": 10
         },
         {
           "row": 5205,
@@ -3694,7 +3910,7 @@
         },
         {
           "row": 5216,
-          "quantity": 33
+          "quantity": 63
         },
         {
           "row": 5223,
@@ -3781,6 +3997,10 @@
           "quantity": 3
         },
         {
+          "row": 5358,
+          "quantity": 20
+        },
+        {
           "row": 5363,
           "quantity": 15
         },
@@ -3841,8 +4061,16 @@
           "quantity": 8
         },
         {
+          "row": 5417,
+          "quantity": 20
+        },
+        {
           "row": 5418,
           "quantity": 8
+        },
+        {
+          "row": 5420,
+          "quantity": 10
         },
         {
           "row": 5424,
@@ -3859,6 +4087,26 @@
         {
           "row": 5428,
           "quantity": 6
+        },
+        {
+          "row": 5432,
+          "quantity": 10
+        },
+        {
+          "row": 5433,
+          "quantity": 10
+        },
+        {
+          "row": 5434,
+          "quantity": 10
+        },
+        {
+          "row": 5435,
+          "quantity": 10
+        },
+        {
+          "row": 5436,
+          "quantity": 10
         },
         {
           "row": 5437,
@@ -3906,15 +4154,19 @@
         },
         {
           "row": 5524,
-          "quantity": 1340
+          "quantity": 460
         },
         {
           "row": 5527,
-          "quantity": 1000
+          "quantity": 6000
         },
         {
           "row": 5532,
           "quantity": 100
+        },
+        {
+          "row": 5533,
+          "quantity": 5000
         },
         {
           "row": 5536,
@@ -3930,7 +4182,7 @@
         },
         {
           "row": 5540,
-          "quantity": 440
+          "quantity": 560
         },
         {
           "row": 5541,
@@ -3939,6 +4191,14 @@
         {
           "row": 5543,
           "quantity": 20000
+        },
+        {
+          "row": 5544,
+          "quantity": 1000
+        },
+        {
+          "row": 5545,
+          "quantity": 1000
         },
         {
           "row": 5546,
@@ -4005,6 +4265,10 @@
           "quantity": 10000
         },
         {
+          "row": 5573,
+          "quantity": 500
+        },
+        {
           "row": 5576,
           "quantity": 1000
         },
@@ -4046,7 +4310,7 @@
         },
         {
           "row": 5586,
-          "quantity": 1000
+          "quantity": 6000
         },
         {
           "row": 5587,
@@ -4066,11 +4330,19 @@
         },
         {
           "row": 5597,
-          "quantity": 1350
+          "quantity": 100
         },
         {
           "row": 5600,
-          "quantity": 24000
+          "quantity": 18000
+        },
+        {
+          "row": 5601,
+          "quantity": 500
+        },
+        {
+          "row": 5603,
+          "quantity": 1000
         },
         {
           "row": 5604,
@@ -4094,11 +4366,15 @@
         },
         {
           "row": 5612,
-          "quantity": 7000
+          "quantity": 10000
+        },
+        {
+          "row": 5613,
+          "quantity": 500
         },
         {
           "row": 5617,
-          "quantity": 3600
+          "quantity": 5600
         },
         {
           "row": 5619,
@@ -4106,7 +4382,7 @@
         },
         {
           "row": 5620,
-          "quantity": 1200
+          "quantity": 2200
         },
         {
           "row": 5624,
@@ -4118,7 +4394,7 @@
         },
         {
           "row": 5627,
-          "quantity": 400
+          "quantity": 800
         },
         {
           "row": 5630,
@@ -4149,6 +4425,10 @@
           "quantity": 69000
         },
         {
+          "row": 5641,
+          "quantity": 1000
+        },
+        {
           "row": 5642,
           "quantity": 2800
         },
@@ -4157,12 +4437,20 @@
           "quantity": 5
         },
         {
+          "row": 5653,
+          "quantity": 20
+        },
+        {
           "row": 5656,
           "quantity": 14
         },
         {
+          "row": 5658,
+          "quantity": 10
+        },
+        {
           "row": 5660,
-          "quantity": 112
+          "quantity": 536
         },
         {
           "row": 5663,
@@ -4179,6 +4467,10 @@
         {
           "row": 5667,
           "quantity": 600
+        },
+        {
+          "row": 5670,
+          "quantity": 1000
         },
         {
           "row": 5671,
@@ -4201,6 +4493,10 @@
           "quantity": 160
         },
         {
+          "row": 5677,
+          "quantity": 1000
+        },
+        {
           "row": 5678,
           "quantity": 300
         },
@@ -4218,7 +4514,7 @@
         },
         {
           "row": 5687,
-          "quantity": 162
+          "quantity": 168
         },
         {
           "row": 5688,
@@ -4242,7 +4538,7 @@
         },
         {
           "row": 5699,
-          "quantity": 820
+          "quantity": 720
         },
         {
           "row": 5700,
@@ -4251,6 +4547,10 @@
         {
           "row": 5704,
           "quantity": 110
+        },
+        {
+          "row": 5706,
+          "quantity": 5000
         },
         {
           "row": 5710,
@@ -4277,6 +4577,10 @@
           "quantity": 600
         },
         {
+          "row": 5719,
+          "quantity": 1000
+        },
+        {
           "row": 5720,
           "quantity": 41000
         },
@@ -4289,6 +4593,10 @@
           "quantity": 10000
         },
         {
+          "row": 5723,
+          "quantity": 1000
+        },
+        {
           "row": 5724,
           "quantity": 21000
         },
@@ -4299,6 +4607,10 @@
         {
           "row": 5727,
           "quantity": 10000
+        },
+        {
+          "row": 5729,
+          "quantity": 500
         },
         {
           "row": 5730,
@@ -4314,7 +4626,11 @@
         },
         {
           "row": 5736,
-          "quantity": 24000
+          "quantity": 18000
+        },
+        {
+          "row": 5737,
+          "quantity": 1000
         },
         {
           "row": 5738,
@@ -4358,7 +4674,7 @@
         },
         {
           "row": 5750,
-          "quantity": 1000
+          "quantity": 6000
         },
         {
           "row": 5751,
@@ -4374,7 +4690,11 @@
         },
         {
           "row": 5760,
-          "quantity": 1350
+          "quantity": 100
+        },
+        {
+          "row": 5763,
+          "quantity": 500
         },
         {
           "row": 5766,
@@ -4390,11 +4710,15 @@
         },
         {
           "row": 5769,
-          "quantity": 7000
+          "quantity": 10000
         },
         {
           "row": 5773,
-          "quantity": 3600
+          "quantity": 5600
+        },
+        {
+          "row": 5778,
+          "quantity": 500
         },
         {
           "row": 5779,
@@ -4434,7 +4758,7 @@
         },
         {
           "row": 5792,
-          "quantity": 162
+          "quantity": 168
         },
         {
           "row": 5793,
@@ -4455,6 +4779,10 @@
         {
           "row": 5808,
           "quantity": 100
+        },
+        {
+          "row": 5811,
+          "quantity": 500
         },
         {
           "row": 5814,
@@ -4490,7 +4818,7 @@
         },
         {
           "row": 5831,
-          "quantity": 820
+          "quantity": 720
         },
         {
           "row": 5832,
@@ -4513,8 +4841,16 @@
           "quantity": 1000
         },
         {
+          "row": 5839,
+          "quantity": 5000
+        },
+        {
           "row": 5840,
           "quantity": 6000
+        },
+        {
+          "row": 5842,
+          "quantity": 12
         },
         {
           "row": 5844,
@@ -4530,19 +4866,27 @@
         },
         {
           "row": 5847,
-          "quantity": 50
+          "quantity": 122
         },
         {
           "row": 5848,
-          "quantity": 50
+          "quantity": 122
         },
         {
           "row": 5849,
-          "quantity": 50
+          "quantity": 122
+        },
+        {
+          "row": 5850,
+          "quantity": 40
         },
         {
           "row": 5851,
           "quantity": 36200
+        },
+        {
+          "row": 5852,
+          "quantity": 500
         },
         {
           "row": 5855,
@@ -4557,16 +4901,16 @@
           "quantity": 500
         },
         {
+          "row": 5862,
+          "quantity": 500
+        },
+        {
           "row": 5863,
           "quantity": 1600
         },
         {
           "row": 5865,
           "quantity": 69000
-        },
-        {
-          "row": 5866,
-          "quantity": 800
         },
         {
           "row": 5867,
@@ -4578,7 +4922,11 @@
         },
         {
           "row": 5869,
-          "quantity": 3
+          "quantity": 15
+        },
+        {
+          "row": 5884,
+          "quantity": 12
         },
         {
           "row": 5899,
@@ -4586,7 +4934,7 @@
         },
         {
           "row": 5900,
-          "quantity": 25
+          "quantity": 35
         },
         {
           "row": 5901,
@@ -4594,7 +4942,7 @@
         },
         {
           "row": 5902,
-          "quantity": 1
+          "quantity": 11
         },
         {
           "row": 5903,
@@ -4634,7 +4982,7 @@
         },
         {
           "row": 5917,
-          "quantity": 27
+          "quantity": 37
         },
         {
           "row": 5919,
@@ -4650,7 +4998,7 @@
         },
         {
           "row": 5923,
-          "quantity": 2450
+          "quantity": 2480
         },
         {
           "row": 5926,
@@ -4666,7 +5014,7 @@
         },
         {
           "row": 5932,
-          "quantity": 75
+          "quantity": 55
         },
         {
           "row": 5934,
@@ -4706,7 +5054,7 @@
         },
         {
           "row": 5953,
-          "quantity": 20
+          "quantity": 45
         },
         {
           "row": 5955,
@@ -4726,11 +5074,15 @@
         },
         {
           "row": 5961,
-          "quantity": 120
+          "quantity": 130
         },
         {
           "row": 5962,
           "quantity": 120
+        },
+        {
+          "row": 5963,
+          "quantity": 12
         },
         {
           "row": 5964,
@@ -4786,11 +5138,11 @@
         },
         {
           "row": 5999,
-          "quantity": 400
+          "quantity": 600
         },
         {
           "row": 6001,
-          "quantity": 440
+          "quantity": 560
         },
         {
           "row": 6002,
@@ -4829,10 +5181,6 @@
           "quantity": 4000
         },
         {
-          "row": 6013,
-          "quantity": 800
-        },
-        {
           "row": 6014,
           "quantity": 10000
         },
@@ -4846,11 +5194,19 @@
         },
         {
           "row": 6019,
-          "quantity": 300
+          "quantity": 100
         },
         {
           "row": 6020,
-          "quantity": 6
+          "quantity": 14
+        },
+        {
+          "row": 6021,
+          "quantity": 8
+        },
+        {
+          "row": 6024,
+          "quantity": 1000
         },
         {
           "row": 6025,
@@ -4878,11 +5234,15 @@
         },
         {
           "row": 6033,
-          "quantity": 24000
+          "quantity": 18000
         },
         {
           "row": 6034,
           "quantity": 19400
+        },
+        {
+          "row": 6035,
+          "quantity": 1000
         },
         {
           "row": 6036,
@@ -4890,11 +5250,11 @@
         },
         {
           "row": 6037,
-          "quantity": 12
+          "quantity": 20
         },
         {
           "row": 6038,
-          "quantity": 12
+          "quantity": 20
         },
         {
           "row": 6039,
@@ -4937,6 +5297,10 @@
           "quantity": 10000
         },
         {
+          "row": 6057,
+          "quantity": 500
+        },
+        {
           "row": 6058,
           "quantity": 2000
         },
@@ -4958,7 +5322,7 @@
         },
         {
           "row": 6067,
-          "quantity": 6
+          "quantity": 14
         },
         {
           "row": 6068,
@@ -5002,7 +5366,7 @@
         },
         {
           "row": 6082,
-          "quantity": 1000
+          "quantity": 6000
         },
         {
           "row": 6083,
@@ -5010,11 +5374,15 @@
         },
         {
           "row": 6085,
-          "quantity": 1350
+          "quantity": 100
         },
         {
           "row": 6089,
-          "quantity": 24000
+          "quantity": 18000
+        },
+        {
+          "row": 6090,
+          "quantity": 500
         },
         {
           "row": 6093,
@@ -5030,11 +5398,15 @@
         },
         {
           "row": 6096,
-          "quantity": 7000
+          "quantity": 10000
+        },
+        {
+          "row": 6097,
+          "quantity": 500
         },
         {
           "row": 6100,
-          "quantity": 3600
+          "quantity": 5600
         },
         {
           "row": 6102,
@@ -5047,6 +5419,10 @@
         {
           "row": 6108,
           "quantity": 4000
+        },
+        {
+          "row": 6109,
+          "quantity": 1000
         },
         {
           "row": 6110,
@@ -5065,8 +5441,12 @@
           "quantity": 45000
         },
         {
+          "row": 6118,
+          "quantity": 8
+        },
+        {
           "row": 6119,
-          "quantity": 10
+          "quantity": 18
         },
         {
           "row": 6121,
@@ -5106,7 +5486,7 @@
         },
         {
           "row": 6135,
-          "quantity": 10
+          "quantity": 40
         },
         {
           "row": 6137,
@@ -5138,7 +5518,11 @@
         },
         {
           "row": 6148,
-          "quantity": 12
+          "quantity": 44
+        },
+        {
+          "row": 6149,
+          "quantity": 32
         },
         {
           "row": 6157,
@@ -5165,12 +5549,20 @@
           "quantity": 8
         },
         {
+          "row": 6167,
+          "quantity": 1000
+        },
+        {
           "row": 6168,
           "quantity": 800
         },
         {
           "row": 6170,
-          "quantity": 1000
+          "quantity": 6000
+        },
+        {
+          "row": 6174,
+          "quantity": 500
         },
         {
           "row": 6176,
@@ -5195,6 +5587,10 @@
         {
           "row": 6181,
           "quantity": 74
+        },
+        {
+          "row": 6182,
+          "quantity": 100
         },
         {
           "row": 6183,
@@ -5249,6 +5645,18 @@
           "quantity": 800
         },
         {
+          "row": 6200,
+          "quantity": 1000
+        },
+        {
+          "row": 6203,
+          "quantity": 16
+        },
+        {
+          "row": 6204,
+          "quantity": 8
+        },
+        {
           "row": 6211,
           "quantity": 50
         },
@@ -5270,7 +5678,7 @@
         },
         {
           "row": 6225,
-          "quantity": 820
+          "quantity": 720
         },
         {
           "row": 6226,
@@ -5287,6 +5695,10 @@
         {
           "row": 6230,
           "quantity": 1000
+        },
+        {
+          "row": 6231,
+          "quantity": 5000
         },
         {
           "row": 6232,
@@ -5306,23 +5718,27 @@
         },
         {
           "row": 6237,
-          "quantity": 50
+          "quantity": 122
         },
         {
           "row": 6238,
-          "quantity": 50
+          "quantity": 122
         },
         {
           "row": 6239,
-          "quantity": 50
+          "quantity": 122
+        },
+        {
+          "row": 6240,
+          "quantity": 40
         },
         {
           "row": 6241,
           "quantity": 1000
         },
         {
-          "row": 6244,
-          "quantity": 800
+          "row": 6245,
+          "quantity": 1000
         },
         {
           "row": 6248,
@@ -5345,6 +5761,10 @@
           "quantity": 6000
         },
         {
+          "row": 6261,
+          "quantity": 500
+        },
+        {
           "row": 6262,
           "quantity": 10000
         },
@@ -5357,6 +5777,10 @@
           "quantity": 1000
         },
         {
+          "row": 6265,
+          "quantity": 1000
+        },
+        {
           "row": 6266,
           "quantity": 85000
         },
@@ -5366,7 +5790,7 @@
         },
         {
           "row": 6269,
-          "quantity": 24000
+          "quantity": 18000
         },
         {
           "row": 6275,
@@ -5374,7 +5798,7 @@
         },
         {
           "row": 6276,
-          "quantity": 1340
+          "quantity": 460
         },
         {
           "row": 6277,
@@ -5382,11 +5806,23 @@
         },
         {
           "row": 6278,
-          "quantity": 400
+          "quantity": 600
+        },
+        {
+          "row": 6279,
+          "quantity": 2200
+        },
+        {
+          "row": 6283,
+          "quantity": 500
         },
         {
           "row": 6288,
-          "quantity": 3
+          "quantity": 15
+        },
+        {
+          "row": 6289,
+          "quantity": 12
         },
         {
           "row": 6290,
@@ -5406,7 +5842,7 @@
         },
         {
           "row": 6296,
-          "quantity": 13000
+          "quantity": 18000
         },
         {
           "row": 6297,
@@ -5449,11 +5885,11 @@
     {
       "name": "FALTA",
       "column": 29,
-      "total": -1389643.7693,
+      "total": -1426625.6693,
       "days": [
         {
           "row": 6,
-          "quantity": 52800
+          "quantity": -7200
         },
         {
           "row": 7,
@@ -5461,7 +5897,7 @@
         },
         {
           "row": 8,
-          "quantity": 77
+          "quantity": -823
         },
         {
           "row": 9,
@@ -5501,7 +5937,7 @@
         },
         {
           "row": 24,
-          "quantity": 7
+          "quantity": 37
         },
         {
           "row": 25,
@@ -5533,19 +5969,19 @@
         },
         {
           "row": 32,
-          "quantity": 12
+          "quantity": 84
         },
         {
           "row": 33,
-          "quantity": 127
+          "quantity": 327
         },
         {
           "row": 34,
-          "quantity": 131
+          "quantity": 341
         },
         {
           "row": 35,
-          "quantity": 112
+          "quantity": 536
         },
         {
           "row": 36,
@@ -5561,7 +5997,7 @@
         },
         {
           "row": 44,
-          "quantity": -4
+          "quantity": 12
         },
         {
           "row": 45,
@@ -5609,7 +6045,7 @@
         },
         {
           "row": 72,
-          "quantity": -215
+          "quantity": -167
         },
         {
           "row": 73,
@@ -5677,7 +6113,7 @@
         },
         {
           "row": 101,
-          "quantity": -17
+          "quantity": -5
         },
         {
           "row": 103,
@@ -5689,7 +6125,7 @@
         },
         {
           "row": 105,
-          "quantity": -19
+          "quantity": 1
         },
         {
           "row": 107,
@@ -5793,23 +6229,27 @@
         },
         {
           "row": 145,
-          "quantity": -4
+          "quantity": 6
         },
         {
           "row": 147,
-          "quantity": -6
+          "quantity": 4
         },
         {
           "row": 148,
-          "quantity": -8
+          "quantity": 12
         },
         {
           "row": 151,
           "quantity": -4
         },
         {
+          "row": 153,
+          "quantity": 20
+        },
+        {
           "row": 154,
-          "quantity": -130
+          "quantity": -90
         },
         {
           "row": 156,
@@ -5821,7 +6261,7 @@
         },
         {
           "row": 159,
-          "quantity": -6
+          "quantity": 14
         },
         {
           "row": 162,
@@ -5885,7 +6325,7 @@
         },
         {
           "row": 189,
-          "quantity": 18
+          "quantity": -72
         },
         {
           "row": 191,
@@ -5969,7 +6409,7 @@
         },
         {
           "row": 214,
-          "quantity": -969
+          "quantity": -945
         },
         {
           "row": 215,
@@ -5985,11 +6425,11 @@
         },
         {
           "row": 218,
-          "quantity": 79
+          "quantity": 87
         },
         {
           "row": 219,
-          "quantity": -4
+          "quantity": 21
         },
         {
           "row": 220,
@@ -6129,11 +6569,11 @@
         },
         {
           "row": 316,
-          "quantity": -80
+          "quantity": -86
         },
         {
           "row": 318,
-          "quantity": -72
+          "quantity": -78
         },
         {
           "row": 319,
@@ -6141,7 +6581,7 @@
         },
         {
           "row": 320,
-          "quantity": -1502
+          "quantity": -1462
         },
         {
           "row": 322,
@@ -6157,15 +6597,15 @@
         },
         {
           "row": 326,
-          "quantity": -4820
+          "quantity": -4420
         },
         {
           "row": 327,
-          "quantity": -16
+          "quantity": 56
         },
         {
           "row": 331,
-          "quantity": -2
+          "quantity": 6
         },
         {
           "row": 333,
@@ -6205,7 +6645,7 @@
         },
         {
           "row": 347,
-          "quantity": -14
+          "quantity": -6
         },
         {
           "row": 348,
@@ -6220,6 +6660,10 @@
           "quantity": -40
         },
         {
+          "row": 353,
+          "quantity": 20
+        },
+        {
           "row": 354,
           "quantity": -46
         },
@@ -6229,7 +6673,7 @@
         },
         {
           "row": 357,
-          "quantity": 41
+          "quantity": 49
         },
         {
           "row": 358,
@@ -6289,15 +6733,15 @@
         },
         {
           "row": 379,
-          "quantity": 41
+          "quantity": 15
         },
         {
           "row": 381,
-          "quantity": 309
+          "quantity": 436
         },
         {
           "row": 384,
-          "quantity": 1332
+          "quantity": 1346
         },
         {
           "row": 385,
@@ -6305,7 +6749,7 @@
         },
         {
           "row": 386,
-          "quantity": -51
+          "quantity": -35
         },
         {
           "row": 387,
@@ -6353,7 +6797,7 @@
         },
         {
           "row": 402,
-          "quantity": 174
+          "quantity": 181
         },
         {
           "row": 403,
@@ -6381,7 +6825,7 @@
         },
         {
           "row": 415,
-          "quantity": 67300
+          "quantity": 67340
         },
         {
           "row": 416,
@@ -6473,7 +6917,7 @@
         },
         {
           "row": 451,
-          "quantity": -356
+          "quantity": -349
         },
         {
           "row": 452,
@@ -6545,7 +6989,7 @@
         },
         {
           "row": 474,
-          "quantity": -85
+          "quantity": -69
         },
         {
           "row": 475,
@@ -6553,11 +6997,11 @@
         },
         {
           "row": 476,
-          "quantity": -288
+          "quantity": -281
         },
         {
           "row": 477,
-          "quantity": -44
+          "quantity": -50
         },
         {
           "row": 478,
@@ -6573,7 +7017,7 @@
         },
         {
           "row": 481,
-          "quantity": -109
+          "quantity": -101
         },
         {
           "row": 482,
@@ -6593,7 +7037,7 @@
         },
         {
           "row": 486,
-          "quantity": -1203
+          "quantity": -1196
         },
         {
           "row": 487,
@@ -6657,7 +7101,7 @@
         },
         {
           "row": 505,
-          "quantity": 20
+          "quantity": 1000
         },
         {
           "row": 506,
@@ -6689,7 +7133,7 @@
         },
         {
           "row": 517,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 519,
@@ -6729,7 +7173,7 @@
         },
         {
           "row": 533,
-          "quantity": -888
+          "quantity": -860
         },
         {
           "row": 534,
@@ -6857,7 +7301,7 @@
         },
         {
           "row": 578,
-          "quantity": -34
+          "quantity": -4
         },
         {
           "row": 580,
@@ -6869,7 +7313,7 @@
         },
         {
           "row": 583,
-          "quantity": 12
+          "quantity": 44
         },
         {
           "row": 585,
@@ -6933,7 +7377,7 @@
         },
         {
           "row": 609,
-          "quantity": -42
+          "quantity": -2
         },
         {
           "row": 610,
@@ -7008,8 +7452,12 @@
           "quantity": -448
         },
         {
+          "row": 636,
+          "quantity": 6
+        },
+        {
           "row": 637,
-          "quantity": 2
+          "quantity": 4
         },
         {
           "row": 643,
@@ -7021,7 +7469,7 @@
         },
         {
           "row": 646,
-          "quantity": 156
+          "quantity": 163
         },
         {
           "row": 650,
@@ -7029,11 +7477,11 @@
         },
         {
           "row": 651,
-          "quantity": 40726.5086
+          "quantity": 40855.5086
         },
         {
           "row": 652,
-          "quantity": 4748.82
+          "quantity": -3238.18
         },
         {
           "row": 653,
@@ -7041,7 +7489,7 @@
         },
         {
           "row": 654,
-          "quantity": -12868.2606
+          "quantity": -12043.2606
         },
         {
           "row": 655,
@@ -7049,19 +7497,19 @@
         },
         {
           "row": 656,
-          "quantity": 30146.96
+          "quantity": 30252.96
         },
         {
           "row": 657,
-          "quantity": 44006.6012
+          "quantity": -3623.3988
         },
         {
           "row": 658,
-          "quantity": -5023.396
+          "quantity": -4665.396
         },
         {
           "row": 659,
-          "quantity": -60
+          "quantity": 20
         },
         {
           "row": 661,
@@ -7069,11 +7517,11 @@
         },
         {
           "row": 662,
-          "quantity": -33
+          "quantity": 7
         },
         {
           "row": 663,
-          "quantity": -12905.6792
+          "quantity": -705.6792
         },
         {
           "row": 664,
@@ -7085,23 +7533,23 @@
         },
         {
           "row": 666,
-          "quantity": -16
+          "quantity": 4
         },
         {
           "row": 667,
-          "quantity": -6
+          "quantity": 14
         },
         {
           "row": 668,
-          "quantity": -31
+          "quantity": 9
         },
         {
           "row": 669,
-          "quantity": -26
+          "quantity": -6
         },
         {
           "row": 670,
-          "quantity": 1900
+          "quantity": 2000
         },
         {
           "row": 671,
@@ -7189,7 +7637,7 @@
         },
         {
           "row": 696,
-          "quantity": -576
+          "quantity": -726
         },
         {
           "row": 697,
@@ -7205,7 +7653,7 @@
         },
         {
           "row": 700,
-          "quantity": 250
+          "quantity": -50
         },
         {
           "row": 702,
@@ -7245,11 +7693,11 @@
         },
         {
           "row": 720,
-          "quantity": 1480
+          "quantity": 3280
         },
         {
           "row": 721,
-          "quantity": -862
+          "quantity": -588
         },
         {
           "row": 722,
@@ -7273,11 +7721,11 @@
         },
         {
           "row": 729,
-          "quantity": -5682
+          "quantity": -4642
         },
         {
           "row": 730,
-          "quantity": 313
+          "quantity": 301
         },
         {
           "row": 731,
@@ -7297,15 +7745,15 @@
         },
         {
           "row": 735,
-          "quantity": 400
+          "quantity": 900
         },
         {
           "row": 736,
-          "quantity": -2100
+          "quantity": -1600
         },
         {
           "row": 737,
-          "quantity": -20
+          "quantity": -470
         },
         {
           "row": 738,
@@ -7313,11 +7761,11 @@
         },
         {
           "row": 739,
-          "quantity": 583
+          "quantity": 600
         },
         {
           "row": 740,
-          "quantity": -320
+          "quantity": -200
         },
         {
           "row": 741,
@@ -7377,7 +7825,7 @@
         },
         {
           "row": 759,
-          "quantity": -178
+          "quantity": -176
         },
         {
           "row": 761,
@@ -7385,11 +7833,11 @@
         },
         {
           "row": 762,
-          "quantity": 228
+          "quantity": 238
         },
         {
           "row": 763,
-          "quantity": 27
+          "quantity": 37
         },
         {
           "row": 766,
@@ -7440,8 +7888,12 @@
           "quantity": -100
         },
         {
+          "row": 790,
+          "quantity": 10
+        },
+        {
           "row": 791,
-          "quantity": 92
+          "quantity": 102
         },
         {
           "row": 792,
@@ -7601,23 +8053,27 @@
         },
         {
           "row": 833,
-          "quantity": -13400
+          "quantity": -11400
         },
         {
           "row": 834,
           "quantity": -16023
         },
         {
+          "row": 835,
+          "quantity": 5000
+        },
+        {
           "row": 836,
-          "quantity": -44343
+          "quantity": -43343
         },
         {
           "row": 837,
-          "quantity": -1784
+          "quantity": 3216
         },
         {
           "row": 838,
-          "quantity": 56698.548
+          "quantity": 56781.548
         },
         {
           "row": 839,
@@ -7633,7 +8089,7 @@
         },
         {
           "row": 842,
-          "quantity": -171
+          "quantity": -161
         },
         {
           "row": 843,
@@ -7645,7 +8101,7 @@
         },
         {
           "row": 847,
-          "quantity": -7500
+          "quantity": -6500
         },
         {
           "row": 848,
@@ -7653,7 +8109,7 @@
         },
         {
           "row": 849,
-          "quantity": 835
+          "quantity": 35
         },
         {
           "row": 850,
@@ -7661,7 +8117,7 @@
         },
         {
           "row": 851,
-          "quantity": -211
+          "quantity": -187
         },
         {
           "row": 854,
@@ -7669,7 +8125,7 @@
         },
         {
           "row": 855,
-          "quantity": -14039.086
+          "quantity": -19587.286
         },
         {
           "row": 856,
@@ -7677,7 +8133,7 @@
         },
         {
           "row": 857,
-          "quantity": 420
+          "quantity": 434
         },
         {
           "row": 858,
@@ -7741,7 +8197,7 @@
         },
         {
           "row": 877,
-          "quantity": 22050
+          "quantity": 16050
         },
         {
           "row": 879,
@@ -7769,7 +8225,7 @@
         },
         {
           "row": 886,
-          "quantity": -76
+          "quantity": -56
         },
         {
           "row": 887,
@@ -7781,15 +8237,15 @@
         },
         {
           "row": 889,
-          "quantity": 8500
+          "quantity": 34500
         },
         {
           "row": 890,
-          "quantity": -62
+          "quantity": -42
         },
         {
           "row": 891,
-          "quantity": 306
+          "quantity": 314
         },
         {
           "row": 893,
@@ -7801,7 +8257,7 @@
         },
         {
           "row": 896,
-          "quantity": -2160
+          "quantity": -1610
         },
         {
           "row": 897,
@@ -7809,7 +8265,7 @@
         },
         {
           "row": 898,
-          "quantity": 4026
+          "quantity": 7026
         },
         {
           "row": 899,
@@ -7853,7 +8309,7 @@
         },
         {
           "row": 913,
-          "quantity": -1800
+          "quantity": 400
         },
         {
           "row": 914,
@@ -7873,7 +8329,7 @@
         },
         {
           "row": 920,
-          "quantity": 2000
+          "quantity": 2300
         },
         {
           "row": 921,
@@ -7894,10 +8350,6 @@
         {
           "row": 925,
           "quantity": 4360
-        },
-        {
-          "row": 926,
-          "quantity": -500
         },
         {
           "row": 927,
@@ -7968,6 +8420,10 @@
           "quantity": -624
         },
         {
+          "row": 948,
+          "quantity": -2000
+        },
+        {
           "row": 949,
           "quantity": -2402
         },
@@ -7981,7 +8437,7 @@
         },
         {
           "row": 955,
-          "quantity": 500
+          "quantity": 1500
         },
         {
           "row": 956,
@@ -7989,7 +8445,7 @@
         },
         {
           "row": 957,
-          "quantity": -1768
+          "quantity": -1690
         },
         {
           "row": 958,
@@ -8009,7 +8465,7 @@
         },
         {
           "row": 965,
-          "quantity": -145
+          "quantity": -545
         },
         {
           "row": 966,
@@ -8021,7 +8477,7 @@
         },
         {
           "row": 973,
-          "quantity": 492
+          "quantity": 520
         },
         {
           "row": 974,
@@ -8081,7 +8537,7 @@
         },
         {
           "row": 1015,
-          "quantity": 2
+          "quantity": -118
         },
         {
           "row": 1016,
@@ -8101,7 +8557,7 @@
         },
         {
           "row": 1025,
-          "quantity": -4500
+          "quantity": 500
         },
         {
           "row": 1029,
@@ -8129,7 +8585,7 @@
         },
         {
           "row": 1062,
-          "quantity": 200
+          "quantity": 400
         },
         {
           "row": 1064,
@@ -8225,7 +8681,7 @@
         },
         {
           "row": 1163,
-          "quantity": -737
+          "quantity": -730
         },
         {
           "row": 1165,
@@ -8305,7 +8761,7 @@
         },
         {
           "row": 1203,
-          "quantity": -32
+          "quantity": 8
         },
         {
           "row": 1211,
@@ -8325,7 +8781,7 @@
         },
         {
           "row": 1218,
-          "quantity": -14
+          "quantity": 6
         },
         {
           "row": 1220,
@@ -8349,11 +8805,11 @@
         },
         {
           "row": 1230,
-          "quantity": -194
+          "quantity": -190
         },
         {
           "row": 1231,
-          "quantity": -32
+          "quantity": -31
         },
         {
           "row": 1235,
@@ -8361,7 +8817,7 @@
         },
         {
           "row": 1237,
-          "quantity": -20
+          "quantity": -12
         },
         {
           "row": 1239,
@@ -8373,7 +8829,7 @@
         },
         {
           "row": 1244,
-          "quantity": -237
+          "quantity": -236
         },
         {
           "row": 1250,
@@ -8405,7 +8861,7 @@
         },
         {
           "row": 1268,
-          "quantity": -24
+          "quantity": 1
         },
         {
           "row": 1269,
@@ -8417,7 +8873,7 @@
         },
         {
           "row": 1271,
-          "quantity": -59
+          "quantity": -52
         },
         {
           "row": 1276,
@@ -8505,7 +8961,7 @@
         },
         {
           "row": 1319,
-          "quantity": 31
+          "quantity": 39
         },
         {
           "row": 1321,
@@ -8521,7 +8977,7 @@
         },
         {
           "row": 1335,
-          "quantity": -139
+          "quantity": -132
         },
         {
           "row": 1336,
@@ -8541,7 +8997,7 @@
         },
         {
           "row": 1341,
-          "quantity": -166
+          "quantity": -156
         },
         {
           "row": 1343,
@@ -8637,11 +9093,11 @@
         },
         {
           "row": 1380,
-          "quantity": 204
+          "quantity": -1096
         },
         {
           "row": 1381,
-          "quantity": -252
+          "quantity": -352
         },
         {
           "row": 1382,
@@ -8657,7 +9113,7 @@
         },
         {
           "row": 1386,
-          "quantity": -350
+          "quantity": 350
         },
         {
           "row": 1387,
@@ -8701,7 +9157,7 @@
         },
         {
           "row": 1405,
-          "quantity": 100
+          "quantity": -100
         },
         {
           "row": 1406,
@@ -8845,7 +9301,7 @@
         },
         {
           "row": 1456,
-          "quantity": 800
+          "quantity": -400
         },
         {
           "row": 1459,
@@ -8969,11 +9425,11 @@
         },
         {
           "row": 1508,
-          "quantity": -36
+          "quantity": -22
         },
         {
           "row": 1511,
-          "quantity": 487
+          "quantity": 492
         },
         {
           "row": 1513,
@@ -9117,7 +9573,7 @@
         },
         {
           "row": 1578,
-          "quantity": -658
+          "quantity": -958
         },
         {
           "row": 1580,
@@ -9141,19 +9597,19 @@
         },
         {
           "row": 1589,
-          "quantity": 124
+          "quantity": 164
         },
         {
           "row": 1590,
-          "quantity": 223
+          "quantity": 263
         },
         {
           "row": 1591,
-          "quantity": 230
+          "quantity": 270
         },
         {
           "row": 1592,
-          "quantity": 34782.36
+          "quantity": -11317.64
         },
         {
           "row": 1597,
@@ -9185,7 +9641,7 @@
         },
         {
           "row": 1613,
-          "quantity": 182
+          "quantity": -114
         },
         {
           "row": 1619,
@@ -9213,7 +9669,7 @@
         },
         {
           "row": 1629,
-          "quantity": -3865.022
+          "quantity": -3685.022
         },
         {
           "row": 1632,
@@ -9317,7 +9773,7 @@
         },
         {
           "row": 1683,
-          "quantity": -12
+          "quantity": 60
         },
         {
           "row": 1688,
@@ -9325,7 +9781,7 @@
         },
         {
           "row": 1689,
-          "quantity": -256
+          "quantity": -249
         },
         {
           "row": 1690,
@@ -9353,7 +9809,7 @@
         },
         {
           "row": 1700,
-          "quantity": 24
+          "quantity": -56
         },
         {
           "row": 1701,
@@ -9369,7 +9825,7 @@
         },
         {
           "row": 1705,
-          "quantity": 90
+          "quantity": -60
         },
         {
           "row": 1708,
@@ -9381,7 +9837,7 @@
         },
         {
           "row": 1710,
-          "quantity": 8
+          "quantity": -22
         },
         {
           "row": 1713,
@@ -9421,7 +9877,7 @@
         },
         {
           "row": 1729,
-          "quantity": -29700
+          "quantity": -24700
         },
         {
           "row": 1731,
@@ -9441,11 +9897,11 @@
         },
         {
           "row": 1735,
-          "quantity": -12195
+          "quantity": -10195
         },
         {
           "row": 1736,
-          "quantity": -14698
+          "quantity": -13698
         },
         {
           "row": 1737,
@@ -9457,7 +9913,7 @@
         },
         {
           "row": 1739,
-          "quantity": -1596
+          "quantity": -1096
         },
         {
           "row": 1740,
@@ -9489,15 +9945,15 @@
         },
         {
           "row": 1749,
-          "quantity": -117
+          "quantity": -87
         },
         {
           "row": 1750,
-          "quantity": 3900
+          "quantity": 1300
         },
         {
           "row": 1751,
-          "quantity": 500
+          "quantity": -700
         },
         {
           "row": 1752,
@@ -9537,7 +9993,7 @@
         },
         {
           "row": 1771,
-          "quantity": 7940
+          "quantity": -2560
         },
         {
           "row": 1773,
@@ -9549,15 +10005,15 @@
         },
         {
           "row": 1784,
-          "quantity": -1800
+          "quantity": -9600
         },
         {
           "row": 1785,
-          "quantity": 6275
+          "quantity": 2275
         },
         {
           "row": 1786,
-          "quantity": -2000
+          "quantity": -1800
         },
         {
           "row": 1787,
@@ -9589,7 +10045,7 @@
         },
         {
           "row": 1794,
-          "quantity": -587
+          "quantity": -581
         },
         {
           "row": 1795,
@@ -9609,7 +10065,7 @@
         },
         {
           "row": 1803,
-          "quantity": 3
+          "quantity": 28
         },
         {
           "row": 1806,
@@ -9705,7 +10161,7 @@
         },
         {
           "row": 1862,
-          "quantity": -2244
+          "quantity": -2188
         },
         {
           "row": 1863,
@@ -9713,7 +10169,7 @@
         },
         {
           "row": 1864,
-          "quantity": 59
+          "quantity": 60
         },
         {
           "row": 1867,
@@ -9742,6 +10198,10 @@
         {
           "row": 1878,
           "quantity": -1092.0706
+        },
+        {
+          "row": 1879,
+          "quantity": 2
         },
         {
           "row": 1880,
@@ -9865,7 +10325,7 @@
         },
         {
           "row": 1928,
-          "quantity": 400
+          "quantity": 800
         },
         {
           "row": 1930,
@@ -9873,7 +10333,7 @@
         },
         {
           "row": 1931,
-          "quantity": -66
+          "quantity": -36
         },
         {
           "row": 1933,
@@ -9893,7 +10353,7 @@
         },
         {
           "row": 1939,
-          "quantity": 285
+          "quantity": 485
         },
         {
           "row": 1940,
@@ -9901,7 +10361,7 @@
         },
         {
           "row": 1950,
-          "quantity": 324
+          "quantity": -15676
         },
         {
           "row": 1964,
@@ -9921,7 +10381,7 @@
         },
         {
           "row": 1969,
-          "quantity": -60
+          "quantity": -257
         },
         {
           "row": 1970,
@@ -10021,7 +10481,7 @@
         },
         {
           "row": 2022,
-          "quantity": 50
+          "quantity": 250
         },
         {
           "row": 2025,
@@ -10037,7 +10497,7 @@
         },
         {
           "row": 2044,
-          "quantity": 65
+          "quantity": 32
         },
         {
           "row": 2045,
@@ -10073,7 +10533,7 @@
         },
         {
           "row": 2067,
-          "quantity": -1228
+          "quantity": -1622
         },
         {
           "row": 2068,
@@ -10093,7 +10553,7 @@
         },
         {
           "row": 2073,
-          "quantity": 800
+          "quantity": -3300
         },
         {
           "row": 2076,
@@ -10109,7 +10569,7 @@
         },
         {
           "row": 2088,
-          "quantity": 9
+          "quantity": 12
         },
         {
           "row": 2089,
@@ -10193,7 +10653,7 @@
         },
         {
           "row": 2155,
-          "quantity": -45
+          "quantity": -5
         },
         {
           "row": 2157,
@@ -10289,11 +10749,11 @@
         },
         {
           "row": 2223,
-          "quantity": -26
+          "quantity": -18
         },
         {
           "row": 2224,
-          "quantity": -28
+          "quantity": -12
         },
         {
           "row": 2226,
@@ -10305,7 +10765,7 @@
         },
         {
           "row": 2235,
-          "quantity": -97
+          "quantity": -89
         },
         {
           "row": 2236,
@@ -10325,7 +10785,7 @@
         },
         {
           "row": 2261,
-          "quantity": -24
+          "quantity": -11
         },
         {
           "row": 2264,
@@ -10337,7 +10797,7 @@
         },
         {
           "row": 2302,
-          "quantity": -46
+          "quantity": -2296
         },
         {
           "row": 2308,
@@ -10345,7 +10805,7 @@
         },
         {
           "row": 2314,
-          "quantity": 20
+          "quantity": -100
         },
         {
           "row": 2320,
@@ -10353,7 +10813,7 @@
         },
         {
           "row": 2321,
-          "quantity": -288
+          "quantity": -264
         },
         {
           "row": 2322,
@@ -10413,7 +10873,7 @@
         },
         {
           "row": 2350,
-          "quantity": -140
+          "quantity": 60
         },
         {
           "row": 2352,
@@ -10425,7 +10885,7 @@
         },
         {
           "row": 2355,
-          "quantity": -22
+          "quantity": -15
         },
         {
           "row": 2357,
@@ -10465,7 +10925,7 @@
         },
         {
           "row": 2383,
-          "quantity": -27
+          "quantity": -26
         },
         {
           "row": 2385,
@@ -10481,7 +10941,7 @@
         },
         {
           "row": 2400,
-          "quantity": -40
+          "quantity": 560
         },
         {
           "row": 2401,
@@ -10605,7 +11065,7 @@
         },
         {
           "row": 2517,
-          "quantity": -2048
+          "quantity": -1548
         },
         {
           "row": 2521,
@@ -10669,11 +11129,11 @@
         },
         {
           "row": 2587,
-          "quantity": 203
+          "quantity": 235
         },
         {
           "row": 2588,
-          "quantity": -4
+          "quantity": 28
         },
         {
           "row": 2589,
@@ -10709,11 +11169,11 @@
         },
         {
           "row": 2616,
-          "quantity": -77
+          "quantity": -80
         },
         {
           "row": 2617,
-          "quantity": -73
+          "quantity": -76
         },
         {
           "row": 2618,
@@ -10721,7 +11181,7 @@
         },
         {
           "row": 2619,
-          "quantity": -139
+          "quantity": -145
         },
         {
           "row": 2624,
@@ -10737,7 +11197,7 @@
         },
         {
           "row": 2637,
-          "quantity": -6880
+          "quantity": -5880
         },
         {
           "row": 2641,
@@ -10813,7 +11273,7 @@
         },
         {
           "row": 2682,
-          "quantity": 36
+          "quantity": 93
         },
         {
           "row": 2683,
@@ -10865,7 +11325,7 @@
         },
         {
           "row": 2721,
-          "quantity": 1
+          "quantity": -1
         },
         {
           "row": 2726,
@@ -10989,7 +11449,7 @@
         },
         {
           "row": 2828,
-          "quantity": -2608
+          "quantity": -1608
         },
         {
           "row": 2829,
@@ -11073,7 +11533,7 @@
         },
         {
           "row": 2882,
-          "quantity": -3225
+          "quantity": -2725
         },
         {
           "row": 2883,
@@ -11108,16 +11568,48 @@
           "quantity": 20
         },
         {
+          "row": 2910,
+          "quantity": 20
+        },
+        {
+          "row": 2912,
+          "quantity": 20
+        },
+        {
           "row": 2915,
-          "quantity": -2
+          "quantity": 18
         },
         {
           "row": 2916,
           "quantity": -23
         },
         {
+          "row": 2917,
+          "quantity": 20
+        },
+        {
+          "row": 2919,
+          "quantity": 10
+        },
+        {
+          "row": 2920,
+          "quantity": 10
+        },
+        {
+          "row": 2922,
+          "quantity": 60
+        },
+        {
+          "row": 2928,
+          "quantity": 20
+        },
+        {
           "row": 2929,
-          "quantity": -1
+          "quantity": 19
+        },
+        {
+          "row": 2930,
+          "quantity": 10
         },
         {
           "row": 2931,
@@ -11133,15 +11625,11 @@
         },
         {
           "row": 2934,
-          "quantity": 225
+          "quantity": 226
         },
         {
           "row": 2939,
           "quantity": 103
-        },
-        {
-          "row": 2940,
-          "quantity": -1
         },
         {
           "row": 2943,
@@ -11149,7 +11637,7 @@
         },
         {
           "row": 2951,
-          "quantity": -564.3
+          "quantity": 947
         },
         {
           "row": 2954,
@@ -11173,7 +11661,7 @@
         },
         {
           "row": 2967,
-          "quantity": -140
+          "quantity": -3340
         },
         {
           "row": 2970,
@@ -11189,7 +11677,7 @@
         },
         {
           "row": 2978,
-          "quantity": 140
+          "quantity": 145
         },
         {
           "row": 2979,
@@ -11201,11 +11689,11 @@
         },
         {
           "row": 2987,
-          "quantity": -33
+          "quantity": -32
         },
         {
           "row": 2988,
-          "quantity": -35
+          "quantity": -34
         },
         {
           "row": 2989,
@@ -11253,11 +11741,11 @@
         },
         {
           "row": 3019,
-          "quantity": -3500
+          "quantity": -2500
         },
         {
           "row": 3022,
-          "quantity": -2643
+          "quantity": -2143
         },
         {
           "row": 3023,
@@ -11269,7 +11757,7 @@
         },
         {
           "row": 3030,
-          "quantity": 81
+          "quantity": 87
         },
         {
           "row": 3031,
@@ -11281,7 +11769,7 @@
         },
         {
           "row": 3036,
-          "quantity": -2002
+          "quantity": -2
         },
         {
           "row": 3037,
@@ -11337,19 +11825,15 @@
         },
         {
           "row": 3064,
-          "quantity": -3300
+          "quantity": -2300
         },
         {
           "row": 3066,
           "quantity": -1389
         },
         {
-          "row": 3077,
-          "quantity": -500
-        },
-        {
           "row": 3078,
-          "quantity": 6800
+          "quantity": 9800
         },
         {
           "row": 3079,
@@ -11413,11 +11897,11 @@
         },
         {
           "row": 3114,
-          "quantity": 216
+          "quantity": 223
         },
         {
           "row": 3115,
-          "quantity": 30
+          "quantity": 31
         },
         {
           "row": 3116,
@@ -11469,7 +11953,7 @@
         },
         {
           "row": 3135,
-          "quantity": -7402
+          "quantity": -6902
         },
         {
           "row": 3136,
@@ -11477,11 +11961,11 @@
         },
         {
           "row": 3140,
-          "quantity": -600
+          "quantity": -100
         },
         {
           "row": 3145,
-          "quantity": 13142.1
+          "quantity": 14562.1
         },
         {
           "row": 3155,
@@ -11633,7 +12117,7 @@
         },
         {
           "row": 3280,
-          "quantity": -18400
+          "quantity": -14400
         },
         {
           "row": 3283,
@@ -11645,7 +12129,7 @@
         },
         {
           "row": 3285,
-          "quantity": -2684
+          "quantity": -1684
         },
         {
           "row": 3286,
@@ -11665,7 +12149,7 @@
         },
         {
           "row": 3296,
-          "quantity": 82
+          "quantity": 102
         },
         {
           "row": 3297,
@@ -11761,7 +12245,7 @@
         },
         {
           "row": 3354,
-          "quantity": -5987.52
+          "quantity": -6239.52
         },
         {
           "row": 3356,
@@ -11801,7 +12285,7 @@
         },
         {
           "row": 3386,
-          "quantity": -33
+          "quantity": -25
         },
         {
           "row": 3388,
@@ -11905,7 +12389,7 @@
         },
         {
           "row": 3424,
-          "quantity": -72
+          "quantity": -12
         },
         {
           "row": 3425,
@@ -12109,7 +12593,7 @@
         },
         {
           "row": 3506,
-          "quantity": -9
+          "quantity": -5
         },
         {
           "row": 3507,
@@ -12133,11 +12617,15 @@
         },
         {
           "row": 3512,
-          "quantity": 3
+          "quantity": 53
         },
         {
           "row": 3513,
           "quantity": -11
+        },
+        {
+          "row": 3514,
+          "quantity": 30
         },
         {
           "row": 3515,
@@ -12273,7 +12761,7 @@
         },
         {
           "row": 3550,
-          "quantity": -170
+          "quantity": -128
         },
         {
           "row": 3551,
@@ -12377,7 +12865,7 @@
         },
         {
           "row": 3610,
-          "quantity": -170
+          "quantity": 330
         },
         {
           "row": 3611,
@@ -12653,11 +13141,11 @@
         },
         {
           "row": 3705,
-          "quantity": 42
+          "quantity": -1358
         },
         {
           "row": 3706,
-          "quantity": 42
+          "quantity": -1358
         },
         {
           "row": 3707,
@@ -12685,7 +13173,7 @@
         },
         {
           "row": 3718,
-          "quantity": -25
+          "quantity": -45
         },
         {
           "row": 3719,
@@ -12725,15 +13213,15 @@
         },
         {
           "row": 3736,
-          "quantity": -1781
+          "quantity": -1757
         },
         {
           "row": 3738,
-          "quantity": -387
+          "quantity": -379
         },
         {
           "row": 3739,
-          "quantity": 1000
+          "quantity": 4000
         },
         {
           "row": 3743,
@@ -12757,7 +13245,7 @@
         },
         {
           "row": 3749,
-          "quantity": 28
+          "quantity": 38
         },
         {
           "row": 3750,
@@ -12833,7 +13321,7 @@
         },
         {
           "row": 3776,
-          "quantity": 14
+          "quantity": -14
         },
         {
           "row": 3780,
@@ -12920,6 +13408,10 @@
           "quantity": -104
         },
         {
+          "row": 3837,
+          "quantity": 40
+        },
+        {
           "row": 3838,
           "quantity": -730
         },
@@ -12937,7 +13429,7 @@
         },
         {
           "row": 3847,
-          "quantity": 550
+          "quantity": -1325
         },
         {
           "row": 3848,
@@ -13100,6 +13592,10 @@
           "quantity": 14950
         },
         {
+          "row": 3977,
+          "quantity": 120
+        },
+        {
           "row": 3979,
           "quantity": -337
         },
@@ -13113,7 +13609,7 @@
         },
         {
           "row": 3984,
-          "quantity": -6000
+          "quantity": -1000
         },
         {
           "row": 3991,
@@ -13121,7 +13617,7 @@
         },
         {
           "row": 3993,
-          "quantity": -232
+          "quantity": -228
         },
         {
           "row": 3995,
@@ -13149,7 +13645,7 @@
         },
         {
           "row": 4004,
-          "quantity": -5
+          "quantity": 3
         },
         {
           "row": 4005,
@@ -13177,7 +13673,7 @@
         },
         {
           "row": 4027,
-          "quantity": 6
+          "quantity": -14
         },
         {
           "row": 4028,
@@ -13241,7 +13737,7 @@
         },
         {
           "row": 4077,
-          "quantity": -3
+          "quantity": 1
         },
         {
           "row": 4078,
@@ -13257,7 +13753,7 @@
         },
         {
           "row": 4082,
-          "quantity": -10
+          "quantity": -6
         },
         {
           "row": 4084,
@@ -13297,7 +13793,7 @@
         },
         {
           "row": 4101,
-          "quantity": 11
+          "quantity": 12
         },
         {
           "row": 4102,
@@ -13341,7 +13837,7 @@
         },
         {
           "row": 4135,
-          "quantity": 770
+          "quantity": 777
         },
         {
           "row": 4137,
@@ -13381,7 +13877,7 @@
         },
         {
           "row": 4171,
-          "quantity": -488
+          "quantity": -888
         },
         {
           "row": 4172,
@@ -13401,7 +13897,7 @@
         },
         {
           "row": 4177,
-          "quantity": 1120
+          "quantity": 1320
         },
         {
           "row": 4181,
@@ -13437,7 +13933,7 @@
         },
         {
           "row": 4199,
-          "quantity": -6
+          "quantity": 5
         },
         {
           "row": 4201,
@@ -13445,7 +13941,7 @@
         },
         {
           "row": 4202,
-          "quantity": 52
+          "quantity": 60
         },
         {
           "row": 4205,
@@ -13493,7 +13989,7 @@
         },
         {
           "row": 4224,
-          "quantity": -155
+          "quantity": -141
         },
         {
           "row": 4226,
@@ -13561,7 +14057,7 @@
         },
         {
           "row": 4254,
-          "quantity": -15
+          "quantity": 5
         },
         {
           "row": 4255,
@@ -13585,7 +14081,7 @@
         },
         {
           "row": 4262,
-          "quantity": -132
+          "quantity": -133
         },
         {
           "row": 4263,
@@ -13601,19 +14097,19 @@
         },
         {
           "row": 4267,
-          "quantity": -212
+          "quantity": -205
         },
         {
           "row": 4268,
-          "quantity": -446
+          "quantity": -439
         },
         {
           "row": 4269,
-          "quantity": -310
+          "quantity": -303
         },
         {
           "row": 4270,
-          "quantity": -53
+          "quantity": -46
         },
         {
           "row": 4272,
@@ -13645,7 +14141,7 @@
         },
         {
           "row": 4280,
-          "quantity": -1328
+          "quantity": -1300
         },
         {
           "row": 4281,
@@ -13657,7 +14153,7 @@
         },
         {
           "row": 4283,
-          "quantity": -13
+          "quantity": -12
         },
         {
           "row": 4284,
@@ -13665,7 +14161,7 @@
         },
         {
           "row": 4285,
-          "quantity": -16
+          "quantity": -9
         },
         {
           "row": 4286,
@@ -13686,10 +14182,6 @@
         {
           "row": 4294,
           "quantity": -18
-        },
-        {
-          "row": 4295,
-          "quantity": -7
         },
         {
           "row": 4300,
@@ -13721,7 +14213,7 @@
         },
         {
           "row": 4308,
-          "quantity": 56
+          "quantity": 16
         },
         {
           "row": 4309,
@@ -13753,7 +14245,7 @@
         },
         {
           "row": 4317,
-          "quantity": 55
+          "quantity": -45
         },
         {
           "row": 4318,
@@ -13765,7 +14257,7 @@
         },
         {
           "row": 4320,
-          "quantity": -408
+          "quantity": -401
         },
         {
           "row": 4321,
@@ -13777,7 +14269,7 @@
         },
         {
           "row": 4323,
-          "quantity": 250
+          "quantity": 298
         },
         {
           "row": 4324,
@@ -13797,7 +14289,7 @@
         },
         {
           "row": 4332,
-          "quantity": -79
+          "quantity": -71
         },
         {
           "row": 4334,
@@ -13821,15 +14313,19 @@
         },
         {
           "row": 4364,
-          "quantity": 46
+          "quantity": 62
         },
         {
           "row": 4365,
-          "quantity": -2
+          "quantity": 6
+        },
+        {
+          "row": 4366,
+          "quantity": 8
         },
         {
           "row": 4367,
-          "quantity": -130
+          "quantity": -118
         },
         {
           "row": 4368,
@@ -13837,11 +14333,11 @@
         },
         {
           "row": 4369,
-          "quantity": -2
+          "quantity": 6
         },
         {
           "row": 4370,
-          "quantity": -98
+          "quantity": -90
         },
         {
           "row": 4372,
@@ -13861,7 +14357,7 @@
         },
         {
           "row": 4377,
-          "quantity": -24
+          "quantity": 76
         },
         {
           "row": 4380,
@@ -13921,7 +14417,7 @@
         },
         {
           "row": 4406,
-          "quantity": 21
+          "quantity": 31
         },
         {
           "row": 4407,
@@ -13980,8 +14476,12 @@
           "quantity": -78
         },
         {
+          "row": 4422,
+          "quantity": 12
+        },
+        {
           "row": 4423,
-          "quantity": -32
+          "quantity": -19
         },
         {
           "row": 4424,
@@ -14001,7 +14501,7 @@
         },
         {
           "row": 4429,
-          "quantity": -108
+          "quantity": -88
         },
         {
           "row": 4430,
@@ -14037,7 +14537,7 @@
         },
         {
           "row": 4445,
-          "quantity": 50
+          "quantity": 200
         },
         {
           "row": 4450,
@@ -14077,7 +14577,7 @@
         },
         {
           "row": 4466,
-          "quantity": 15500
+          "quantity": 9400
         },
         {
           "row": 4467,
@@ -14105,7 +14605,7 @@
         },
         {
           "row": 4474,
-          "quantity": -10
+          "quantity": 40
         },
         {
           "row": 4476,
@@ -14153,7 +14653,7 @@
         },
         {
           "row": 4528,
-          "quantity": -80
+          "quantity": -86
         },
         {
           "row": 4529,
@@ -14169,7 +14669,7 @@
         },
         {
           "row": 4532,
-          "quantity": -102
+          "quantity": -108
         },
         {
           "row": 4533,
@@ -14177,15 +14677,15 @@
         },
         {
           "row": 4534,
-          "quantity": -80
+          "quantity": -86
         },
         {
           "row": 4535,
-          "quantity": -80
+          "quantity": -86
         },
         {
           "row": 4536,
-          "quantity": -14
+          "quantity": -1
         },
         {
           "row": 4537,
@@ -14197,7 +14697,7 @@
         },
         {
           "row": 4541,
-          "quantity": -49
+          "quantity": -42
         },
         {
           "row": 4542,
@@ -14205,7 +14705,7 @@
         },
         {
           "row": 4543,
-          "quantity": -15
+          "quantity": 1
         },
         {
           "row": 4544,
@@ -14233,11 +14733,11 @@
         },
         {
           "row": 4556,
-          "quantity": -80
+          "quantity": -30
         },
         {
           "row": 4560,
-          "quantity": -1206
+          "quantity": -1006
         },
         {
           "row": 4561,
@@ -14376,12 +14876,24 @@
           "quantity": -30
         },
         {
+          "row": 4643,
+          "quantity": 20
+        },
+        {
           "row": 4644,
           "quantity": -26
         },
         {
+          "row": 4647,
+          "quantity": 20
+        },
+        {
           "row": 4654,
           "quantity": -13
+        },
+        {
+          "row": 4666,
+          "quantity": 60
         },
         {
           "row": 4668,
@@ -14397,7 +14909,7 @@
         },
         {
           "row": 4676,
-          "quantity": -4315.285
+          "quantity": -4035.285
         },
         {
           "row": 4679,
@@ -14585,11 +15097,11 @@
         },
         {
           "row": 4778,
-          "quantity": -1
+          "quantity": 9
         },
         {
           "row": 4779,
-          "quantity": -1
+          "quantity": 9
         },
         {
           "row": 4780,
@@ -14625,7 +15137,7 @@
         },
         {
           "row": 4804,
-          "quantity": -9027.439
+          "quantity": -8407.439
         },
         {
           "row": 4806,
@@ -14657,7 +15169,7 @@
         },
         {
           "row": 4816,
-          "quantity": -201
+          "quantity": -200
         },
         {
           "row": 4817,
@@ -14690,6 +15202,10 @@
         {
           "row": 4831,
           "quantity": -26
+        },
+        {
+          "row": 4836,
+          "quantity": 50
         },
         {
           "row": 4838,
@@ -14769,7 +15285,7 @@
         },
         {
           "row": 4935,
-          "quantity": 35
+          "quantity": 51
         },
         {
           "row": 4939,
@@ -14893,7 +15409,7 @@
         },
         {
           "row": 4978,
-          "quantity": 751
+          "quantity": -289
         },
         {
           "row": 4983,
@@ -14925,7 +15441,7 @@
         },
         {
           "row": 5016,
-          "quantity": 80
+          "quantity": 94
         },
         {
           "row": 5018,
@@ -15057,7 +15573,7 @@
         },
         {
           "row": 5138,
-          "quantity": 18
+          "quantity": 38
         },
         {
           "row": 5139,
@@ -15065,7 +15581,7 @@
         },
         {
           "row": 5140,
-          "quantity": 601
+          "quantity": 451
         },
         {
           "row": 5153,
@@ -15080,16 +15596,40 @@
           "quantity": 3
         },
         {
+          "row": 5173,
+          "quantity": 10
+        },
+        {
+          "row": 5174,
+          "quantity": 10
+        },
+        {
+          "row": 5175,
+          "quantity": 10
+        },
+        {
           "row": 5177,
           "quantity": -197
         },
         {
+          "row": 5178,
+          "quantity": 10
+        },
+        {
+          "row": 5181,
+          "quantity": 20
+        },
+        {
           "row": 5183,
-          "quantity": -11
+          "quantity": 21
         },
         {
           "row": 5187,
           "quantity": -15
+        },
+        {
+          "row": 5189,
+          "quantity": 10
         },
         {
           "row": 5190,
@@ -15109,7 +15649,7 @@
         },
         {
           "row": 5206,
-          "quantity": -24
+          "quantity": -16
         },
         {
           "row": 5207,
@@ -15121,7 +15661,7 @@
         },
         {
           "row": 5216,
-          "quantity": 23
+          "quantity": 53
         },
         {
           "row": 5234,
@@ -15237,7 +15777,7 @@
         },
         {
           "row": 5358,
-          "quantity": -58
+          "quantity": -38
         },
         {
           "row": 5360,
@@ -15416,8 +15956,16 @@
           "quantity": -16
         },
         {
+          "row": 5417,
+          "quantity": 20
+        },
+        {
           "row": 5418,
           "quantity": -92
+        },
+        {
+          "row": 5420,
+          "quantity": 10
         },
         {
           "row": 5424,
@@ -15434,6 +15982,26 @@
         {
           "row": 5428,
           "quantity": 6
+        },
+        {
+          "row": 5432,
+          "quantity": 10
+        },
+        {
+          "row": 5433,
+          "quantity": 10
+        },
+        {
+          "row": 5434,
+          "quantity": 10
+        },
+        {
+          "row": 5435,
+          "quantity": 10
+        },
+        {
+          "row": 5436,
+          "quantity": 10
         },
         {
           "row": 5437,
@@ -15489,7 +16057,7 @@
         },
         {
           "row": 5524,
-          "quantity": 1184
+          "quantity": -136
         },
         {
           "row": 5525,
@@ -15501,7 +16069,7 @@
         },
         {
           "row": 5527,
-          "quantity": -29700
+          "quantity": -24700
         },
         {
           "row": 5528,
@@ -15517,11 +16085,11 @@
         },
         {
           "row": 5533,
-          "quantity": -1784
+          "quantity": 3216
         },
         {
           "row": 5534,
-          "quantity": -21
+          "quantity": -17
         },
         {
           "row": 5535,
@@ -15529,7 +16097,7 @@
         },
         {
           "row": 5536,
-          "quantity": 140
+          "quantity": 145
         },
         {
           "row": 5538,
@@ -15537,15 +16105,15 @@
         },
         {
           "row": 5539,
-          "quantity": 487
+          "quantity": 492
         },
         {
           "row": 5540,
-          "quantity": 309
+          "quantity": 436
         },
         {
           "row": 5541,
-          "quantity": 156
+          "quantity": 163
         },
         {
           "row": 5542,
@@ -15557,11 +16125,11 @@
         },
         {
           "row": 5544,
-          "quantity": -14698
+          "quantity": -13698
         },
         {
           "row": 5545,
-          "quantity": -7500
+          "quantity": -6500
         },
         {
           "row": 5546,
@@ -15569,11 +16137,11 @@
         },
         {
           "row": 5547,
-          "quantity": -60
+          "quantity": -257
         },
         {
           "row": 5548,
-          "quantity": 420
+          "quantity": 434
         },
         {
           "row": 5549,
@@ -15585,7 +16153,7 @@
         },
         {
           "row": 5551,
-          "quantity": -139
+          "quantity": -132
         },
         {
           "row": 5552,
@@ -15653,7 +16221,7 @@
         },
         {
           "row": 5568,
-          "quantity": -587
+          "quantity": -581
         },
         {
           "row": 5569,
@@ -15673,7 +16241,7 @@
         },
         {
           "row": 5573,
-          "quantity": -1596
+          "quantity": -1096
         },
         {
           "row": 5574,
@@ -15689,11 +16257,11 @@
         },
         {
           "row": 5577,
-          "quantity": 2000
+          "quantity": 2300
         },
         {
           "row": 5578,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 5579,
@@ -15725,7 +16293,7 @@
         },
         {
           "row": 5586,
-          "quantity": -29700
+          "quantity": -24700
         },
         {
           "row": 5587,
@@ -15733,7 +16301,7 @@
         },
         {
           "row": 5588,
-          "quantity": 1000
+          "quantity": 4000
         },
         {
           "row": 5589,
@@ -15765,7 +16333,7 @@
         },
         {
           "row": 5597,
-          "quantity": 550
+          "quantity": -1325
         },
         {
           "row": 5598,
@@ -15777,19 +16345,19 @@
         },
         {
           "row": 5600,
-          "quantity": 22050
+          "quantity": 16050
         },
         {
           "row": 5601,
-          "quantity": -3225
+          "quantity": -2725
         },
         {
           "row": 5602,
-          "quantity": -4820
+          "quantity": -4420
         },
         {
           "row": 5603,
-          "quantity": -6880
+          "quantity": -5880
         },
         {
           "row": 5604,
@@ -15821,15 +16389,15 @@
         },
         {
           "row": 5611,
-          "quantity": -1502
+          "quantity": -1462
         },
         {
           "row": 5612,
-          "quantity": 4026
+          "quantity": 7026
         },
         {
           "row": 5613,
-          "quantity": -2643
+          "quantity": -2143
         },
         {
           "row": 5614,
@@ -15845,7 +16413,7 @@
         },
         {
           "row": 5617,
-          "quantity": -2002
+          "quantity": -2
         },
         {
           "row": 5618,
@@ -15857,27 +16425,27 @@
         },
         {
           "row": 5620,
-          "quantity": 500
+          "quantity": 1500
         },
         {
           "row": 5621,
-          "quantity": -2244
+          "quantity": -2188
         },
         {
           "row": 5622,
-          "quantity": -256
+          "quantity": -249
         },
         {
           "row": 5623,
-          "quantity": -1203
+          "quantity": -1196
         },
         {
           "row": 5624,
-          "quantity": -212
+          "quantity": -205
         },
         {
           "row": 5625,
-          "quantity": -446
+          "quantity": -439
         },
         {
           "row": 5626,
@@ -15885,39 +16453,39 @@
         },
         {
           "row": 5627,
-          "quantity": 400
+          "quantity": 800
         },
         {
           "row": 5628,
-          "quantity": -310
+          "quantity": -303
         },
         {
           "row": 5629,
-          "quantity": -737
+          "quantity": -730
         },
         {
           "row": 5630,
-          "quantity": -53
+          "quantity": -46
         },
         {
           "row": 5631,
-          "quantity": -288
+          "quantity": -281
         },
         {
           "row": 5632,
-          "quantity": 80
+          "quantity": 94
         },
         {
           "row": 5633,
-          "quantity": -59
+          "quantity": -52
         },
         {
           "row": 5634,
-          "quantity": 1332
+          "quantity": 1346
         },
         {
           "row": 5635,
-          "quantity": -170
+          "quantity": -128
         },
         {
           "row": 5636,
@@ -15925,7 +16493,7 @@
         },
         {
           "row": 5637,
-          "quantity": 313
+          "quantity": 301
         },
         {
           "row": 5638,
@@ -15937,11 +16505,11 @@
         },
         {
           "row": 5640,
-          "quantity": 67300
+          "quantity": 67340
         },
         {
           "row": 5641,
-          "quantity": -3300
+          "quantity": -2300
         },
         {
           "row": 5642,
@@ -15953,15 +16521,15 @@
         },
         {
           "row": 5644,
-          "quantity": -1328
+          "quantity": -1300
         },
         {
           "row": 5645,
-          "quantity": -408
+          "quantity": -401
         },
         {
           "row": 5646,
-          "quantity": -25
+          "quantity": -18
         },
         {
           "row": 5648,
@@ -15981,27 +16549,23 @@
         },
         {
           "row": 5652,
-          "quantity": -19
+          "quantity": -14
         },
         {
-          "row": 5654,
-          "quantity": -5
-        },
-        {
-          "row": 5656,
-          "quantity": -7
+          "row": 5653,
+          "quantity": 20
         },
         {
           "row": 5657,
-          "quantity": -21
+          "quantity": -17
         },
         {
           "row": 5658,
-          "quantity": -12
+          "quantity": -2
         },
         {
           "row": 5660,
-          "quantity": 112
+          "quantity": 536
         },
         {
           "row": 5661,
@@ -16009,31 +16573,31 @@
         },
         {
           "row": 5662,
-          "quantity": -155
+          "quantity": -141
         },
         {
           "row": 5663,
-          "quantity": 3
+          "quantity": 10
         },
         {
           "row": 5664,
-          "quantity": -3
+          "quantity": 1
         },
         {
           "row": 5665,
-          "quantity": -1768
+          "quantity": -1690
         },
         {
           "row": 5666,
-          "quantity": -356
+          "quantity": -349
         },
         {
           "row": 5667,
-          "quantity": 216
+          "quantity": 223
         },
         {
           "row": 5668,
-          "quantity": -969
+          "quantity": -945
         },
         {
           "row": 5669,
@@ -16041,7 +16605,7 @@
         },
         {
           "row": 5670,
-          "quantity": -5682
+          "quantity": -4642
         },
         {
           "row": 5671,
@@ -16049,7 +16613,7 @@
         },
         {
           "row": 5672,
-          "quantity": -888
+          "quantity": -860
         },
         {
           "row": 5674,
@@ -16065,7 +16629,7 @@
         },
         {
           "row": 5677,
-          "quantity": -2608
+          "quantity": -1608
         },
         {
           "row": 5678,
@@ -16105,7 +16669,7 @@
         },
         {
           "row": 5687,
-          "quantity": 65
+          "quantity": 32
         },
         {
           "row": 5688,
@@ -16149,7 +16713,7 @@
         },
         {
           "row": 5699,
-          "quantity": 601
+          "quantity": 451
         },
         {
           "row": 5700,
@@ -16177,7 +16741,7 @@
         },
         {
           "row": 5706,
-          "quantity": -1784
+          "quantity": 3216
         },
         {
           "row": 5708,
@@ -16185,7 +16749,7 @@
         },
         {
           "row": 5710,
-          "quantity": 140
+          "quantity": 145
         },
         {
           "row": 5712,
@@ -16197,19 +16761,19 @@
         },
         {
           "row": 5714,
-          "quantity": 156
+          "quantity": 163
         },
         {
           "row": 5715,
-          "quantity": 487
+          "quantity": 492
         },
         {
           "row": 5716,
-          "quantity": -60
+          "quantity": -257
         },
         {
           "row": 5717,
-          "quantity": 420
+          "quantity": 434
         },
         {
           "row": 5718,
@@ -16217,11 +16781,11 @@
         },
         {
           "row": 5719,
-          "quantity": -14698
+          "quantity": -13698
         },
         {
           "row": 5720,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 5721,
@@ -16233,7 +16797,7 @@
         },
         {
           "row": 5723,
-          "quantity": -6880
+          "quantity": -5880
         },
         {
           "row": 5724,
@@ -16257,7 +16821,7 @@
         },
         {
           "row": 5729,
-          "quantity": -2048
+          "quantity": -1548
         },
         {
           "row": 5731,
@@ -16281,11 +16845,11 @@
         },
         {
           "row": 5736,
-          "quantity": 22050
+          "quantity": 16050
         },
         {
           "row": 5737,
-          "quantity": -7500
+          "quantity": -6500
         },
         {
           "row": 5738,
@@ -16309,7 +16873,7 @@
         },
         {
           "row": 5743,
-          "quantity": -11
+          "quantity": -10
         },
         {
           "row": 5744,
@@ -16337,7 +16901,7 @@
         },
         {
           "row": 5750,
-          "quantity": -29700
+          "quantity": -24700
         },
         {
           "row": 5751,
@@ -16345,7 +16909,7 @@
         },
         {
           "row": 5752,
-          "quantity": 1000
+          "quantity": 4000
         },
         {
           "row": 5753,
@@ -16373,7 +16937,7 @@
         },
         {
           "row": 5760,
-          "quantity": 550
+          "quantity": -1325
         },
         {
           "row": 5761,
@@ -16385,11 +16949,11 @@
         },
         {
           "row": 5763,
-          "quantity": -3225
+          "quantity": -2725
         },
         {
           "row": 5764,
-          "quantity": -4820
+          "quantity": -4420
         },
         {
           "row": 5765,
@@ -16409,7 +16973,7 @@
         },
         {
           "row": 5769,
-          "quantity": 4026
+          "quantity": 7026
         },
         {
           "row": 5770,
@@ -16425,7 +16989,7 @@
         },
         {
           "row": 5773,
-          "quantity": -2002
+          "quantity": -2
         },
         {
           "row": 5774,
@@ -16441,11 +17005,11 @@
         },
         {
           "row": 5777,
-          "quantity": -1502
+          "quantity": -1462
         },
         {
           "row": 5778,
-          "quantity": -2643
+          "quantity": -2143
         },
         {
           "row": 5779,
@@ -16465,15 +17029,15 @@
         },
         {
           "row": 5785,
-          "quantity": 203
+          "quantity": 235
         },
         {
           "row": 5786,
-          "quantity": -1768
+          "quantity": -1690
         },
         {
           "row": 5787,
-          "quantity": 9
+          "quantity": 12
         },
         {
           "row": 5788,
@@ -16493,7 +17057,7 @@
         },
         {
           "row": 5792,
-          "quantity": 65
+          "quantity": 32
         },
         {
           "row": 5793,
@@ -16533,7 +17097,7 @@
         },
         {
           "row": 5804,
-          "quantity": -587
+          "quantity": -581
         },
         {
           "row": 5805,
@@ -16561,7 +17125,7 @@
         },
         {
           "row": 5811,
-          "quantity": -1596
+          "quantity": -1096
         },
         {
           "row": 5812,
@@ -16573,11 +17137,11 @@
         },
         {
           "row": 5814,
-          "quantity": 2000
+          "quantity": 2300
         },
         {
           "row": 5815,
-          "quantity": 20
+          "quantity": 16
         },
         {
           "row": 5816,
@@ -16625,7 +17189,7 @@
         },
         {
           "row": 5831,
-          "quantity": 601
+          "quantity": 451
         },
         {
           "row": 5832,
@@ -16641,11 +17205,11 @@
         },
         {
           "row": 5835,
-          "quantity": 216
+          "quantity": 223
         },
         {
           "row": 5836,
-          "quantity": 1332
+          "quantity": 1346
         },
         {
           "row": 5837,
@@ -16657,7 +17221,7 @@
         },
         {
           "row": 5839,
-          "quantity": -1784
+          "quantity": 3216
         },
         {
           "row": 5840,
@@ -16665,7 +17229,11 @@
         },
         {
           "row": 5841,
-          "quantity": -59
+          "quantity": -52
+        },
+        {
+          "row": 5842,
+          "quantity": 12
         },
         {
           "row": 5844,
@@ -16681,23 +17249,23 @@
         },
         {
           "row": 5847,
-          "quantity": 12
+          "quantity": 84
         },
         {
           "row": 5848,
-          "quantity": -12
+          "quantity": 60
         },
         {
           "row": 5849,
-          "quantity": -16
+          "quantity": 56
+        },
+        {
+          "row": 5850,
+          "quantity": 40
         },
         {
           "row": 5851,
           "quantity": 13368.152
-        },
-        {
-          "row": 5852,
-          "quantity": -500
         },
         {
           "row": 5853,
@@ -16733,11 +17301,11 @@
         },
         {
           "row": 5861,
-          "quantity": 80
+          "quantity": 94
         },
         {
           "row": 5862,
-          "quantity": -600
+          "quantity": -100
         },
         {
           "row": 5863,
@@ -16745,15 +17313,15 @@
         },
         {
           "row": 5864,
-          "quantity": -27
+          "quantity": -26
         },
         {
           "row": 5865,
-          "quantity": 67300
+          "quantity": 67340
         },
         {
           "row": 5866,
-          "quantity": 800
+          "quantity": -400
         },
         {
           "row": 5867,
@@ -16765,7 +17333,7 @@
         },
         {
           "row": 5869,
-          "quantity": -24
+          "quantity": -11
         },
         {
           "row": 5870,
@@ -16777,7 +17345,7 @@
         },
         {
           "row": 5884,
-          "quantity": -32
+          "quantity": -19
         },
         {
           "row": 5885,
@@ -16813,7 +17381,7 @@
         },
         {
           "row": 5900,
-          "quantity": 21
+          "quantity": 31
         },
         {
           "row": 5901,
@@ -16821,7 +17389,7 @@
         },
         {
           "row": 5902,
-          "quantity": 1
+          "quantity": 11
         },
         {
           "row": 5903,
@@ -16829,7 +17397,7 @@
         },
         {
           "row": 5904,
-          "quantity": 57
+          "quantity": 52
         },
         {
           "row": 5905,
@@ -16849,7 +17417,7 @@
         },
         {
           "row": 5909,
-          "quantity": -32
+          "quantity": -31
         },
         {
           "row": 5910,
@@ -16881,7 +17449,7 @@
         },
         {
           "row": 5917,
-          "quantity": 27
+          "quantity": 37
         },
         {
           "row": 5918,
@@ -16905,7 +17473,7 @@
         },
         {
           "row": 5923,
-          "quantity": 2450
+          "quantity": 2480
         },
         {
           "row": 5924,
@@ -16929,7 +17497,7 @@
         },
         {
           "row": 5932,
-          "quantity": 56
+          "quantity": 16
         },
         {
           "row": 5934,
@@ -16973,11 +17541,11 @@
         },
         {
           "row": 5953,
-          "quantity": 3
+          "quantity": 28
         },
         {
           "row": 5954,
-          "quantity": -13
+          "quantity": -12
         },
         {
           "row": 5955,
@@ -17001,7 +17569,7 @@
         },
         {
           "row": 5961,
-          "quantity": 92
+          "quantity": 102
         },
         {
           "row": 5962,
@@ -17009,7 +17577,7 @@
         },
         {
           "row": 5963,
-          "quantity": -17
+          "quantity": -5
         },
         {
           "row": 5964,
@@ -17073,11 +17641,11 @@
         },
         {
           "row": 5987,
-          "quantity": -12868.2606
+          "quantity": -12043.2606
         },
         {
           "row": 5991,
-          "quantity": -33
+          "quantity": -32
         },
         {
           "row": 5993,
@@ -17093,19 +17661,19 @@
         },
         {
           "row": 5999,
-          "quantity": 200
+          "quantity": 400
         },
         {
           "row": 6001,
-          "quantity": 309
+          "quantity": 436
         },
         {
           "row": 6002,
-          "quantity": 156
+          "quantity": 163
         },
         {
           "row": 6003,
-          "quantity": 487
+          "quantity": 492
         },
         {
           "row": 6004,
@@ -17117,11 +17685,11 @@
         },
         {
           "row": 6006,
-          "quantity": -60
+          "quantity": -257
         },
         {
           "row": 6007,
-          "quantity": 420
+          "quantity": 434
         },
         {
           "row": 6008,
@@ -17145,7 +17713,7 @@
         },
         {
           "row": 6013,
-          "quantity": 204
+          "quantity": -1096
         },
         {
           "row": 6014,
@@ -17169,11 +17737,15 @@
         },
         {
           "row": 6019,
-          "quantity": 250
+          "quantity": -50
         },
         {
           "row": 6020,
-          "quantity": -2
+          "quantity": 6
+        },
+        {
+          "row": 6021,
+          "quantity": 8
         },
         {
           "row": 6022,
@@ -17185,7 +17757,7 @@
         },
         {
           "row": 6024,
-          "quantity": -6880
+          "quantity": -5880
         },
         {
           "row": 6025,
@@ -17217,11 +17789,11 @@
         },
         {
           "row": 6032,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 6033,
-          "quantity": 22050
+          "quantity": 16050
         },
         {
           "row": 6034,
@@ -17229,7 +17801,7 @@
         },
         {
           "row": 6035,
-          "quantity": -7500
+          "quantity": -6500
         },
         {
           "row": 6036,
@@ -17237,11 +17809,11 @@
         },
         {
           "row": 6037,
-          "quantity": -132
+          "quantity": -133
         },
         {
           "row": 6038,
-          "quantity": -130
+          "quantity": -118
         },
         {
           "row": 6039,
@@ -17249,7 +17821,7 @@
         },
         {
           "row": 6040,
-          "quantity": 60
+          "quantity": 67
         },
         {
           "row": 6041,
@@ -17297,7 +17869,7 @@
         },
         {
           "row": 6052,
-          "quantity": -587
+          "quantity": -581
         },
         {
           "row": 6053,
@@ -17317,7 +17889,7 @@
         },
         {
           "row": 6057,
-          "quantity": -1596
+          "quantity": -1096
         },
         {
           "row": 6058,
@@ -17329,7 +17901,7 @@
         },
         {
           "row": 6060,
-          "quantity": 2000
+          "quantity": 2300
         },
         {
           "row": 6061,
@@ -17337,7 +17909,7 @@
         },
         {
           "row": 6062,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 6063,
@@ -17357,7 +17929,7 @@
         },
         {
           "row": 6067,
-          "quantity": -5
+          "quantity": 3
         },
         {
           "row": 6068,
@@ -17385,7 +17957,7 @@
         },
         {
           "row": 6074,
-          "quantity": 1000
+          "quantity": 4000
         },
         {
           "row": 6075,
@@ -17409,7 +17981,7 @@
         },
         {
           "row": 6080,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 6081,
@@ -17417,7 +17989,7 @@
         },
         {
           "row": 6082,
-          "quantity": -29700
+          "quantity": -24700
         },
         {
           "row": 6083,
@@ -17429,7 +18001,7 @@
         },
         {
           "row": 6085,
-          "quantity": 550
+          "quantity": -1325
         },
         {
           "row": 6086,
@@ -17445,15 +18017,15 @@
         },
         {
           "row": 6089,
-          "quantity": 22050
+          "quantity": 16050
         },
         {
           "row": 6090,
-          "quantity": -3225
+          "quantity": -2725
         },
         {
           "row": 6091,
-          "quantity": -4820
+          "quantity": -4420
         },
         {
           "row": 6092,
@@ -17473,11 +18045,11 @@
         },
         {
           "row": 6096,
-          "quantity": 4026
+          "quantity": 7026
         },
         {
           "row": 6097,
-          "quantity": -2643
+          "quantity": -2143
         },
         {
           "row": 6098,
@@ -17489,7 +18061,7 @@
         },
         {
           "row": 6100,
-          "quantity": -2002
+          "quantity": -2
         },
         {
           "row": 6101,
@@ -17525,7 +18097,7 @@
         },
         {
           "row": 6109,
-          "quantity": -6880
+          "quantity": -5880
         },
         {
           "row": 6110,
@@ -17541,7 +18113,7 @@
         },
         {
           "row": 6113,
-          "quantity": -1502
+          "quantity": -1462
         },
         {
           "row": 6114,
@@ -17561,11 +18133,11 @@
         },
         {
           "row": 6118,
-          "quantity": -2
+          "quantity": 6
         },
         {
           "row": 6119,
-          "quantity": -98
+          "quantity": -90
         },
         {
           "row": 6120,
@@ -17589,7 +18161,7 @@
         },
         {
           "row": 6125,
-          "quantity": 313
+          "quantity": 301
         },
         {
           "row": 6126,
@@ -17601,7 +18173,7 @@
         },
         {
           "row": 6128,
-          "quantity": -737
+          "quantity": -730
         },
         {
           "row": 6129,
@@ -17629,15 +18201,15 @@
         },
         {
           "row": 6135,
-          "quantity": 7
+          "quantity": 37
         },
         {
           "row": 6136,
-          "quantity": -44
+          "quantity": -50
         },
         {
           "row": 6137,
-          "quantity": 67300
+          "quantity": 67340
         },
         {
           "row": 6138,
@@ -17665,7 +18237,7 @@
         },
         {
           "row": 6144,
-          "quantity": -4
+          "quantity": 28
         },
         {
           "row": 6145,
@@ -17681,11 +18253,11 @@
         },
         {
           "row": 6148,
-          "quantity": 12
+          "quantity": 44
         },
         {
           "row": 6149,
-          "quantity": -11
+          "quantity": 21
         },
         {
           "row": 6152,
@@ -17705,7 +18277,7 @@
         },
         {
           "row": 6156,
-          "quantity": -1203
+          "quantity": -1196
         },
         {
           "row": 6157,
@@ -17725,31 +18297,31 @@
         },
         {
           "row": 6161,
-          "quantity": -888
+          "quantity": -860
         },
         {
           "row": 6163,
-          "quantity": 1332
+          "quantity": 1346
         },
         {
           "row": 6164,
-          "quantity": 216
+          "quantity": 223
         },
         {
           "row": 6165,
-          "quantity": -109
+          "quantity": -101
         },
         {
           "row": 6166,
-          "quantity": -1502
+          "quantity": -1462
         },
         {
           "row": 6167,
-          "quantity": -5682
+          "quantity": -4642
         },
         {
           "row": 6168,
-          "quantity": -1768
+          "quantity": -1690
         },
         {
           "row": 6169,
@@ -17757,23 +18329,19 @@
         },
         {
           "row": 6170,
-          "quantity": -29700
+          "quantity": -24700
         },
         {
           "row": 6171,
-          "quantity": -97
+          "quantity": -89
         },
         {
           "row": 6172,
-          "quantity": -387
+          "quantity": -379
         },
         {
           "row": 6173,
-          "quantity": -59
-        },
-        {
-          "row": 6174,
-          "quantity": -500
+          "quantity": -52
         },
         {
           "row": 6175,
@@ -17805,7 +18373,7 @@
         },
         {
           "row": 6182,
-          "quantity": -24
+          "quantity": 76
         },
         {
           "row": 6183,
@@ -17817,83 +18385,83 @@
         },
         {
           "row": 6185,
-          "quantity": -20
+          "quantity": -12
         },
         {
           "row": 6186,
-          "quantity": -85
+          "quantity": -69
         },
         {
           "row": 6187,
-          "quantity": 203
+          "quantity": 235
         },
         {
           "row": 6188,
-          "quantity": 67300
+          "quantity": 67340
         },
         {
           "row": 6189,
-          "quantity": -4
+          "quantity": 28
         },
         {
           "row": 6190,
-          "quantity": -14
+          "quantity": -6
         },
         {
           "row": 6191,
-          "quantity": -969
+          "quantity": -945
         },
         {
           "row": 6192,
-          "quantity": -1781
+          "quantity": -1757
         },
         {
           "row": 6193,
-          "quantity": -4
+          "quantity": 28
         },
         {
           "row": 6194,
-          "quantity": 46
+          "quantity": 62
         },
         {
           "row": 6195,
-          "quantity": -38
+          "quantity": -30
         },
         {
           "row": 6196,
-          "quantity": -39
+          "quantity": -31
         },
         {
           "row": 6197,
-          "quantity": -109
+          "quantity": -101
         },
         {
           "row": 6198,
-          "quantity": -1768
+          "quantity": -1690
         },
         {
           "row": 6199,
-          "quantity": -1502
+          "quantity": -1462
         },
         {
           "row": 6200,
-          "quantity": -5682
+          "quantity": -4642
         },
         {
           "row": 6201,
-          "quantity": -97
+          "quantity": -89
         },
         {
           "row": 6202,
-          "quantity": -387
+          "quantity": -379
         },
         {
           "row": 6203,
-          "quantity": -4
+          "quantity": 12
         },
         {
           "row": 6204,
-          "quantity": -2
+          "quantity": 6
         },
         {
           "row": 6205,
@@ -17969,7 +18537,7 @@
         },
         {
           "row": 6225,
-          "quantity": 601
+          "quantity": 451
         },
         {
           "row": 6226,
@@ -17993,11 +18561,11 @@
         },
         {
           "row": 6231,
-          "quantity": -1784
+          "quantity": 3216
         },
         {
           "row": 6232,
-          "quantity": -84032
+          "quantity": -80032
         },
         {
           "row": 6234,
@@ -18013,15 +18581,19 @@
         },
         {
           "row": 6237,
-          "quantity": 12
+          "quantity": 84
         },
         {
           "row": 6238,
-          "quantity": -12
+          "quantity": 60
         },
         {
           "row": 6239,
-          "quantity": -16
+          "quantity": 56
+        },
+        {
+          "row": 6240,
+          "quantity": 40
         },
         {
           "row": 6241,
@@ -18037,11 +18609,11 @@
         },
         {
           "row": 6244,
-          "quantity": 204
+          "quantity": -1096
         },
         {
           "row": 6245,
-          "quantity": -14698
+          "quantity": -13698
         },
         {
           "row": 6246,
@@ -18077,11 +18649,11 @@
         },
         {
           "row": 6255,
-          "quantity": 216
+          "quantity": 223
         },
         {
           "row": 6256,
-          "quantity": 1332
+          "quantity": 1346
         },
         {
           "row": 6257,
@@ -18097,11 +18669,7 @@
         },
         {
           "row": 6260,
-          "quantity": -59
-        },
-        {
-          "row": 6261,
-          "quantity": -500
+          "quantity": -52
         },
         {
           "row": 6262,
@@ -18117,7 +18685,7 @@
         },
         {
           "row": 6265,
-          "quantity": -7500
+          "quantity": -6500
         },
         {
           "row": 6266,
@@ -18133,7 +18701,7 @@
         },
         {
           "row": 6269,
-          "quantity": 22050
+          "quantity": 16050
         },
         {
           "row": 6270,
@@ -18161,19 +18729,19 @@
         },
         {
           "row": 6276,
-          "quantity": 1184
+          "quantity": -136
         },
         {
           "row": 6277,
-          "quantity": 140
+          "quantity": 145
         },
         {
           "row": 6278,
-          "quantity": 200
+          "quantity": 400
         },
         {
           "row": 6279,
-          "quantity": -1800
+          "quantity": 400
         },
         {
           "row": 6280,
@@ -18185,7 +18753,7 @@
         },
         {
           "row": 6283,
-          "quantity": -170
+          "quantity": 330
         },
         {
           "row": 6285,
@@ -18197,11 +18765,11 @@
         },
         {
           "row": 6288,
-          "quantity": -24
+          "quantity": -11
         },
         {
           "row": 6289,
-          "quantity": -32
+          "quantity": -19
         },
         {
           "row": 6290,
@@ -18225,11 +18793,11 @@
         },
         {
           "row": 6295,
-          "quantity": 1900
+          "quantity": 2000
         },
         {
           "row": 6296,
-          "quantity": -6000
+          "quantity": -1000
         },
         {
           "row": 6297,
@@ -18241,7 +18809,7 @@
         },
         {
           "row": 6299,
-          "quantity": 52
+          "quantity": 60
         },
         {
           "row": 6300,
@@ -18253,7 +18821,7 @@
         },
         {
           "row": 6302,
-          "quantity": 1120
+          "quantity": 1320
         },
         {
           "row": 6303,
