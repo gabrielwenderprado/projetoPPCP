@@ -43462,18 +43462,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 50,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 50,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": -50,
+        "DEM 10/2026": -5,
         "DEM 11/2026": 27,
         "DEM 12/2026": 2,
-        "DEM 01/2026": -50
+        "DEM 01/2026": -5
       },
       "obtention": [
         {
@@ -106421,18 +106421,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 20,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 20,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": -14,
+        "DEM 10/2026": 1,
         "DEM 11/2026": 22,
         "DEM 12/2026": 0,
-        "DEM 01/2026": -18
+        "DEM 01/2026": -3
       },
       "obtention": [
         {
@@ -106498,18 +106498,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 300,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 300,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": -300,
+        "DEM 10/2026": -5,
         "DEM 11/2026": 16,
         "DEM 12/2026": 0,
-        "DEM 01/2026": -298
+        "DEM 01/2026": -3
       },
       "obtention": [
         {
@@ -113040,18 +113040,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 650,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 650,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": -650,
+        "DEM 10/2026": -5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": -648
+        "DEM 01/2026": -3
       },
       "obtention": [
         {
@@ -148760,18 +148760,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 10,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 10,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": 20,
+        "DEM 10/2026": 25,
         "DEM 11/2026": 30,
         "DEM 12/2026": 0,
-        "DEM 01/2026": -10
+        "DEM 01/2026": -5
       },
       "obtention": []
     },
@@ -222682,16 +222682,16 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 86,
-        "DEM 11/2026": 90,
-        "DEM 12/2026": 4,
+        "DEM 10/2026": 59,
+        "DEM 11/2026": 60,
+        "DEM 12/2026": 1,
         "DEM 01/2026": 50,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": 219,
-        "DEM 11/2026": 315,
+        "DEM 10/2026": 246,
+        "DEM 11/2026": 345,
         "DEM 12/2026": 0,
         "DEM 01/2026": -50
       },
@@ -288691,18 +288691,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 15,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 15,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": -10,
+        "DEM 10/2026": 0,
         "DEM 11/2026": 21,
         "DEM 12/2026": 646,
-        "DEM 01/2026": -13
+        "DEM 01/2026": -3
       },
       "obtention": [
         {
@@ -289802,18 +289802,18 @@
         "PED 12/2027": 0
       },
       "demands": {
-        "DEM 10/2026": 140,
+        "DEM 10/2026": 5,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 140,
+        "DEM 01/2026": 5,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
       "colocarSC": {
-        "DEM 10/2026": -121,
+        "DEM 10/2026": 14,
         "DEM 11/2026": 19,
         "DEM 12/2026": 765,
-        "DEM 01/2026": -138
+        "DEM 01/2026": -3
       },
       "obtention": [
         {
@@ -297258,28 +297258,28 @@
       {
         "code": "02.01.03.0000078171",
         "description": "FIBRA BASTAO TENSOR INFERIOR ISOLADO SKYCITY 13 AT",
-        "quantity": 130,
+        "quantity": 1,
         "stock": 0,
         "demand": 10
       },
       {
         "code": "02.01.03.0000078150",
         "description": "FIBRA BRAÇO INFERIOR ISOLADO SKYCITY 13 AT",
-        "quantity": 60,
+        "quantity": 1,
         "stock": 0,
         "demand": 10
       },
       {
         "code": "02.01.03.0000085206",
         "description": "FIBRA BRAÇO SUPERIOR ISOLADO SKYCITY 13 AT",
-        "quantity": 3,
+        "quantity": 1,
         "stock": 5,
         "demand": 3
       },
       {
         "code": "02.01.03.0000078173",
         "description": "FIBRA BRAÇO EXTENSIVO ISOLADO SKYCITY 13 AT",
-        "quantity": 4,
+        "quantity": 1,
         "stock": 6,
         "demand": 0
       },
@@ -297678,7 +297678,7 @@
       {
         "code": "01.01.15.0000000027",
         "description": "ROTULA GE 40 DO 2RS",
-        "quantity": 2,
+        "quantity": 1,
         "stock": 30,
         "demand": 0
       },
@@ -297797,7 +297797,7 @@
       {
         "code": "02.01.03.0000085243",
         "description": "CAÇAMBA DE FIBRA (BOJO) - COM CANELETA FIXACAO COMANDO",
-        "quantity": 28,
+        "quantity": 1,
         "stock": 19,
         "demand": 0
       },
@@ -297881,7 +297881,7 @@
       {
         "code": "02.01.01.0000082844",
         "description": "CALÇO PLACA DESLIZE",
-        "quantity": 10,
+        "quantity": 1,
         "stock": 0,
         "demand": 0
       },
@@ -322684,7 +322684,7 @@
       {
         "code": "02.02.01.0000083443",
         "description": "PINO FIX. CILINDRO BASE - AS",
-        "quantity": 4,
+        "quantity": 1,
         "stock": 305,
         "demand": 0
       },
