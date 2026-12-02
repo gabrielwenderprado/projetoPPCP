@@ -158,6 +158,9 @@ let modelNiguriStartWeek = '';
 let modelNiguriAnalyst = 'all';
 let stockPlanMonth = '';
 let releaseWeekFilter = '';
+let criticalItemsWeekFilter = '';
+const CRITICAL_ITEMS_MANUAL_STORAGE_KEY = 'pcm-critical-items-manual-v1';
+let CRITICAL_ITEMS_MANUAL = loadCriticalItemsManual();
 // Dados consolidados da aba Cilindros, tratados com a mesma lógica de Pinos.
 let CYLINDERS = { items: [], models: [] };
 let selectedCylinderModel = '';
@@ -1327,6 +1330,177 @@ function productionMapMissingItems(row) {
   });
   return targetMissing.filter(item => isPurchasedMaterial(item) && !isProductionItemDismissed(row.en, item.code)).sort((a,b) => a.balanceWithOrder-b.balanceWithOrder);
 }
+
+function loadCriticalItemsManual() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CRITICAL_ITEMS_MANUAL_STORAGE_KEY) || '{}');
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+  } catch (error) { return {}; }
+}
+function saveCriticalItemsManual() {
+  try { localStorage.setItem(CRITICAL_ITEMS_MANUAL_STORAGE_KEY, JSON.stringify(CRITICAL_ITEMS_MANUAL)); } catch (error) { /* mantém os campos durante a sessão */ }
+}
+function criticalItemsWeekOptions() {
+  const options = new Map();
+  (PRODUCTION_MAP.records || []).forEach(row => {
+    const date = productionMapScheduleDate(row);
+    const info = date ? annualWeekInfo(date) : null;
+    if (info) options.set(info.key, info);
+  });
+  return [...options.values()].sort((a, b) => a.key.localeCompare(b.key));
+}
+function criticalItemsDefaultWeekKey(options) {
+  if (!options.length) return '';
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + 14);
+  const targetInfo = annualWeekInfo(`${targetDate.getFullYear()}-${String(targetDate.getMonth() + 1).padStart(2, '0')}-${String(targetDate.getDate()).padStart(2, '0')}`);
+  return options.find(option => option.key === targetInfo?.key)?.key
+    || options.find(option => option.key >= (targetInfo?.key || ''))?.key
+    || options[options.length - 1].key;
+}
+function criticalItemsSelectedWeek() {
+  const options = criticalItemsWeekOptions();
+  const selected = options.some(option => option.key === criticalItemsWeekFilter)
+    ? criticalItemsWeekFilter
+    : criticalItemsDefaultWeekKey(options);
+  criticalItemsWeekFilter = selected;
+  return { options, selected, info: options.find(option => option.key === selected) || null };
+}
+function criticalItemsRowsForWeek(weekKey) {
+  if (!window.buildCriticalWeekRows) return [];
+  const itemIndex = new Map((DATA?.items || []).map(item => [String(item.code || '').trim(), item]));
+  return window.buildCriticalWeekRows({
+    records: PRODUCTION_MAP.records || [], weekKey,
+    getScheduleDate: productionMapScheduleDate,
+    getWeekKey: value => annualWeekInfo(value)?.key || '',
+    getModel: productionMapModelForEN,
+    getComponents: model => DATA?.models?.[model] || [],
+    getItem: code => itemIndex.get(String(code || '').trim()),
+    isPurchased: isPurchasedMaterial,
+    orderForMonth: productionMapOrderForMonth,
+    isExcluded: row => productionStatusExcluded(row.productionStatusNormalized || row.productionStatus),
+    isStagesComplete: productionMapStagesComplete,
+    isDismissed: isProductionItemDismissed
+  });
+}
+function criticalLatestOpenOrder(item) {
+  const entries = (Array.isArray(item?.obtention) ? item.obtention : []).filter(entry => Number(entry?.quantity) > 0);
+  if (!entries.length) return { quantity: '', request: '', purchaseOrder: '', deliveryDate: '' };
+  const groups = new Map();
+  entries.forEach(entry => {
+    const request = String(entry.request || '').trim();
+    const key = request ? `SC:${request}` : (entry.purchaseOrder ? `PO:${entry.purchaseOrder}` : `DT:${entry.plannedDate || ''}`);
+    if (!groups.has(key)) groups.set(key, { request, entries: [] });
+    groups.get(key).entries.push(entry);
+  });
+  const numericRequest = value => Number(String(value || '').replace(/\D/g, '')) || 0;
+  const latest = [...groups.values()].sort((a, b) => numericRequest(b.request) - numericRequest(a.request)
+    || String(b.entries.map(entry => entry.plannedDate || '').sort().at(-1) || '').localeCompare(String(a.entries.map(entry => entry.plannedDate || '').sort().at(-1) || '')))[0];
+  const dated = latest.entries.map(entry => String(entry.plannedDate || '').slice(0, 10)).filter(value => /^\d{4}-\d{2}-\d{2}$/.test(value)).sort();
+  return {
+    quantity: latest.entries.reduce((sum, entry) => sum + (Number(entry.quantity) || 0), 0),
+    request: latest.request,
+    purchaseOrder: latest.entries.find(entry => entry.purchaseOrder)?.purchaseOrder || '',
+    deliveryDate: dated[0] || ''
+  };
+}
+function criticalItemsDateLabel(value) {
+  const date = String(value || '').slice(0, 10);
+  const match = date.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : '—';
+}
+function criticalItemsExcelDate(value) {
+  const match = String(value || '').slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12) : null;
+}
+function criticalItemsReportRows(weekKey) {
+  return criticalItemsRowsForWeek(weekKey).map(entry => {
+    const record = entry.record || {};
+    const en = String(record.en || '').trim().toUpperCase();
+    const order = criticalLatestOpenOrder(entry.item);
+    return {
+      ...entry,
+      en,
+      pv: String(record.pv || record.pedidoVenda || en).trim(),
+      usage: String(record.model || entry.model || '—').trim(),
+      order,
+      key: `${weekKey}::${en}::${entry.code}`
+    };
+  });
+}
+function criticalItemsManualInput(row, field, label, type = 'text', className = '') {
+  const value = String(CRITICAL_ITEMS_MANUAL[row.key]?.[field] || '');
+  const common = `class="critical-manual-input ${className}" data-critical-manual data-critical-key="${esc(row.key)}" data-critical-field="${field}" aria-label="${esc(label)}"`;
+  if (type === 'textarea') return `<textarea ${common} rows="2" maxlength="500" placeholder="Preencher manualmente">${esc(value)}</textarea>`;
+  return `<input ${common} type="${type}" value="${esc(value)}" ${type === 'date' ? '' : 'maxlength="220"'} ${type === 'date' ? '' : 'placeholder="Manual"'} />`;
+}
+function criticalItemsView() {
+  const { options, selected, info } = criticalItemsSelectedWeek();
+  const rows = selected ? criticalItemsReportRows(selected) : [];
+  const enCount = new Set(rows.map(row => row.en)).size;
+  const optionHtml = options.map(option => `<option value="${esc(option.key)}" ${option.key === selected ? 'selected' : ''}>${esc(option.label)}</option>`).join('') || '<option value="">Sem semanas no Mapa Produtivo</option>';
+  const headings = ['PEDIDO DE VENDA', 'CODIGO', 'DESCRIÇÃO', 'Estoque', 'USO', 'QUANTIDADE DO PEDIDO', 'DATA ABERTURA SC', 'DATA NECESSIDADE PCP', 'DATA DA ENTREGA COMPRAS', '1 ° DATA', '2° DATA', '3 DATA', 'OBSERVAÇÕES', 'MOTIVO DA FALTA'];
+  const tableRows = rows.map(row => {
+    const values = [
+      `<b>${esc(row.pv || '—')}</b><small class="critical-en-label">EN ${esc(row.en)}</small>`,
+      `<span class="code">${esc(row.code)}</span>`,
+      `<span class="critical-description" title="${esc(row.item.description || '')}">${esc(row.item.description || '—')}</span>`,
+      fmt(row.stock), esc(row.usage || '—'),
+      `<span title="${row.order.request ? `SC ${esc(row.order.request)}` : 'Sem solicitação aberta identificada'}">${row.order.quantity === '' ? '—' : fmt(row.order.quantity)}</span>`,
+      '<span class="muted" title="Data de abertura SC não existe no snapshot do sistema">—</span>',
+      criticalItemsDateLabel(row.date), criticalItemsDateLabel(row.order.deliveryDate)
+    ];
+    return `<tr><td>${values[0]}</td><td>${values[1]}</td><td>${values[2]}</td><td>${values[3]}</td><td>${values[4]}</td><td>${values[5]}</td><td>${values[6]}</td><td>${values[7]}</td><td>${values[8]}</td><td>${criticalItemsManualInput(row, 'date1', '1 ° DATA', 'date')}</td><td>${criticalItemsManualInput(row, 'date2', '2° DATA', 'date')}</td><td>${criticalItemsManualInput(row, 'date3', '3 DATA', 'date')}</td><td>${criticalItemsManualInput(row, 'observations', 'OBSERVAÇÕES', 'textarea')}</td><td>${criticalItemsManualInput(row, 'reason', 'MOTIVO DA FALTA', 'textarea')}</td></tr>`;
+  }).join('');
+  const cards = rows.map(row => `<article class="critical-mobile-card"><header><div><b>${esc(row.pv || '—')}</b><small>EN ${esc(row.en)}</small></div><span class="code">${esc(row.code)}</span></header><p class="critical-mobile-description">${esc(row.item.description || '—')}</p><div class="critical-mobile-meta"><span><small>Estoque</small><b>${fmt(row.stock)}</b></span><span><small>Uso</small><b>${esc(row.usage || '—')}</b></span><span><small>Quantidade do pedido</small><b>${row.order.quantity === '' ? '—' : fmt(row.order.quantity)}</b></span><span><small>Necessidade PCP</small><b>${criticalItemsDateLabel(row.date)}</b></span><span><small>Entrega compras</small><b>${criticalItemsDateLabel(row.order.deliveryDate)}</b></span></div><div class="critical-mobile-manual"><label>1 ° DATA${criticalItemsManualInput(row, 'date1', '1 ° DATA', 'date')}</label><label>2° DATA${criticalItemsManualInput(row, 'date2', '2° DATA', 'date')}</label><label>3 DATA${criticalItemsManualInput(row, 'date3', '3 DATA', 'date')}</label><label>OBSERVAÇÕES${criticalItemsManualInput(row, 'observations', 'OBSERVAÇÕES', 'textarea')}</label><label>MOTIVO DA FALTA${criticalItemsManualInput(row, 'reason', 'MOTIVO DA FALTA', 'textarea')}</label></div></article>`).join('');
+  return `<div class="view-title"><div><h2>Itens críticos por semana</h2><p>Relatório de materiais comprados em falta para os carros programados no Mapa Produtivo, no formato da planilha enviada.</p></div><span class="date-pill">${esc(info?.label || 'Sem semana seleccionada')}</span></div><div class="panel critical-report-panel"><div class="panel-header"><div><h3>Seguimento semanal de itens críticos</h3><span>Selecção directa da semana dos carros; o padrão é a semana actual + 2 (ex.: S47 → S49).</span></div></div><div class="panel-body"><div class="critical-week-toolbar"><label for="critical-items-week">Semana de produção</label><select class="select" id="critical-items-week">${optionHtml}</select><button class="primary-btn" id="export-critical-items" type="button" ${selected ? '' : 'disabled'}>Exportar semana (.xlsx)</button></div><div class="critical-report-summary"><span><b>${fmt(rows.length)}</b> linha(s) de falta comprada</span><span><b>${fmt(enCount)}</b> EN(s)</span><span><b>${esc(info?.label || '—')}</b> semana crítica</span></div><div class="notice critical-report-note">A quantidade do pedido é a soma das linhas de obtenção da SC aberta com maior número disponível (proxy de recência; o snapshot não guarda a data de abertura). “DATA ABERTURA SC” fica vazia porque essa data não existe na base. Os campos 1 ° DATA, 2° DATA, 3 DATA, OBSERVAÇÕES e MOTIVO DA FALTA são manuais e ficam guardados apenas neste navegador.</div><div class="critical-table-wrap"><table class="data-table critical-items-table"><thead><tr>${headings.map(heading => `<th>${esc(heading)}</th>`).join('')}</tr></thead><tbody>${tableRows || '<tr><td colspan="14" class="empty">Nenhum item crítico comprado encontrado para esta semana.</td></tr>'}</tbody></table></div><div class="critical-mobile-list">${cards || '<div class="empty">Nenhum item crítico comprado encontrado para esta semana.</div>'}</div></div></div>`;
+}
+async function exportCriticalItemsWeekXlsx() {
+  const { selected, info } = criticalItemsSelectedWeek();
+  const rows = selected ? criticalItemsReportRows(selected) : [];
+  if (!window.ExcelJS) { alert('A biblioteca de exportação Excel não carregou. Recarregue o painel e tente novamente.'); return; }
+  const workbook = new window.ExcelJS.Workbook();
+  workbook.creator = 'PCP Next'; workbook.subject = `Itens críticos · ${info?.label || 'semana'}`; workbook.title = 'Itens críticos semanais'; workbook.created = new Date();
+  const weekNumber = String(info?.week || '').padStart(2, '0');
+  const sheet = workbook.addWorksheet(`SEMANA ${weekNumber || '00'}`, { views: [{ state: 'frozen', ySplit: 4, showGridLines: false }] });
+  const headers = ['PEDIDO DE VENDA', 'CODIGO', 'DESCRIÇÃO', 'Estoque', 'USO', 'QUANTIDADE DO PEDIDO', 'DATA ABERTURA SC', 'DATA NECESSIDADE PCP', 'DATA DA ENTREGA COMPRAS', '1 ° DATA', '2° DATA', '3 DATA', 'OBSERVAÇÕES', 'MOTIVO DA FALTA'];
+  sheet.columns = [
+    { width: 20 }, { width: 27 }, { width: 62 }, { width: 12 }, { width: 23 }, { width: 22 }, { width: 19 },
+    { width: 20 }, { width: 22 }, { width: 15 }, { width: 15 }, { width: 15 }, { width: 42 }, { width: 38 }
+  ];
+  sheet.mergeCells('G1:I1'); sheet.getCell('G1').value = 'HISTORICO DE REPROGRAMAÇÃO';
+  sheet.mergeCells('J1:L1');
+  sheet.getCell('G1').font = { name: 'Aptos', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+  sheet.getCell('G1').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF102847' } };
+  sheet.getCell('G1').alignment = { horizontal: 'center', vertical: 'middle' }; sheet.getRow(1).height = 21;
+  sheet.getCell('C2').value = `ITENS CRÍTICOS SEMANA ${weekNumber || '—'}`;
+  sheet.getCell('C2').font = { name: 'Aptos Display', size: 15, bold: true, color: { argb: 'FF102847' } };
+  sheet.getCell('C2').alignment = { horizontal: 'center', vertical: 'middle' };
+  sheet.getCell('H2').value = 'PEDIDO DE SEMANAS ANTERIORES';
+  sheet.getCell('H2').font = { name: 'Aptos', size: 10, bold: true, color: { argb: 'FF526579' } };
+  sheet.getRow(2).height = 27;
+  sheet.getRow(3).height = 8;
+  const header = sheet.getRow(4); header.values = headers; header.height = 36;
+  header.eachCell(cell => { cell.font = { name: 'Aptos', size: 9, bold: true, color: { argb: 'FFFFFFFF' } }; cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1769A6' } }; cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true }; cell.border = { bottom: { style: 'medium', color: { argb: 'FF0D4975' } } }; });
+  rows.forEach((row, index) => {
+    const manual = CRITICAL_ITEMS_MANUAL[row.key] || {};
+    const values = [row.pv, row.code, row.item.description || '', Number(row.stock) || 0, row.usage, row.order.quantity === '' ? '' : Number(row.order.quantity), '', criticalItemsExcelDate(row.date), criticalItemsExcelDate(row.order.deliveryDate), criticalItemsExcelDate(manual.date1), criticalItemsExcelDate(manual.date2), criticalItemsExcelDate(manual.date3), manual.observations || '', manual.reason || ''];
+    const excelRow = sheet.addRow(values); excelRow.height = 32;
+    excelRow.eachCell({ includeEmpty: true }, cell => { cell.font = { name: 'Aptos', size: 9, color: { argb: 'FF24364B' } }; cell.alignment = { vertical: 'top', wrapText: true }; cell.border = { bottom: { style: 'hair', color: { argb: 'FFDCE5EF' } } }; if (index % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF5F8FC' } }; });
+    [8, 9, 10, 11, 12].forEach(column => { excelRow.getCell(column).numFmt = 'dd/mm/yyyy'; });
+    excelRow.getCell(2).font = { name: 'Aptos', size: 9, bold: true, color: { argb: 'FF1769A6' } };
+  });
+  if (!rows.length) { sheet.mergeCells('A5:N5'); sheet.getCell('A5').value = 'Nenhum item crítico comprado encontrado nesta semana.'; sheet.getCell('A5').alignment = { horizontal: 'center', vertical: 'middle' }; sheet.getRow(5).height = 28; }
+  sheet.autoFilter = { from: 'A4', to: `N${Math.max(4, 4 + rows.length)}` };
+  sheet.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9, margins: { left: 0.2, right: 0.2, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 } };
+  sheet.headerFooter.oddFooter = '&LPCP Next&CConfidencial&R&P / &N';
+  const buffer = await workbook.xlsx.writeBuffer();
+  const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const url = URL.createObjectURL(blob); const link = document.createElement('a');
+  link.href = url; link.download = `itens-criticos-semana-${weekNumber || '00'}-${info?.year || new Date().getFullYear()}.xlsx`; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function openProductionMapDetail(en) {
   const row = productionRecordByEN(en);
   if (!row) return;
@@ -2549,9 +2723,9 @@ function openProductionAlertDetail(id) {
 // Reconstrói o conteúdo da tela sempre que uma área ou filtro muda.
 function render() {
   if (!DATA) return;
-  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', stock: 'Estoque', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', productionAlerts: 'Aviso da produção' };
+  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', productionAlerts: 'Aviso da produção' };
   $('#page-title').textContent = titles[view];
-  const pages = { productionMap: productionMapView, overview, stock: stockView, simulation, followup: followUpView, history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
+  const pages = { productionMap: productionMapView, overview, criticalItems: criticalItemsView, stock: stockView, simulation, followup: followUpView, history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
   const renderPage = pages[view];
   if (typeof renderPage !== 'function') {
     $('#app').innerHTML = '<div class="panel empty">A vista selecionada não foi encontrada. Volte à Visão geral e tente novamente.</div>';
@@ -2592,6 +2766,18 @@ function bindView() {
     if (releaseWeek) releaseWeek.onchange = () => { releaseWeekFilter = releaseWeek.value; render(); };
     const exportRelease = $('#export-release-week');
     if (exportRelease) exportRelease.onclick = () => exportReleaseWeekXlsx().catch(error => { console.error('Falha ao exportar carros a liberar.', error); alert('Não foi possível gerar o Excel. Tente novamente.'); });
+  }
+  if (view === 'criticalItems') {
+    const week = $('#critical-items-week');
+    if (week) week.onchange = () => { criticalItemsWeekFilter = week.value || ''; render(); };
+    const exportButton = $('#export-critical-items');
+    if (exportButton) exportButton.onclick = () => exportCriticalItemsWeekXlsx().catch(error => { console.error('Falha ao exportar itens críticos semanais.', error); alert('Não foi possível gerar o Excel. Tente novamente.'); });
+    document.querySelectorAll('[data-critical-manual]').forEach(input => input.oninput = () => {
+      const key = input.dataset.criticalKey; const field = input.dataset.criticalField;
+      if (!key || !field) return;
+      CRITICAL_ITEMS_MANUAL[key] = { ...(CRITICAL_ITEMS_MANUAL[key] || {}), [field]: input.value };
+      saveCriticalItemsManual();
+    });
   }
   const globalFilters = [
     ['#analyst-filter', value => { analyst = value; }],
