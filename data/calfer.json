@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-02.12.2026.xlsm",
-  "generatedAt": "2026-12-02",
+  "sourceFile": "Cópia de EXPLOSAO-03.12.2026.xlsm",
+  "generatedAt": "2026-12-03",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -91,7 +91,7 @@
         {
           "code": "01.01.14.0000000046",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 20 X 23 X 21,5",
-          "nextStock": 45,
+          "nextStock": 25,
           "quantityPerMachine": 8,
           "calferStock": 437,
           "row": 15
@@ -115,7 +115,7 @@
         {
           "code": "01.02.02.0000000010",
           "description": "ARRUELA LISA MEDIA M10 X 21 X 2,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 1660,
+          "nextStock": 0,
           "quantityPerMachine": 13,
           "calferStock": 0,
           "row": 18
@@ -131,7 +131,7 @@
         {
           "code": "01.02.02.0000000027",
           "description": "ARRUELA LISA MEDIA M24 X 44 X 4,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 1616,
+          "nextStock": 1416,
           "quantityPerMachine": 1,
           "calferStock": 70,
           "row": 20
@@ -233,7 +233,7 @@
         {
           "code": "01.02.02.0000000010",
           "description": "ARRA 1/2\" MÉDIA M10 X 21 X 28 DIN 125 A",
-          "nextStock": 1660,
+          "nextStock": 0,
           "quantityPerMachine": 5,
           "calferStock": 0,
           "row": 34
@@ -305,7 +305,7 @@
         {
           "code": "02.03.02.0000083460",
           "description": "ENGRENAGEM ARTICULAÇÃO LANÇAS",
-          "nextStock": 174,
+          "nextStock": 274,
           "quantityPerMachine": 1,
           "calferStock": 88,
           "row": 43
@@ -383,7 +383,7 @@
         {
           "code": "01.02.02.0000000027",
           "description": "ARRUELA LISA MEDIA M24 X 44 X 4,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 1616,
+          "nextStock": 1416,
           "quantityPerMachine": 3,
           "calferStock": 70,
           "row": 54
@@ -399,7 +399,7 @@
         {
           "code": "01.02.02.0000000010",
           "description": "ARRUELA LISA MEDIA M10 X 21 X 2,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 1660,
+          "nextStock": 0,
           "quantityPerMachine": 5,
           "calferStock": 0,
           "row": 56
@@ -439,7 +439,7 @@
         {
           "code": "02.03.02.0000083460",
           "description": "ENGRENAGEM ARTICULAÇÃO LANÇAS",
-          "nextStock": 174,
+          "nextStock": 274,
           "quantityPerMachine": 1,
           "calferStock": 88,
           "row": 61
@@ -503,7 +503,7 @@
         {
           "code": "01.01.10.0000000014",
           "description": "CILINDRO HIDRAULICO SUPERIOR 10HDOC",
-          "nextStock": 11,
+          "nextStock": 4,
           "quantityPerMachine": 1,
           "calferStock": 0,
           "row": 69
@@ -609,7 +609,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 45,
+      "nextStock": 25,
       "calferStock": 437
     },
     {
@@ -638,7 +638,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 1660,
+      "nextStock": 0,
       "calferStock": 0
     },
     {
@@ -657,7 +657,7 @@
         "10S",
         "10HDOC"
       ],
-      "nextStock": 1616,
+      "nextStock": 1416,
       "calferStock": 70
     },
     {
@@ -835,7 +835,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 174,
+      "nextStock": 274,
       "calferStock": 88
     },
     {
@@ -929,7 +929,7 @@
       "models": [
         "10HDOC"
       ],
-      "nextStock": 11,
+      "nextStock": 4,
       "calferStock": 0
     },
     {

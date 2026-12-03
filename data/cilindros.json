@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-02.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-03.12.2026.xlsm",
   "sourceSheet": "cilindros",
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "models": [
     "18LDDI",
     "13",
@@ -33,7 +33,7 @@
       "code": "01.01.10.0000079502",
       "description": "CILINDRO HIDRAULICO ESTABILIZADOR SKYCITY 13AT / 15",
       "unit": "UN",
-      "stock": 50,
+      "stock": 36,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -101,7 +101,7 @@
       "code": "01.01.10.0000000014",
       "description": "CILINDRO HIDRAULICO SUPERIOR 10HDOC",
       "unit": "UN",
-      "stock": 11,
+      "stock": 4,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -203,7 +203,7 @@
       "code": "01.01.10.0000083466",
       "description": "CILINDRO SUPERIOR - SKYCITY 10",
       "unit": "UN",
-      "stock": 41,
+      "stock": 40,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -220,7 +220,7 @@
       "code": "01.01.10.0000083467",
       "description": "CILINDRO INFERIOR - SKYCITY 10",
       "unit": "UN",
-      "stock": 79,
+      "stock": 78,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -288,7 +288,7 @@
       "code": "01.01.10.0000084041",
       "description": "CILINDRO HIDRAULICO BASCULAMENTO SKYCITY",
       "unit": "UN",
-      "stock": 135,
+      "stock": 134,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -390,7 +390,7 @@
       "code": "01.01.10.0000085416",
       "description": "CILINDRO HIDRAULICO INFERIOR 10HDOC",
       "unit": "UN",
-      "stock": 19,
+      "stock": 16,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -407,7 +407,7 @@
       "code": "01.01.10.0000088643",
       "description": "CILINDRO HIDRAULICO BASCULAMENTO SKYCITY 10HDOC",
       "unit": "UN",
-      "stock": 4,
+      "stock": 1,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,

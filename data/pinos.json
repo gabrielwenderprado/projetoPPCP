@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-02.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-03.12.2026.xlsm",
   "sourceSheet": "PinosAnual",
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "models": [
     "18LDDI",
     "15LDDI",
@@ -7268,7 +7268,7 @@
       "code": "02.03.01.0000085021",
       "description": "PINO FIXACAO CILINDRO NIVELAMENTO",
       "unit": "UN",
-      "stock": 13,
+      "stock": 17,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7385,7 +7385,7 @@
       "code": "02.03.01.0000085022",
       "description": "PINO FIXACAO CILINDRO NIVELAMENTO",
       "unit": "UN",
-      "stock": 13,
+      "stock": 17,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7502,7 +7502,7 @@
       "code": "02.03.01.0000085110",
       "description": "PINO SUPERIOR NIVELAMENTO",
       "unit": "UN",
-      "stock": 14,
+      "stock": 13,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 1,
@@ -7619,7 +7619,7 @@
       "code": "02.03.01.0000085111",
       "description": "PINO INFERIOR NIVELAMENTO",
       "unit": "UN",
-      "stock": 6,
+      "stock": 9,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 1,
