@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-03.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-04.12.2026.xlsm",
   "sourceSheet": "cabines",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "models": [
     "4 LUGAR",
     "6 LUGAR",
@@ -13,7 +13,7 @@
       "code": "01.04.01.0000000027",
       "description": "CHAPA DE AÇO LAMINADO A FRIO - 2,00 X 1200 X 3000MM - ASTM A36",
       "unit": "UN",
-      "stock": 29238.18,
+      "stock": 27106.18,
       "modelNeeds": {
         "4 LUGAR": 232.4746,
         "6 LUGAR": 332.31,
@@ -55,7 +55,7 @@
       "code": "01.02.01.0000000113",
       "description": "PARAFUSO SEXTAVADO M8 X 1,25 X 25MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
       "unit": "UN",
-      "stock": 7600,
+      "stock": 7200,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 52,
@@ -69,7 +69,7 @@
       "code": "01.02.01.0000000059",
       "description": "PARAFUSO SEXTAVADO M10 X 1,50 X 30MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
       "unit": "UN",
-      "stock": 6348,
+      "stock": 5848,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 58,
@@ -111,7 +111,7 @@
       "code": "01.02.01.0000000024",
       "description": "PARAFUSO SEXTAVADO AUTO PERFURANTE 1/4 X 1\" (6,35X1,75X25MM) ROSCA INTEIRA ZINCADO BRANCO",
       "unit": "UN",
-      "stock": 2600,
+      "stock": 2400,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 45,
@@ -195,7 +195,7 @@
       "code": "01.02.03.0000000029",
       "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M10 X 1,50MM CLASSE 8 ZINCADO BRANCO DIN 985",
       "unit": "UN",
-      "stock": 0,
+      "stock": 1000,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 30,
@@ -279,7 +279,7 @@
       "code": "01.02.05.0000000016",
       "description": "REBITE ROSCADO CABEÇA PLANA M8 X 18,5MM BICROMATIZADO",
       "unit": "UN",
-      "stock": 4800,
+      "stock": 4300,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 10,
@@ -545,7 +545,7 @@
       "code": "01.02.03.0000000031",
       "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M5 X 0,80MM CLASSE 5 ZINCADO BRANCO DIN 934",
       "unit": "UN",
-      "stock": 16260,
+      "stock": 14000,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 6,
@@ -713,7 +713,7 @@
       "code": "01.11.04.0000000111",
       "description": "LANTERNA LED BV PARA ILUMINAÇAO (IL5024)",
       "unit": "UN",
-      "stock": 364,
+      "stock": 349,
       "modelNeeds": {
         "4 LUGAR": 2,
         "6 LUGAR": 2,
@@ -1077,7 +1077,7 @@
       "code": "02.03.02.0000085107",
       "description": "BUCHA DE ABERTURA DA PORTA DA CABINE",
       "unit": "UN",
-      "stock": 1824,
+      "stock": 1188,
       "modelNeeds": {
         "4 LUGAR": 2,
         "6 LUGAR": 2,
@@ -1091,7 +1091,7 @@
       "code": "01.04.01.0000000111",
       "description": "CHAPA DE AÇO LAMINADO A FRIO - 1,50 X 1200 X 3000MM - ASTM A36",
       "unit": "UN",
-      "stock": 31154.4914,
+      "stock": 27761.4914,
       "modelNeeds": {
         "4 LUGAR": 0.0161,
         "6 LUGAR": 0.0161,
@@ -1105,7 +1105,7 @@
       "code": "01.04.01.0000000019",
       "description": "CHAPA DE AÇO LAMINADO A QUENTE XADREZ - 2,65 X 1200 X 3000MM - ASTM A36",
       "unit": "UN",
-      "stock": 3218.452,
+      "stock": 3222.452,
       "modelNeeds": {
         "4 LUGAR": 1.8147,
         "6 LUGAR": 1.8147,
@@ -1413,7 +1413,7 @@
       "code": "01.15.02.0000000131",
       "description": "ENCOSTO DO BANCO PARA 4 LUGARES",
       "unit": "UN",
-      "stock": 0,
+      "stock": 20,
       "modelNeeds": {
         "4 LUGAR": 1,
         "6 LUGAR": 1,
@@ -1427,7 +1427,7 @@
       "code": "01.15.02.0000000132",
       "description": "ASSENTO DO BANCO PARA 4 LUGARES",
       "unit": "UN",
-      "stock": 0,
+      "stock": 20,
       "modelNeeds": {
         "4 LUGAR": 1,
         "6 LUGAR": 1,
@@ -2267,7 +2267,7 @@
       "code": "01.15.02.0000000143",
       "description": "ASSENTO DO BANCO PARA 2 LUGARES",
       "unit": "UN",
-      "stock": 10,
+      "stock": 30,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 1,
@@ -2281,7 +2281,7 @@
       "code": "01.15.02.0000000144",
       "description": "ENCOSTO DO BANCO PARA 2 LUGARES",
       "unit": "UN",
-      "stock": 10,
+      "stock": 30,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 1,
@@ -2939,7 +2939,7 @@
       "code": "01.15.02.0000000138",
       "description": "VASO SANITARIO BANHEIRO QUIMICO PORTATIL CAMPING - 20L",
       "unit": "UN",
-      "stock": 36,
+      "stock": 55,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 0,

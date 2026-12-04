@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-03.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-04.12.2026.xlsm",
   "sourceSheet": "PinosAnual",
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "models": [
     "18LDDI",
     "15LDDI",
@@ -3758,7 +3758,7 @@
       "code": "02.02.01.0000078138",
       "description": "PINO ARTICULAÇÃO TORRE - AS",
       "unit": "UN",
-      "stock": 39,
+      "stock": 59,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4460,7 +4460,7 @@
       "code": "02.02.01.0000086368",
       "description": "PINO FIX. CRUZETA INTERNA - AS",
       "unit": "UN",
-      "stock": 262,
+      "stock": 261,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4811,7 +4811,7 @@
       "code": "02.03.01.0000080793",
       "description": "PINO FIXAÇÃO CESTO",
       "unit": "UN",
-      "stock": 50,
+      "stock": 56,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 1,

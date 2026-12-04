@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-03.12.2026.xlsm",
-  "generatedAt": "2026-12-03",
+  "sourceFile": "Cópia de EXPLOSAO-04.12.2026.xlsm",
+  "generatedAt": "2026-12-04",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -13,7 +13,7 @@
         {
           "code": "02.01.03.0000069390",
           "description": "FIBRA DO BRAÇO SUPERIOR ISOLADO DO EQUIPAMENTO SKYRITZ 10L",
-          "nextStock": 10,
+          "nextStock": 0,
           "quantityPerMachine": 1,
           "calferStock": 15,
           "row": 4
@@ -53,7 +53,7 @@
         {
           "code": "01.01.14.0000071344",
           "description": "BUCHA AUTOLUBRIFICANTE 30 X 34 X 30MM",
-          "nextStock": 1000,
+          "nextStock": 998,
           "quantityPerMachine": 12,
           "calferStock": 76,
           "row": 9
@@ -217,7 +217,7 @@
         {
           "code": "02.02.01.0000086368",
           "description": "PINO FIX. CRUZETA INTERNA - AS",
-          "nextStock": 262,
+          "nextStock": 261,
           "quantityPerMachine": 1,
           "calferStock": 10,
           "row": 32
@@ -281,7 +281,7 @@
         {
           "code": "02.01.03.0000082542",
           "description": "FIBRA BRAÇO SUPERIOR ISOLADO SKYRIZ 13",
-          "nextStock": 3,
+          "nextStock": 0,
           "quantityPerMachine": 1,
           "calferStock": 22,
           "row": 40
@@ -455,7 +455,7 @@
         {
           "code": "02.02.01.0000086368",
           "description": "PINO FIX. CRUZETA INTERNA - AS",
-          "nextStock": 262,
+          "nextStock": 261,
           "quantityPerMachine": 1,
           "calferStock": 10,
           "row": 63
@@ -526,7 +526,7 @@
       "models": [
         "10L"
       ],
-      "nextStock": 10,
+      "nextStock": 0,
       "calferStock": 15
     },
     {
@@ -571,7 +571,7 @@
       "models": [
         "10L"
       ],
-      "nextStock": 1000,
+      "nextStock": 998,
       "calferStock": 76
     },
     {
@@ -740,7 +740,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 262,
+      "nextStock": 261,
       "calferStock": 10
     },
     {
@@ -807,7 +807,7 @@
       "models": [
         "13LDI"
       ],
-      "nextStock": 3,
+      "nextStock": 0,
       "calferStock": 22
     },
     {
