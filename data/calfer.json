@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-04.12.2026.xlsm",
-  "generatedAt": "2026-12-04",
+  "sourceFile": "Cópia de EXPLOSAO-07-12-2026.xlsm",
+  "generatedAt": "2026-12-05",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -67,7 +67,7 @@
         {
           "code": "02.01.03.0000085070",
           "description": "TUBO FIBRA BRAÇO SUPERIOR SKYCITY 10",
-          "nextStock": 16,
+          "nextStock": 3,
           "quantityPerMachine": 1,
           "calferStock": 34,
           "row": 12
@@ -83,7 +83,7 @@
         {
           "code": "01.01.14.0000000036",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 30 X 34 X 37",
-          "nextStock": 1080,
+          "nextStock": 1068,
           "quantityPerMachine": 16,
           "calferStock": 800,
           "row": 14
@@ -91,7 +91,7 @@
         {
           "code": "01.01.14.0000000046",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 20 X 23 X 21,5",
-          "nextStock": 25,
+          "nextStock": 0,
           "quantityPerMachine": 8,
           "calferStock": 437,
           "row": 15
@@ -155,7 +155,7 @@
         {
           "code": "02.03.01.0000084349",
           "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
-          "nextStock": 255,
+          "nextStock": 253,
           "quantityPerMachine": 2,
           "calferStock": 38,
           "row": 23
@@ -171,7 +171,7 @@
         {
           "code": "02.03.01.0000084355",
           "description": "PINO DA  ARTICULACAO DO CILINDRO DA TORRE",
-          "nextStock": 104,
+          "nextStock": 102,
           "quantityPerMachine": 2,
           "calferStock": 21,
           "row": 25
@@ -193,7 +193,7 @@
         {
           "code": "01.01.14.0000000036",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 30 X 34 X 37 - QFM-3034-37",
-          "nextStock": 1080,
+          "nextStock": 1068,
           "quantityPerMachine": 10,
           "calferStock": 800,
           "row": 29
@@ -201,7 +201,7 @@
         {
           "code": "01.01.14.0000000048",
           "description": "BUCHA AUTOLUBRIFICANTE 40 X 44 X 30 MM",
-          "nextStock": 2490,
+          "nextStock": 2480,
           "quantityPerMachine": 6,
           "calferStock": 450,
           "row": 30
@@ -225,7 +225,7 @@
         {
           "code": "02.02.01.0000083442",
           "description": "PINO ARTICULAÇÃO BRAÇO INF. - AS",
-          "nextStock": 349,
+          "nextStock": 347,
           "quantityPerMachine": 1,
           "calferStock": 58,
           "row": 33
@@ -289,7 +289,7 @@
         {
           "code": "04.02.01.0000000107",
           "description": "ADESIVO PU 55 PARA-BRISA SACHE 600ML",
-          "nextStock": 967,
+          "nextStock": 935,
           "quantityPerMachine": 1.5,
           "calferStock": 58,
           "row": 41
@@ -313,7 +313,7 @@
         {
           "code": "02.03.03.0000083484",
           "description": "ENGRENAGEM APOIO",
-          "nextStock": 1300,
+          "nextStock": 1292,
           "quantityPerMachine": 2,
           "calferStock": 164,
           "row": 44
@@ -353,7 +353,7 @@
         {
           "code": "01.01.14.0000000052",
           "description": "BUCHA AUTOLUBRIFICANTE SEM FLANGE 25,4 X 28 X 12,7 - GS1-1618-08",
-          "nextStock": 1460,
+          "nextStock": 1448,
           "quantityPerMachine": 1,
           "calferStock": 164,
           "row": 49
@@ -423,7 +423,7 @@
         {
           "code": "01.01.14.0000000036",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 30 X 34 X 37",
-          "nextStock": 1080,
+          "nextStock": 1068,
           "quantityPerMachine": 10,
           "calferStock": 800,
           "row": 59
@@ -431,7 +431,7 @@
         {
           "code": "01.01.14.0000000048",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 40 X 44 X 30",
-          "nextStock": 2490,
+          "nextStock": 2480,
           "quantityPerMachine": 6,
           "calferStock": 450,
           "row": 60
@@ -447,7 +447,7 @@
         {
           "code": "02.02.01.0000083442",
           "description": "PINO ARTICULAÇÃO BRAÇO INF. - AS",
-          "nextStock": 349,
+          "nextStock": 347,
           "quantityPerMachine": 1,
           "calferStock": 58,
           "row": 62
@@ -479,7 +479,7 @@
         {
           "code": "01.01.14.0000000052",
           "description": "BUCHA AUTOLUBRIFICANTE LISA 25,4 X 28 X 12,7",
-          "nextStock": 1460,
+          "nextStock": 1448,
           "quantityPerMachine": 1,
           "calferStock": 164,
           "row": 66
@@ -580,7 +580,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 16,
+      "nextStock": 3,
       "calferStock": 34
     },
     {
@@ -600,7 +600,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 1080,
+      "nextStock": 1068,
       "calferStock": 800
     },
     {
@@ -609,7 +609,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 25,
+      "nextStock": 0,
       "calferStock": 437
     },
     {
@@ -684,7 +684,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 255,
+      "nextStock": 253,
       "calferStock": 38
     },
     {
@@ -702,7 +702,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 104,
+      "nextStock": 102,
       "calferStock": 21
     },
     {
@@ -721,7 +721,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 2490,
+      "nextStock": 2480,
       "calferStock": 450
     },
     {
@@ -750,7 +750,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 349,
+      "nextStock": 347,
       "calferStock": 58
     },
     {
@@ -816,7 +816,7 @@
       "models": [
         "13LDI"
       ],
-      "nextStock": 967,
+      "nextStock": 935,
       "calferStock": 58
     },
     {
@@ -844,7 +844,7 @@
       "models": [
         "13LDI"
       ],
-      "nextStock": 1300,
+      "nextStock": 1292,
       "calferStock": 164
     },
     {
@@ -893,7 +893,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 1460,
+      "nextStock": 1448,
       "calferStock": 164
     },
     {

@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-04.12.2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-07-12-2026.xlsm",
   "sourceSheet": "PinosAnual",
-  "generatedAt": "2026-12-04",
+  "generatedAt": "2026-12-05",
   "models": [
     "18LDDI",
     "15LDDI",
@@ -365,7 +365,7 @@
       "code": "02.02.01.0000085281",
       "description": "PINO ENGRENAGEM APOIO - AS",
       "unit": "UN",
-      "stock": 94,
+      "stock": 92,
       "modelNeeds": {
         "18LDDI": 14,
         "15LDDI": 2,
@@ -716,7 +716,7 @@
       "code": "02.02.01.0000085285",
       "description": "PINO ENGRENAGEM DE APOIO - AS",
       "unit": "UN",
-      "stock": 368,
+      "stock": 362,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -1535,7 +1535,7 @@
       "code": "02.03.01.0000085007",
       "description": "PINO ARTICULAÇAO ALAVANCAS COMANDO",
       "unit": "UN",
-      "stock": 340,
+      "stock": 337,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 1,
@@ -1886,7 +1886,7 @@
       "code": "02.03.01.0000084349",
       "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
       "unit": "UN",
-      "stock": 255,
+      "stock": 253,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -2003,7 +2003,7 @@
       "code": "02.03.01.0000084350",
       "description": "PINO CILINDRO BRACO SUPERIOR",
       "unit": "UN",
-      "stock": 236,
+      "stock": 234,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -2120,7 +2120,7 @@
       "code": "02.03.01.0000084355",
       "description": "PINO DA  ARTICULACAO DO CILINDRO DA TORRE",
       "unit": "UN",
-      "stock": 104,
+      "stock": 102,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -2705,7 +2705,7 @@
       "code": "02.02.01.0000080813",
       "description": "PINO BASCULAMENTO - AS",
       "unit": "UN",
-      "stock": 324,
+      "stock": 321,
       "modelNeeds": {
         "18LDDI": 1,
         "13LDDI": 1,
@@ -2822,7 +2822,7 @@
       "code": "02.02.01.0000083442",
       "description": "PINO ARTICULAÇAO BRAÇO INF. - AS",
       "unit": "UN",
-      "stock": 349,
+      "stock": 347,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -3407,7 +3407,7 @@
       "code": "01.02.07.0000000014",
       "description": "PINO QUEBRA DEDO 3/8\" X 1.3/4\"",
       "unit": "UN",
-      "stock": 1196,
+      "stock": 1193,
       "modelNeeds": {
         "18LDDI": 1,
         "13LDI": 1,
@@ -3992,7 +3992,7 @@
       "code": "02.02.01.0000082263",
       "description": "PINO FIXAÇAO CILINDROS - AS",
       "unit": "UN",
-      "stock": 109,
+      "stock": 108,
       "modelNeeds": {
         "18LDDI": 2,
         "15LDDI": 0,
@@ -4109,7 +4109,7 @@
       "code": "02.02.01.0000083443",
       "description": "PINO FIX. CILINDRO BASE - AS",
       "unit": "UN",
-      "stock": 305,
+      "stock": 303,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4226,7 +4226,7 @@
       "code": "02.02.01.0000083444",
       "description": "PINO ARTICULAÇAO BASE - AS",
       "unit": "UN",
-      "stock": 439,
+      "stock": 437,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4343,7 +4343,7 @@
       "code": "02.02.01.0000085339",
       "description": "CONJUNTO PINO TOMBAMENTO CESTO",
       "unit": "UN",
-      "stock": 105,
+      "stock": 104,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4694,7 +4694,7 @@
       "code": "02.03.01.0000071336",
       "description": "PINO PARA ARTICULAÇAO PONTEIRA DO CILINDRO",
       "unit": "UN",
-      "stock": 174,
+      "stock": 173,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4811,7 +4811,7 @@
       "code": "02.03.01.0000080793",
       "description": "PINO FIXAÇÃO CESTO",
       "unit": "UN",
-      "stock": 56,
+      "stock": 55,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 1,
@@ -4928,7 +4928,7 @@
       "code": "02.03.01.0000083452",
       "description": "PINO FIXAÇAO CESTO",
       "unit": "UN",
-      "stock": 281,
+      "stock": 279,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -5162,7 +5162,7 @@
       "code": "02.03.01.0000085011",
       "description": "PINO ARTICULAÇAO CAÇAMBA",
       "unit": "UN",
-      "stock": 177,
+      "stock": 176,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -6449,7 +6449,7 @@
       "code": "02.02.01.0000082265",
       "description": "PINO FIX. CILINDRO BASE - AS",
       "unit": "UN",
-      "stock": 49,
+      "stock": 48,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -6566,7 +6566,7 @@
       "code": "02.02.01.0000082267",
       "description": "PINO ARTICULAÇAO BASE - AS",
       "unit": "UN",
-      "stock": 51,
+      "stock": 50,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 0,
@@ -7151,7 +7151,7 @@
       "code": "02.03.01.0000001729",
       "description": "PINO BOLA (PONTO DE ATERRAMENTO)",
       "unit": "UN",
-      "stock": 166,
+      "stock": 162,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
