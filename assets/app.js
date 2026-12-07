@@ -1,4 +1,10 @@
 let DATA = null;
+let KANBAN_CATALOG = { items: [], categories: [] };
+let kanbanSearch = '';
+let kanbanCategoryFilter = 'all';
+let kanbanRiskFilter = 'all';
+let kanbanOrderFilter = 'all';
+let kanbanMinimumFilter = 'all';
 // Snapshot central da programação produtiva; alimenta a primeira tela e o filtro do NIGURI.
 let PRODUCTION_MAP = { records: [], summary: {} };
 // Controla qual área do dashboard está aberta neste momento.
@@ -1572,6 +1578,66 @@ function stockView() {
   return `${filterBar()}<div class="view-title"><div><h2>Estoque</h2><p>Demanda total acumulada pelas estruturas × produção da aba PLANO MES; selecione o mês dos pedidos em aberto.</p></div></div><div class="panel"><div class="panel-body"><div class="toolbar"><label class="filter-label" for="stock-plan-month">Mês dos pedidos:</label><select class="select" id="stock-plan-month">${periods.map(period => `<option value="${esc(period.key)}" ${period.key === selected ? 'selected' : ''}>${esc(period.key)}</option>`).join('')}</select><input class="input" id="stock-search" placeholder="Pesquisar código ou descrição" /><select class="select" id="stock-risk"><option value="all">Todas as situações</option><option value="Crítico">Críticos</option><option value="Em atenção">Em atenção</option><option value="Regular">Regular</option></select></div>${warning}<div id="stock-table">${table(scopedItems(), 250, false, '', true, selected)}</div></div></div>`;
 }
 
+function kanbanRows() {
+  const items = Array.isArray(KANBAN_CATALOG?.items) ? KANBAN_CATALOG.items : [];
+  return KanbanCatalog.buildRows(items, DATA?.items || [], {
+    getRisk: item => risk(item),
+    getMinimum: item => configuredMinimum(item)
+  });
+}
+
+function kanbanFormat(value) {
+  return new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format(Number(value) || 0);
+}
+
+function kanbanFilteredRows(rows) {
+  return KanbanCatalog.filterRows(rows, { search: kanbanSearch, category: kanbanCategoryFilter, risk: kanbanRiskFilter, orders: kanbanOrderFilter, minimum: kanbanMinimumFilter });
+}
+
+function kanbanCard(row) {
+  const statusClass = row.risk === 'Crítico' ? 'critical' : row.risk === 'Em atenção' ? 'attention' : row.risk === 'Regular' ? 'regular' : 'pending';
+  const code = row.stockKnown
+    ? `<button class="material-code kanban-code" data-code="${esc(row.code)}" title="Abrir detalhes do item">${esc(row.code)}</button>`
+    : `<span class="kanban-code kanban-code-pending">${esc(row.code)}</span>`;
+  const orderLabel = row.hasOrder === null ? 'Pedidos não disponíveis' : row.hasOrder ? `Pedido em aberto · ${kanbanFormat(row.orderTotal)} ${esc(row.unit)}` : 'Sem pedido em aberto';
+  const periods = row.openOrders.map(order => order.period).slice(0, 2).join(' · ');
+  const moreOrders = row.openOrders.length > 2 ? ` +${row.openOrders.length - 2}` : '';
+  const minimumLabel = row.belowMinimum === null ? 'Mínimo não avaliado' : row.belowMinimum ? 'Abaixo do mínimo' : 'No mínimo ou acima';
+  const minimumClass = row.belowMinimum === null ? 'unknown' : row.belowMinimum ? 'below' : 'ok';
+  return `<article class="kanban-card ${statusClass}"><div class="kanban-card-top"><div>${code}<small>${row.categories.map(esc).join(' · ') || 'Sem categoria'}</small></div><span class="kanban-status ${statusClass}">${esc(row.risk)}</span></div><p class="kanban-description">${esc(row.description || 'Descrição não informada')}</p><div class="kanban-facts"><div><span>Estoque</span><b>${row.stockKnown ? `${kanbanFormat(row.stock)} ${esc(row.unit)}` : '—'}</b></div><div><span>Mínimo</span><b>${kanbanFormat(row.minimum)} ${esc(row.unit)}</b></div></div><div class="kanban-indicators"><span class="kanban-minimum ${minimumClass}">${minimumLabel}</span><span class="kanban-order ${row.hasOrder === true ? 'has-order' : row.hasOrder === null ? 'unknown' : ''}">${orderLabel}</span></div>${row.hasOrder && periods ? `<small class="kanban-order-periods" title="${esc(row.openOrders.map(order => `${order.period}: ${kanbanFormat(order.quantity)}`).join(' · '))}">${esc(periods + moreOrders)}</small>` : ''}</article>`;
+}
+
+function updateKanbanBoard() {
+  const board = $('#kanban-board');
+  if (!board) return;
+  const allRows = kanbanRows();
+  const rows = kanbanFilteredRows(allRows);
+  const lanes = [
+    { status: 'Crítico', className: 'critical' },
+    { status: 'Em atenção', className: 'attention' },
+    { status: 'Regular', className: 'regular' },
+    { status: 'Cadastro pendente', className: 'pending' }
+  ];
+  board.innerHTML = lanes.map(lane => {
+    const laneRows = rows.filter(row => row.risk === lane.status);
+    return `<section class="kanban-lane ${lane.className}" aria-label="${esc(lane.status)}"><header class="kanban-lane-header"><h3>${esc(lane.status)}</h3><span>${fmt(laneRows.length)}</span></header><div class="kanban-lane-cards">${laneRows.map(kanbanCard).join('') || '<p class="kanban-empty">Nenhum item neste grupo.</p>'}</div></section>`;
+  }).join('');
+  const count = $('#kanban-result-count');
+  if (count) count.textContent = `A mostrar ${fmt(rows.length)} de ${fmt(allRows.length)} artigos`;
+  bindMaterialButtons();
+}
+
+function kanbanView() {
+  const rows = kanbanRows();
+  const categories = Array.isArray(KANBAN_CATALOG?.categories) ? KANBAN_CATALOG.categories : [];
+  const critical = rows.filter(row => row.risk === 'Crítico').length;
+  const orders = rows.filter(row => row.hasOrder === true).length;
+  const belowMinimum = rows.filter(row => row.belowMinimum === true).length;
+  const pending = rows.filter(row => row.risk === 'Cadastro pendente').length;
+  const categoryOptions = categories.map(category => `<option value="${esc(category)}" ${kanbanCategoryFilter === category ? 'selected' : ''}>${esc(category)}</option>`).join('');
+  return `<div class="view-title kanban-heading"><div><span class="eyebrow">Abastecimento de materiais</span><h2>KANBAM</h2><p>Catálogo cadastrado a partir do workbook. Estoque, pedidos e criticidade são recalculados com a Explosão carregada.</p></div><div class="date-pill">${fmt(rows.length)} artigos · ${fmt(categories.length)} categorias</div></div><div class="kanban-metrics"><div class="metric blue"><span>Artigos cadastrados</span><b>${fmt(rows.length)}</b></div><div class="metric red"><span>Críticos</span><b>${fmt(critical)}</b></div><div class="metric amber"><span>Com pedido em aberto</span><b>${fmt(orders)}</b></div><div class="metric purple"><span>Abaixo do mínimo</span><b>${fmt(belowMinimum)}</b></div><div class="metric gray"><span>Não localizados</span><b>${fmt(pending)}</b></div></div><div class="panel kanban-panel"><div class="toolbar kanban-filters"><input class="input" id="kanban-search" value="${esc(kanbanSearch)}" placeholder="Pesquisar código ou descrição" aria-label="Pesquisar no Kanban" /><select class="select" id="kanban-category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option>${categoryOptions}</select><select class="select" id="kanban-risk" aria-label="Filtrar situação"><option value="all">Todas as situações</option><option value="Crítico" ${kanbanRiskFilter === 'Crítico' ? 'selected' : ''}>Crítico</option><option value="Em atenção" ${kanbanRiskFilter === 'Em atenção' ? 'selected' : ''}>Em atenção</option><option value="Regular" ${kanbanRiskFilter === 'Regular' ? 'selected' : ''}>Regular</option><option value="Cadastro pendente" ${kanbanRiskFilter === 'Cadastro pendente' ? 'selected' : ''}>Cadastro pendente</option></select><select class="select" id="kanban-orders" aria-label="Filtrar pedidos"><option value="all">Pedidos: todos</option><option value="yes" ${kanbanOrderFilter === 'yes' ? 'selected' : ''}>Com pedido</option><option value="no" ${kanbanOrderFilter === 'no' ? 'selected' : ''}>Sem pedido</option></select><select class="select" id="kanban-minimum" aria-label="Filtrar mínimo"><option value="all">Mínimo: todos</option><option value="yes" ${kanbanMinimumFilter === 'yes' ? 'selected' : ''}>Abaixo do mínimo</option><option value="no" ${kanbanMinimumFilter === 'no' ? 'selected' : ''}>No mínimo ou acima</option></select><button class="secondary-btn" id="kanban-clear-filters" type="button">Limpar filtros</button><span class="kanban-result-count" id="kanban-result-count"></span></div>${pending ? `<p class="kanban-warning">${fmt(pending)} códigos do workbook não foram encontrados na Explosão carregada. O estoque e os pedidos não são presumidos; esses registos estão identificados como cadastro pendente.</p>` : ''}<div class="kanban-board" id="kanban-board"></div><p class="kanban-footnote">Os mínimos do workbook são aplicados por padrão. Um mínimo já editado neste navegador continua a prevalecer. Após actualizar ou importar uma nova Explosão, recarregue os dados: o catálogo permanece cadastrado e os valores são associados à base activa.</p></div>`;
+}
+
 function ordersItemsForMonth(base, month) {
   return (base || []).map(item => ({ ...item, need: n(item.demands?.[month]), balance: n(item.stock) - n(item.demands?.[month]) })).filter(item => n(item.need) > 0).sort((a, b) => a.balance - b.balance);
 }
@@ -2723,9 +2789,9 @@ function openProductionAlertDetail(id) {
 // Reconstrói o conteúdo da tela sempre que uma área ou filtro muda.
 function render() {
   if (!DATA) return;
-  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', productionAlerts: 'Aviso da produção' };
+  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', kanban: 'KANBAM', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', productionAlerts: 'Aviso da produção' };
   $('#page-title').textContent = titles[view];
-  const pages = { productionMap: productionMapView, overview, criticalItems: criticalItemsView, stock: stockView, simulation, followup: followUpView, history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
+  const pages = { productionMap: productionMapView, overview, criticalItems: criticalItemsView, stock: stockView, kanban: kanbanView, simulation, followup: followUpView, history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
   const renderPage = pages[view];
   if (typeof renderPage !== 'function') {
     $('#app').innerHTML = '<div class="panel empty">A vista selecionada não foi encontrada. Volte à Visão geral e tente novamente.</div>';
@@ -2737,6 +2803,21 @@ function render() {
 
 // Liga os eventos dos campos, botões, tabelas e filtros recém-renderizados.
 function bindView() {
+  if (view === 'kanban') {
+    const search = $('#kanban-search');
+    const category = $('#kanban-category');
+    const riskFilter = $('#kanban-risk');
+    const orders = $('#kanban-orders');
+    const minimum = $('#kanban-minimum');
+    if (search) search.oninput = () => { kanbanSearch = search.value || ''; updateKanbanBoard(); };
+    if (category) category.onchange = () => { kanbanCategoryFilter = category.value || 'all'; updateKanbanBoard(); };
+    if (riskFilter) riskFilter.onchange = () => { kanbanRiskFilter = riskFilter.value || 'all'; updateKanbanBoard(); };
+    if (orders) orders.onchange = () => { kanbanOrderFilter = orders.value || 'all'; updateKanbanBoard(); };
+    if (minimum) minimum.onchange = () => { kanbanMinimumFilter = minimum.value || 'all'; updateKanbanBoard(); };
+    const clear = $('#kanban-clear-filters');
+    if (clear) clear.onclick = () => { kanbanSearch = ''; kanbanCategoryFilter = 'all'; kanbanRiskFilter = 'all'; kanbanOrderFilter = 'all'; kanbanMinimumFilter = 'all'; render(); };
+    updateKanbanBoard();
+  }
   if (view === 'productionMap') {
     const search = $('#production-map-search'); const status = $('#production-map-status');
     if (search) search.oninput = () => {
@@ -3138,7 +3219,7 @@ Obrigado!.`);
 // Lê o JSON local e inicia a primeira renderização do dashboard.
 async function load() {
   try {
-    const [dataResponse, historyResponse, consumablesResponse, planoResponse, annualPlanResponse, productionMapResponse, pinsResponse, cylindersResponse, cabinsResponse, sheetMetalResponse, programacaoResponse, calferResponse, localExplosionOverride] = await Promise.all([
+    const [dataResponse, historyResponse, consumablesResponse, planoResponse, annualPlanResponse, productionMapResponse, pinsResponse, cylindersResponse, cabinsResponse, sheetMetalResponse, programacaoResponse, calferResponse, kanbanResponse, localExplosionOverride] = await Promise.all([
       fetch('data/explosao.json').catch(() => null),
       fetch('data/historico-estoque.json'),
       fetch('data/consumiveis.json'),
@@ -3151,6 +3232,7 @@ async function load() {
       fetch('data/chaparias.json'),
       fetch('data/programacao-modelos.json'),
       fetch('data/calfer.json'),
+      fetch('data/kanban-catalog.json').catch(() => null),
       readLocalExplosionOverride()
     ]);
     if (localExplosionOverride?.payload) {
@@ -3172,6 +3254,8 @@ async function load() {
     SHEET_METAL = sheetMetalResponse.ok ? await sheetMetalResponse.json() : { items: [], models: [] };
     DATA.programacaoModels = programacaoResponse.ok ? await programacaoResponse.json() : { models: [] };
     CALFER = calferResponse.ok ? await calferResponse.json() : { nextModels: [], calferModels: [], items: [], transactions: [] };
+    KANBAN_CATALOG = kanbanResponse?.ok ? await kanbanResponse.json() : { items: [], categories: [] };
+    if (!Array.isArray(KANBAN_CATALOG.items)) KANBAN_CATALOG = { items: [], categories: [] };
     loadCalferTransactions();
     CONSUMABLES.items = (CONSUMABLES.items || []).map(item => ({ ...item }));
     PINS.items = (PINS.items || []).map(item => ({ ...item }));

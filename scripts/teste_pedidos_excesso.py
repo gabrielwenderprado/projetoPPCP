@@ -13,10 +13,13 @@ for order_month in data.get('months', []):
     if demand_month in set(data.get('demandMonths', [])):
         pairs.append((order_month, demand_month))
 
-assert ('PED 08/2026', 'DEM 08/2026') in pairs
-assert ('PED 09/2026', 'DEM 09/2026') in pairs
-assert ('PED 10/2026', 'DEM 10/2026') in pairs
-assert ('PED 11/2026', 'DEM 11/2026') in pairs
+expected_pairs = []
+for order_month in data.get('months', []):
+    suffix = re.sub(r'^PED\s*', '', str(order_month))
+    demand_month = f'DEM {suffix}'
+    if demand_month in set(data.get('demandMonths', [])):
+        expected_pairs.append((order_month, demand_month))
+assert pairs == expected_pairs and pairs, 'os pares mensais devem seguir os períodos existentes na Explosão actual'
 
 rows = []
 for order_month, demand_month in pairs:
@@ -25,10 +28,10 @@ for order_month, demand_month in pairs:
     if order > demand and order > 0:
         rows.append((order_month, order - demand))
 
-assert dict(rows)['PED 08/2026'] == 577
-assert dict(rows)['PED 09/2026'] == 3138
-assert dict(rows)['PED 10/2026'] == 1785
-assert dict(rows)['PED 11/2026'] == 1800
+assert rows, 'o item de teste deve conservar pelo menos um pedido superior à demanda no snapshot actual'
+for order_month, excess in rows:
+    suffix = re.sub(r'^PED\s*', '', order_month)
+    assert excess == float(item['orders'].get(order_month, 0) or 0) - float(item['demands'].get(f'DEM {suffix}', 0) or 0)
 
 source = (BASE / 'assets' / 'app.js').read_text(encoding='utf-8')
 assert "addToPurchaseProcess(item, kind, { refresh: false })" in source

@@ -108,7 +108,7 @@ const realWeekMismatches = PRODUCTION_MAP.records.filter(row => {
 check(realWeekMismatches.length === 0, 'os códigos semanais reais devem coincidir com a lista existente de faltas do detalhe do Mapa Produtivo por EN');
 for (const header of ['PEDIDO DE VENDA', 'CODIGO', 'DESCRIÇÃO', 'Estoque', 'USO', 'QUANTIDADE DO PEDIDO', 'DATA ABERTURA SC', 'DATA NECESSIDADE PCP', 'DATA DA ENTREGA COMPRAS', '1 ° DATA', '2° DATA', '3 DATA', 'OBSERVAÇÕES', 'MOTIVO DA FALTA']) check(app.includes(`'${header}'`), `o XLSX deve conservar a coluna “${header}”`);
   check(index.includes('data-view="criticalItems"') && index.indexOf('<script src="assets/critical-items.js') < index.indexOf('<script src="assets/app.js'), 'a nova vista e o módulo de cálculo devem carregar antes da aplicação');
-  check(serviceWorker.includes('dashboard-estoque-v27-relatorio-criticos-semanais') && serviceWorker.includes('critical-items.js'), 'a cache offline deve usar nova versão e incluir o módulo');
+  check(serviceWorker.includes('dashboard-estoque-v28-kanban') && serviceWorker.includes('critical-items.js') && serviceWorker.includes('kanban.js') && serviceWorker.includes('kanban-catalog.json'), 'a cache offline deve usar nova versão e incluir os módulos Kanban');
   check(app.includes('CRITICAL_ITEMS_MANUAL_STORAGE_KEY') && app.includes('saveCriticalItemsManual()'), 'campos manuais devem ser guardados localmente');
   check(app.includes('sheet.addRow(values)') && app.includes('sheet.autoFilter') && app.includes('sheet.pageSetup'), 'a exportação deve criar uma folha Excel formatada com filtro e impressão horizontal');
 async function verifyActualWorkbookExport() {

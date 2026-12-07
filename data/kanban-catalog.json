@@ -1,0 +1,1222 @@
+{
+  "sourceWorkbook": "kanban-catalog-source.xlsx",
+  "generatedAt": "2026-12-07",
+  "categories": [
+    "eletrica",
+    "montagem final",
+    "cesto aereo",
+    "3 eixo"
+  ],
+  "items": [
+    {
+      "code": "01.02.11.0000000052",
+      "description": "ABRAÇADEIRA CHASSIS DE METAL - IM00803 S",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.02.11.0000000038",
+      "description": "ABRAÇADEIRA NYLON K22 200MM X 4,8MM - PRETO",
+      "unit": "UN",
+      "minimum": 5000,
+      "maximum": 15000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.02.11.0000000037",
+      "description": "ABRAÇADEIRA NYLON K55L 390MM X 7,6MM - PRETO",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.05.0000000029",
+      "description": "ALARME RE COMPACTA COM REDUTOR DE SOM - 12/24V - DNI 0516",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000024",
+      "description": "CABO FLEXIVEL 1 X 1,5MM² - PRETO",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000002",
+      "description": "CABO FLEXIVEL 1 X 1,5MM² - VERMELHO",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000014",
+      "description": "CABO FLEXIVEL 1 X 1MM² - AMARELO",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000015",
+      "description": "CABO FLEXIVEL 1 X 1MM² - AZUL",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000019",
+      "description": "CABO FLEXIVEL 1 X 1MM² - BRANCO",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000020",
+      "description": "CABO FLEXIVEL 1 X 1MM² - CINZA",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000001",
+      "description": "CABO FLEXIVEL 1 X 1MM² - LARANJA",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000021",
+      "description": "CABO FLEXIVEL 1 X 1MM² - MARROM",
+      "unit": "MT",
+      "minimum": 2500,
+      "maximum": 7500,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000016",
+      "description": "CABO FLEXIVEL 1 X 1MM² - PRETO",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000017",
+      "description": "CABO FLEXIVEL 1 X 1MM² - ROXO",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000022",
+      "description": "CABO FLEXIVEL 1 X 1MM² - VERDE",
+      "unit": "MT",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.01.0000000018",
+      "description": "CABO FLEXIVEL 1 X 1MM² - VERMELHO",
+      "unit": "MT",
+      "minimum": 2500,
+      "maximum": 7500,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000041",
+      "description": "CONECTOR DERIVAÇAO PARA TERMINAL FEMEA/MACHO VERMELHO COM TRAVA 2 VIAS X FIO X 0,5MM A 0,8MM (ETE-7512)",
+      "unit": "UN",
+      "minimum": 150,
+      "maximum": 450,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.12.06.0000000003",
+      "description": "ESPAGUETE CORRUGADO DE 16MM PRETO",
+      "unit": "MT",
+      "minimum": 50,
+      "maximum": 150,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.12.06.0000000004",
+      "description": "ESPAGUETE CORRUGADO DE 7,50MM PRETO",
+      "unit": "UN",
+      "minimum": 1200,
+      "maximum": 3600,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.04.0000000064",
+      "description": "FAROL 9 LED WORKLIGHT 27W REDONDO BIVOLT (AREA)",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.04.0000000059",
+      "description": "FAROL MILHA 16 LED 48W 12V/24V QUADRADO A PROVA D AGUA 6000K (MANEJO)",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.09.06.0000000001",
+      "description": "FITA ADESIVA DE TECIDO PRETA 19 MM X 10 METROS",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.02.10.0000000014",
+      "description": "FITA ISOLANTE PVC PRETA 18 MM X 20M",
+      "unit": "UN",
+      "minimum": 60,
+      "maximum": 180,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.02.11.0000000039",
+      "description": "FIXADOR AUTOADESIVO 25 X 25MM - BRANCO OU PRETO",
+      "unit": "UN",
+      "minimum": 7000,
+      "maximum": 21000,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.11.0000000002",
+      "description": "FUSIVEL LAMINA 15A",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.11.0000000003",
+      "description": "FUSIVEL LAMINA UNIVERSAL BRONZE 5A",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.11.0000000004",
+      "description": "FUSIVEL LAMINA UNIVERSAL VERMELHA DE 10A",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.15.02.0000000040",
+      "description": "HORIMETRO 12/24V SEM AMORT COM PONTEIRO E COM ILUMINAÇAO COM Ø 52 MM",
+      "unit": "UN",
+      "minimum": 200,
+      "maximum": 600,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.03.0000000010",
+      "description": "KIT BASE RELE COM FIXAÇAO DE 5 TERMINAIS ETE-8529",
+      "unit": "UN",
+      "minimum": 200,
+      "maximum": 600,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000032",
+      "description": "LUVA PARA TERMINAL FEMEA UNIVERSAL 6,33MM (ETE-7500)",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000033",
+      "description": "LUVA PARA TERMINAL MACHO COM TRAVA 1 VIA (ETE-7509)",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.04.0000000089",
+      "description": "LUZ DE PLACA COM FIO 1,50 MTS PC048000560150",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.04.0000000062",
+      "description": "MINI SPOT 24V DNI 0604 VERMELHO",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.11.0000000012",
+      "description": "PORTA FUSIVEL LAMINA UNIVERSAL 1,5MM (ETE-7198)",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.03.0000000027",
+      "description": "RELE AUXILIAR DNI 0115 DE 5 TERMINAIS 12V",
+      "unit": "UN",
+      "minimum": 50,
+      "maximum": 150,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.03.0000000026",
+      "description": "RELE AUXILIAR DNI 0211 DE 4 TERMINAIS 24 V 40A",
+      "unit": "UN",
+      "minimum": 50,
+      "maximum": 150,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.04.0000000055",
+      "description": "SINALIZADOR GIROLED BIVOLT PEQUENO",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.05.0000000035",
+      "description": "SIRENE SINALIZADORA RE DNI 4127 BIVOLT",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000014",
+      "description": "TERMINAL (FEMEA) 6,3MM FIO ENCAIXE COM TRAVA (ETE-7020-A)",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000029",
+      "description": "TERMINAL (MACHO) 6,3MM FIO ENCAIXE COM TRAVA (ETE-7033)",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000055",
+      "description": "TERMINAL TIPO OLHAL FURO 1/4\" FIO 2,50 MM (ETE-7023 A)",
+      "unit": "UN",
+      "minimum": 100,
+      "maximum": 300,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000060",
+      "description": "TERMINAL TIPO OLHAL FURO 3/16\" FIO 1,50MM (PEQUENO)",
+      "unit": "UN",
+      "minimum": 100,
+      "maximum": 300,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.02.0000000043",
+      "description": "TERMINAL TIPO OLHAL PARA FIO 10MM (ETE-7031)",
+      "unit": "UN",
+      "minimum": 100,
+      "maximum": 300,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.11.09.0000000026",
+      "description": "TOMADA DE EMBUTIR 2P+T PADRAO BR 20A 250V TAMPA PRETA",
+      "unit": "UN",
+      "minimum": 250,
+      "maximum": 750,
+      "categories": [
+        "eletrica"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000024",
+      "description": "PARAFUSO SEXTAVADO AUTO PERFURANTE 1/4 X 1\" (6,35X1,75X25MM) ROSCA INTEIRA ZINCADO BRANCO",
+      "unit": "UN",
+      "minimum": 7000,
+      "maximum": 21000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000045",
+      "description": "PARAFUSO SEXTAVADO M6 X 1,00 X 20MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 5000,
+      "maximum": 15000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000059",
+      "description": "PARAFUSO SEXTAVADO M10 X 1,50 X 30MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000086",
+      "description": "PARAFUSO SEXTAVADO M6 X 1,00 X 16MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000085",
+      "description": "PARAFUSO SEXTAVADO M8 X 1,25 X 35MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000104",
+      "description": "PARAFUSO SEXTAVADO M10 X 1,50 X 25MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000113",
+      "description": "PARAFUSO SEXTAVADO M8 X 1,25 X 25MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000181",
+      "description": "PARAFUSO SEXTAVADO M8 X 1,25 X 30MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000203",
+      "description": "PARAFUSO SEXTAVADO M6 X 1,00 X 25MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000218",
+      "description": "PARAFUSO SEXTAVADO M8 X 1,25 X 20MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000219",
+      "description": "PARAFUSO SEXTAVADO M10 X 1,50 X 35MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000010",
+      "description": "ARRUELA LISA MEDIA M10 X 21 X 2,00MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 20000,
+      "maximum": 60000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000012",
+      "description": "ARRUELA LISA MEDIA M8 X 17 X 1,60MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000014",
+      "description": "ARRUELA LISA MEDIA M6 X 12,50 X 1,60MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 60000,
+      "maximum": 180000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000012",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA M12 X 1,50MM CLASSE 8 ZINCADO BRANCO DIN 982",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000017",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 1/4\"(6,35MM) UNC IFI GRAU 5 100 ZINCADO BRANCO DIN 982",
+      "unit": "UN",
+      "minimum": 3000,
+      "maximum": 9000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000029",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M10 X 1,50MM CLASSE 8 ZINCADO BRANCO DIN 985",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000036",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA M8 X 1,25MM CLASSE 8 ZINCADO BRANCO DIN 982",
+      "unit": "UN",
+      "minimum": 6000,
+      "maximum": 18000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000050",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M6 X 1,00MM CLASSE 5 ZINCADO BRANCO DIN 985",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.05.0000000002",
+      "description": "REBITE HERMETICO 4,80 X 18MM ALUMINIO DIN7337",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.05.0000000004",
+      "description": "REBITE DE REPUXO 4,80 X 30MM ALUMINIO",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.05.0000000006",
+      "description": "REBITE DE REPUXO 6,35 - 6,40 X 16MM AÇO",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.05.0000000007",
+      "description": "REBITE DE REPUXO 4,80 X 30MM AÇO",
+      "unit": "UN",
+      "minimum": 10000,
+      "maximum": 30000,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "01.02.08.0000000002",
+      "description": "CLIPS GRAMPO GALV 3/8\" 25 NEWTONS (2,6KGF) - DIN 741",
+      "unit": "UN",
+      "minimum": 50,
+      "maximum": 150,
+      "categories": [
+        "montagem final"
+      ]
+    },
+    {
+      "code": "02.01.03.0000063694",
+      "description": "LINER PARA CAÇAMBA",
+      "unit": "UN",
+      "minimum": 200,
+      "maximum": 600,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "02.01.03.0000069057",
+      "description": "CAÇAMBA DE FIBRA (BOJO) - LADO PASSAGEIRO",
+      "unit": "UN",
+      "minimum": 200,
+      "maximum": 600,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "02.01.03.0000080816",
+      "description": "CAÇAMBA DE FIBRA (BOJO) - LADO MOTORISTA",
+      "unit": "UN",
+      "minimum": 30,
+      "maximum": 90,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "02.01.03.0000085243",
+      "description": "CAÇAMBA DE FIBRA (BOJO) - COM CANELETA FIXACAO COMANDO",
+      "unit": "UN",
+      "minimum": 15,
+      "maximum": 45,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000008",
+      "description": "TEE FEMEA - CLASSE 150LB - 1/2\" NPT - GALVANIZADO",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000059",
+      "description": "CONEXAO RETA - MACHO X MACHO - COM ROSCA DE 1/2\" NPT",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000074",
+      "description": "CONEXAO 90º FEMEA GIRATORIA MJLA 10 - L",
+      "unit": "UN",
+      "minimum": 4000,
+      "maximum": 12000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000075",
+      "description": "CONEXAO 90° - MACHO X MACHO - JMA 10X1/2 NPT - L",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000079",
+      "description": "CONEXAO FEMEA RETA UFA 10 X 1/4\" NPT - L",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000080",
+      "description": "CONEXAO 90° - MACHO X MACHO - JIA 10 - L",
+      "unit": "UN",
+      "minimum": 1500,
+      "maximum": 4500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000081",
+      "description": "CONEXAO MACHO RETO 3/8\" NPT TUBO 10 - UMA 10 X 3/8\" NPT - L",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000082",
+      "description": "CONEXAO MACHO RETO 3/8\" NPT TUBO 8 - UMA 8 X 3/8\" NPT - S",
+      "unit": "UN",
+      "minimum": 600,
+      "maximum": 1800,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000083",
+      "description": "CONEXAO MACHO RETO 3/4\" UNF TUBO 10 - UMA 10 X 3/4\" UNF - L",
+      "unit": "UN",
+      "minimum": 3000,
+      "maximum": 9000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000084",
+      "description": "CONEXAO MACHO RETO 7/8\" UNF TUBO 10 - UMA 10 X 7/8\" UNF - L",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000085",
+      "description": "CONEXAO MACHO RETO 9/16\" UNF TUBO 10 - UMA 10 X 9/16\" UNF - L",
+      "unit": "UN",
+      "minimum": 1500,
+      "maximum": 4500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000089",
+      "description": "CONEXAO TEE FEMEA LATERAL PORCA GIRATORIA M16X1,5 TUBO 10 - MTVLA 10-L",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000095",
+      "description": "CONEXAO MACHO RETO 1/4\" NPT TUBO 10 - UMA 10 X 1/4\" NPT - L",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000097",
+      "description": "CONEXAO RETA - MACHO X MACHO - 3/4\" BSP VEDAÇAO ANEL O RING X DKO M16 TUBO 10L",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000100",
+      "description": "RETA PARA PAINEL - MACHO X MACHO - 3/8\" NPT X DKO M16 TUBO 10L PARA PAINEL",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000125",
+      "description": "CONEXAO 90º MACHO M16 X 1,5 TUBO 10 - JIA 10-L",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000153",
+      "description": "CONEXAO RETA - MACHO X MACHO - 1.5/8\" UNF VEDAÇAO ANEL O RING X 1/2\" NPT",
+      "unit": "UN",
+      "minimum": 100,
+      "maximum": 300,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000155",
+      "description": "ENGATE RAPIDO MACHO FACE PLANA 3/8\" X 3/8\" NPT - ISO 16028",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000156",
+      "description": "ENGATE RAPIDO FEMEA FACE PLANA 3/8\" X 3/8\" NPT - ISO 16028",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000159",
+      "description": "ESPIGAO MACHO FIXO - 7/8\" X 1.1/16\" UNF VEDAÇAO ANEL O RING",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000162",
+      "description": "ESPIGAO MACHO FIXO - 7/8\" X 1/2\" NPT",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000212",
+      "description": "BUJAO MACHO SEXTAVADO INTERNO DIN 906 1/4\" BSP - BMNSI-04",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000254",
+      "description": "CONEXAO MACHO RETO UMA10 X M16X1,5 - S",
+      "unit": "UN",
+      "minimum": 500,
+      "maximum": 1500,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000255",
+      "description": "CONEXAO MACHO RETO 3/4\" UNF TUBO 12 - UMA 12 X 3/4\" UNF - S",
+      "unit": "UN",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000257",
+      "description": "CONEXAO 90º FEMEA GIRATORIA - MJLA 12 - S",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000282",
+      "description": "CONEXAO 90° - MACHO X MACHO - JMA 10X3/8\" NPT - L",
+      "unit": "UN",
+      "minimum": 600,
+      "maximum": 1800,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000290",
+      "description": "CONEXAO EMENDA DKO MALA 10 L",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000293",
+      "description": "CONEXAO RETA - MACHO X MACHO - 1/4\" NPT X M16",
+      "unit": "UN",
+      "minimum": 300,
+      "maximum": 900,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000298",
+      "description": "CONEXAO MACHO RETA IGUAL UDA 16-S",
+      "unit": "UN",
+      "minimum": 50,
+      "maximum": 150,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.01.01.0000000302",
+      "description": "CONEXAO MACHO RETO 1/4\" BSP TUBO 10 - UMA 10 X 1/4\" BSP - L",
+      "unit": "UN",
+      "minimum": 600,
+      "maximum": 1800,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.02.11.0000000035",
+      "description": "ABRAÇADEIRA MANGOTE 3/4\" 29 A 32MM FITA 20MM AÇO CARBONO ZINCADO BRANCO",
+      "unit": "UN",
+      "minimum": 700,
+      "maximum": 2100,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.12.05.0000000002",
+      "description": "PROTEÇAO PVC PARA ENGATE RAPIDO FEMEA 3/8\" NPT FEMEA (ACOPLADOR) - COR LARANJA",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.12.05.0000000003",
+      "description": "PROTEÇAO PVC PARA ENGATE RAPIDO MACHO 3/8\" NPT (PINO) PVC - COR LARANJA",
+      "unit": "UN",
+      "minimum": 400,
+      "maximum": 1200,
+      "categories": [
+        "cesto aereo"
+      ]
+    },
+    {
+      "code": "01.15.01.0000000027",
+      "description": "SUPORTE RETO PARALAMA ENVOLVENTE 3/4\"(26,90MM) X 650MM",
+      "unit": "UN",
+      "minimum": 640,
+      "maximum": 1920,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.12.03.0000000003",
+      "description": "PARALAMA ENVOLVENTE 3/4 RD",
+      "unit": "UN",
+      "minimum": 640,
+      "maximum": 1920,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000015",
+      "description": "ARRUELA LISA MEDIA M16 X 30 X 3,00MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 20000,
+      "maximum": 60000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000016",
+      "description": "ARRUELA LISA MEDIA M12 X 24 X 2,50MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 4000,
+      "maximum": 12000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000051",
+      "description": "ARRUELA LISA MEDIA M22 X 39 X 3,00MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000179",
+      "description": "PARAF. CAB. SEXT. ROSCA TOTAL 10.9 DIN 933 M16 X 2,0 X 50 MM - ZINCADO BRANCO",
+      "unit": "UN",
+      "minimum": 100,
+      "maximum": 300,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000166",
+      "description": "PARAFUSO SEXTAVADO FLANGEADO M14 X 1,50 X 60MM CLASSE 10.9 ROSCA INTEIRA ZINCADO BRANCO DIN 6921",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000263",
+      "description": "PARAFUSO SEXTAVADO M12 X 1,75 X 40MM CLASSE 10.9 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000259",
+      "description": "PARAFUSO SEXTAVADO M12 X 1,75 X 60MM CLASSE 10.9 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
+      "unit": "UN",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.01.0000000150",
+      "description": "PARAFUSO SEXTAVADO M22 X 2,50 X 140MM CLASSE 8.8 ROSCA PARCIAL ZINCADO BRANCO DIN 931",
+      "unit": "UN",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.02.0000000045",
+      "description": "ARRUELA LISA MEDIA M14 X 28 X 2,50MM ZINCADO BRANCO DIN 125 A",
+      "unit": "UN",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000005",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M12 X 1,75MM CLASSE 8 ZINCADO BRANCO DIN 985",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000066",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M14 X 1,50MM CLASSE 8 ZINCADO BRANCO DIN 985",
+      "unit": "UN",
+      "minimum": 1000,
+      "maximum": 3000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000011",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M16 X 2,00MM CLASSE 8 ZINCADO BRANCO DIN 985",
+      "unit": "UN",
+      "minimum": 3000,
+      "maximum": 9000,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000014",
+      "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M22 X 2,00MM CLASSE 8 ZINCADO BRANCO DIN 985",
+      "unit": "UN",
+      "minimum": 200,
+      "maximum": 600,
+      "categories": [
+        "3 eixo"
+      ]
+    },
+    {
+      "code": "01.02.03.0000000060",
+      "description": "PORCA SEXTAVADA FLANGEADA TORQUE M14 X 1,50MM CLASSE 10 ZINCADO BRANCO DIN 6923",
+      "unit": "UN",
+      "minimum": 2000,
+      "maximum": 6000,
+      "categories": [
+        "3 eixo"
+      ]
+    }
+  ]
+}

@@ -77,6 +77,7 @@ const context = {
       if (url === 'data/mapa-produtivo.json') return { records: [], summary: {} };
       if (['data/pinos.json', 'data/cilindros.json', 'data/cabines.json', 'data/chaparias.json'].includes(url)) return { items: [], models: [] };
       if (url === 'data/calfer.json') return { nextModels: [], calferModels: [], items: [], transactions: [] };
+      if (url === 'data/kanban-catalog.json') return { items: [], categories: [] };
       throw new Error(`Recurso inesperado: ${url}`);
     }
   }),

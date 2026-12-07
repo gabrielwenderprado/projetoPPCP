@@ -3,6 +3,12 @@ const source = fs.readFileSync('assets/app.js', 'utf8');
 const start = source.indexOf('function pinsNiguriNormalize');
 const end = source.indexOf('function pinsNiguriView');
 if (start < 0 || end < 0) throw new Error('Bloco do NIGURI não encontrado');
+const NativeDate = global.Date;
+const fixedNow = new NativeDate(2026, 9, 1, 12, 0, 0);
+const Date = class extends NativeDate {
+  constructor(...args) { return args.length ? new NativeDate(...args) : new NativeDate(fixedNow.getTime()); }
+  static now() { return fixedNow.getTime(); }
+};
 const n = value => Number(value) || 0;
 let pinsNiguriStartWeek = '';
 let DATA = { planAnnual: { models: { '10L': { '10/2026': 4, '11/2026': 4, '12/2026': 4 } } }, planMonth: { models: [], months: ['10','11','12'] } };
