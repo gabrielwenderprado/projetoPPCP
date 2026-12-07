@@ -1,7 +1,7 @@
 {
   "sourceFile": "Cópia de EXPLOSAO-07-12-2026.xlsm",
   "sourceSheet": "cabines",
-  "generatedAt": "2026-12-05",
+  "generatedAt": "2026-12-07",
   "models": [
     "4 LUGAR",
     "6 LUGAR",
@@ -41,7 +41,7 @@
       "code": "01.02.02.0000000012",
       "description": "ARRUELA LISA MEDIA M8 X 17 X 1,60MM ZINCADO BRANCO DIN 125 A",
       "unit": "UN",
-      "stock": 0,
+      "stock": 7467,
       "modelNeeds": {
         "4 LUGAR": 16,
         "6 LUGAR": 60,
@@ -741,7 +741,7 @@
       "code": "01.15.02.0000000121",
       "description": "CONJUNTO FECHADURA COR PRETA COM CHAVE",
       "unit": "UN",
-      "stock": 280,
+      "stock": 370,
       "modelNeeds": {
         "4 LUGAR": 2,
         "6 LUGAR": 2,
@@ -2001,7 +2001,7 @@
       "code": "02.03.01.0000085043",
       "description": "PINO DA ABERTURA A PORTA DA CABINE",
       "unit": "UN",
-      "stock": 720,
+      "stock": 620,
       "modelNeeds": {
         "4 LUGAR": 1,
         "6 LUGAR": 1,
@@ -2925,7 +2925,7 @@
       "code": "01.02.09.0000000001",
       "description": "GONZO SEM ABA PASSANTE 5/8\" - AÇO",
       "unit": "UN",
-      "stock": 4574,
+      "stock": 7574,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 0,

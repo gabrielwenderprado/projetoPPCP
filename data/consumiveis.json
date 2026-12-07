@@ -1,6 +1,6 @@
 {
-  "sourceFile": "consumiveis Pronta 04.12.2026.xlsx",
-  "generatedAt": "2026-12-04",
+  "sourceFile": "consumiveis Pronta 07.12.2026.xlsx",
+  "generatedAt": "2026-12-07",
   "sheet": "consumiveis",
   "columns": {
     "code": "A",
@@ -30,7 +30,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -53,7 +53,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -76,7 +76,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-29T00:00:00",
+      "nextPurchaseDate": "2027-01-01T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -99,7 +99,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -122,7 +122,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -145,7 +145,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -161,14 +161,14 @@
     {
       "code": "04.02.01.0000000098",
       "description": "ARAME SOLDA MIG - Ø1MM - (AWS A5.18 ER70S 6)",
-      "stock": 1460,
-      "purchaseQty": 1100,
+      "stock": 1430,
+      "purchaseQty": 1130,
       "minStock": 1060,
       "maxStock": 2120,
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -191,7 +191,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -214,7 +214,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -237,7 +237,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -276,15 +276,15 @@
     {
       "code": "04.02.04.0000000101",
       "description": "BICO DE CONTATO - BITOLA ARAME: 1.0MM ROSCA: M6 X COMPRIMENTO: 28MM (REF. BOXER 703092)",
-      "stock": 0,
-      "purchaseQty": 75.777778,
+      "stock": 80,
+      "purchaseQty": -4.222222,
       "minStock": 34.444444,
       "maxStock": 68.888889,
-      "stockStatus": "Comprar",
-      "maxStatus": "Ok",
-      "purchaseDate": "2026-08-21T00:00:00",
-      "nextPurchaseDate": "2026-08-28T00:00:00",
-      "reviewStatus": "REVISAR HOJE",
+      "stockStatus": "OK",
+      "maxStatus": "acima do maximo 🚨",
+      "purchaseDate": "Não comprar",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
+      "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
         "PED 09/2026": 0,
@@ -306,7 +306,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -329,7 +329,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -352,7 +352,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -375,7 +375,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -398,7 +398,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -421,7 +421,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -444,7 +444,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -467,7 +467,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -490,7 +490,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -513,7 +513,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -536,7 +536,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -559,7 +559,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -582,7 +582,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -598,23 +598,23 @@
     {
       "code": "04.02.03.0000000074",
       "description": "BOCAL ARRASTO TOCHA PT40 - PLASMA MANUAL",
-      "stock": 1,
-      "purchaseQty": 10,
+      "stock": 81,
+      "purchaseQty": -70,
       "minStock": 5,
       "maxStock": 10,
-      "stockStatus": "Comprar",
-      "maxStatus": "Ok",
-      "purchaseDate": "2026-08-21T00:00:00",
-      "nextPurchaseDate": "2026-08-28T00:00:00",
-      "reviewStatus": "REVISAR HOJE",
+      "stockStatus": "OK",
+      "maxStatus": "acima do maximo 🚨",
+      "purchaseDate": "Não comprar",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
+      "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
         "PED 09/2026": 0,
         "PED 10/2026": 0,
-        "PED 11/2026": 40,
-        "PED 12/2026": 20
+        "PED 11/2026": 0,
+        "PED 12/2026": 0
       },
-      "orderTotal": 60,
+      "orderTotal": 0,
       "buyStatus": "",
       "averageCost": 0
     },
@@ -628,7 +628,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -651,7 +651,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -674,7 +674,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -697,7 +697,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -720,7 +720,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -743,7 +743,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -766,7 +766,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -789,7 +789,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -812,7 +812,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -835,7 +835,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -858,7 +858,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -881,7 +881,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -904,7 +904,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -927,7 +927,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -950,7 +950,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -973,7 +973,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -996,7 +996,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1012,14 +1012,14 @@
     {
       "code": "04.01.07.0000000002",
       "description": "BROCA AÇO RAPIDO 4MM",
-      "stock": 100,
-      "purchaseQty": -87.166667,
+      "stock": 88,
+      "purchaseQty": -75.166667,
       "minStock": 5.833333,
       "maxStock": 11.666667,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1035,14 +1035,14 @@
     {
       "code": "04.01.07.0000000020",
       "description": "BROCA AÇO RAPIDO 5MM",
-      "stock": 121,
-      "purchaseQty": -66,
+      "stock": 111,
+      "purchaseQty": -56,
       "minStock": 30,
       "maxStock": 60,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1127,14 +1127,14 @@
     {
       "code": "04.01.07.0000000005",
       "description": "BROCA AÇO RAPIDO 9MM",
-      "stock": 87,
-      "purchaseQty": -23.6,
+      "stock": 84,
+      "purchaseQty": -20.6,
       "minStock": 20,
       "maxStock": 40,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1150,14 +1150,14 @@
     {
       "code": "01.11.01.0000000052",
       "description": "CABO FLEXIVEL 1 X 1,5MM² - AZUL",
-      "stock": 7800,
-      "purchaseQty": -4133.333333,
+      "stock": 7500,
+      "purchaseQty": -3833.333333,
       "minStock": 1666.666667,
       "maxStock": 3333.333333,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1180,7 +1180,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1203,7 +1203,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1226,7 +1226,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1242,14 +1242,14 @@
     {
       "code": "01.11.01.0000000015",
       "description": "CABO FLEXIVEL 1 X 1MM² - AZUL",
-      "stock": 3000,
-      "purchaseQty": -800,
+      "stock": 2600,
+      "purchaseQty": -400,
       "minStock": 1000,
       "maxStock": 2000,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1272,7 +1272,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1295,7 +1295,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1318,7 +1318,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1334,10 +1334,10 @@
     {
       "code": "01.11.01.0000000021",
       "description": "CABO FLEXIVEL 1 X 1MM² - MARROM",
-      "stock": 400,
-      "purchaseQty": 1800,
-      "minStock": 1000,
-      "maxStock": 2000,
+      "stock": 0,
+      "purchaseQty": 2700,
+      "minStock": 1500,
+      "maxStock": 3000,
       "stockStatus": "Comprar",
       "maxStatus": "Ok",
       "purchaseDate": "2026-08-21T00:00:00",
@@ -1364,7 +1364,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1387,7 +1387,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1410,7 +1410,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1426,10 +1426,10 @@
     {
       "code": "01.11.01.0000000018",
       "description": "CABO FLEXIVEL 1 X 1MM² - VERMELHO",
-      "stock": 700,
-      "purchaseQty": 1500,
-      "minStock": 1000,
-      "maxStock": 2000,
+      "stock": 500,
+      "purchaseQty": 2200,
+      "minStock": 1500,
+      "maxStock": 3000,
       "stockStatus": "Comprar",
       "maxStatus": "Ok",
       "purchaseDate": "2026-08-21T00:00:00",
@@ -1456,7 +1456,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1479,7 +1479,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1502,7 +1502,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1525,7 +1525,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1587,15 +1587,15 @@
     {
       "code": "01.11.01.0000000036",
       "description": "CABO FLEXIVEL PP 2 X 1MM²",
-      "stock": 415,
-      "purchaseQty": 2650,
+      "stock": 315,
+      "purchaseQty": 2750,
       "minStock": 400,
       "maxStock": 800,
-      "stockStatus": "OK",
+      "stockStatus": "Comprar",
       "maxStatus": "Ok",
-      "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
-      "reviewStatus": "Não comprar",
+      "purchaseDate": "2026-08-21T00:00:00",
+      "nextPurchaseDate": "2026-08-28T00:00:00",
+      "reviewStatus": "REVISAR HOJE",
       "orders": {
         "PED 08/2026": 0,
         "PED 09/2026": 0,
@@ -1617,7 +1617,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1640,7 +1640,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1663,7 +1663,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1686,7 +1686,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1709,7 +1709,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1755,7 +1755,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1778,7 +1778,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1824,7 +1824,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1863,14 +1863,14 @@
     {
       "code": "04.02.01.0000000004",
       "description": "DISCO DE CORTE EXTRA FINO 7\" 180 X 1.60 X 22.20MM",
-      "stock": 600,
-      "purchaseQty": 594,
+      "stock": 548,
+      "purchaseQty": 646,
       "minStock": 2,
       "maxStock": 4,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1893,7 +1893,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1916,7 +1916,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1932,14 +1932,14 @@
     {
       "code": "04.02.01.0000000005",
       "description": "DISCO DE DESBASTE 4.1/2\" (114,30MM) X 3/16\" (4,76MM) X 7/8\" (22.22MM)",
-      "stock": 240,
-      "purchaseQty": 192.5,
+      "stock": 140,
+      "purchaseQty": 292.5,
       "minStock": 120,
       "maxStock": 240,
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1962,7 +1962,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -1985,7 +1985,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2001,14 +2001,14 @@
     {
       "code": "04.02.01.0000000002",
       "description": "DISCO DE FLAP 4.1/2\" (114.30MM) X 22MM GR.80",
-      "stock": 4170,
-      "purchaseQty": 4430,
+      "stock": 4120,
+      "purchaseQty": 4480,
       "minStock": 1000,
       "maxStock": 2000,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2031,7 +2031,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2054,7 +2054,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2077,7 +2077,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2100,7 +2100,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2123,7 +2123,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2169,7 +2169,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2215,7 +2215,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2238,7 +2238,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2261,7 +2261,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2284,7 +2284,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2330,7 +2330,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2353,7 +2353,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2376,7 +2376,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2392,14 +2392,14 @@
     {
       "code": "04.02.01.0000000101",
       "description": "FILME STRECH 5040 500 X 0.25MM BOBINA DE 4KG",
-      "stock": 116,
-      "purchaseQty": -41,
+      "stock": 115,
+      "purchaseQty": -40,
       "minStock": 25,
       "maxStock": 50,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2422,7 +2422,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2438,14 +2438,14 @@
     {
       "code": "04.04.04.0000000027",
       "description": "FITA CREPE 24MMX 50M",
-      "stock": 514,
-      "purchaseQty": -294,
+      "stock": 511,
+      "purchaseQty": -291,
       "minStock": 100,
       "maxStock": 200,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2461,14 +2461,14 @@
     {
       "code": "04.04.04.0000000026",
       "description": "FITA CREPE 48MMX 50M",
-      "stock": 1740,
-      "purchaseQty": -1465,
+      "stock": 1727,
+      "purchaseQty": -1452,
       "minStock": 125,
       "maxStock": 250,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2491,7 +2491,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2514,7 +2514,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2537,7 +2537,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2560,7 +2560,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2583,7 +2583,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2606,7 +2606,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2636,9 +2636,9 @@
         "PED 09/2026": 0,
         "PED 10/2026": 0,
         "PED 11/2026": 0,
-        "PED 12/2026": 0
+        "PED 12/2026": 50
       },
-      "orderTotal": 0,
+      "orderTotal": 50,
       "buyStatus": "",
       "averageCost": 0
     },
@@ -2652,7 +2652,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2668,31 +2668,31 @@
     {
       "code": "04.01.07.0000000100",
       "description": "LENTE DE PROTEÇAO 37X7",
-      "stock": 117,
-      "purchaseQty": 19.277778,
+      "stock": 147,
+      "purchaseQty": -10.722222,
       "minStock": 61.944444,
       "maxStock": 123.888889,
       "stockStatus": "OK",
-      "maxStatus": "Ok",
+      "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
         "PED 09/2026": 0,
         "PED 10/2026": 0,
-        "PED 11/2026": 60,
-        "PED 12/2026": 60
+        "PED 11/2026": 30,
+        "PED 12/2026": 30
       },
-      "orderTotal": 120,
+      "orderTotal": 60,
       "buyStatus": "",
       "averageCost": 0
     },
     {
       "code": "04.02.01.0000000010",
       "description": "LIMA ROTATIVA CILINDRICA COM RAIO 12 MM RC 5CD",
-      "stock": 15,
-      "purchaseQty": 50.738095,
+      "stock": 13,
+      "purchaseQty": 52.738095,
       "minStock": 29.880952,
       "maxStock": 59.761905,
       "stockStatus": "Comprar",
@@ -2721,7 +2721,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2744,7 +2744,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2760,14 +2760,14 @@
     {
       "code": "04.01.09.0000000006",
       "description": "MARCADOR INDUSTRIAL AMARELO 3MM 60 ML",
-      "stock": 156,
-      "purchaseQty": -29.833333,
+      "stock": 178,
+      "purchaseQty": -51.833333,
       "minStock": 40,
       "maxStock": 80,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2790,7 +2790,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2813,7 +2813,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2875,14 +2875,14 @@
     {
       "code": "04.04.03.0000000034",
       "description": "PANO DE LIMPEZA WIPER WYPALL X 50 ROLO JUMBO 1 X 1000",
-      "stock": 41,
-      "purchaseQty": 29,
+      "stock": 40,
+      "purchaseQty": 30,
       "minStock": 20,
       "maxStock": 40,
       "stockStatus": "OK",
-      "maxStatus": "acima do maximo 🚨",
+      "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2905,7 +2905,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2951,7 +2951,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -2974,16 +2974,16 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
         "PED 09/2026": 0,
         "PED 10/2026": 0,
         "PED 11/2026": 15,
-        "PED 12/2026": 15
+        "PED 12/2026": 35
       },
-      "orderTotal": 30,
+      "orderTotal": 50,
       "buyStatus": "",
       "averageCost": 0
     },
@@ -2997,7 +2997,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3020,7 +3020,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3043,7 +3043,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3066,7 +3066,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3089,7 +3089,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3105,14 +3105,14 @@
     {
       "code": "04.01.13.0000000022",
       "description": "PINCEL TRINCHA 1\"",
-      "stock": 58,
-      "purchaseQty": 66,
+      "stock": 46,
+      "purchaseQty": 78,
       "minStock": 20,
       "maxStock": 40,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3135,7 +3135,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3158,7 +3158,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3181,7 +3181,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3204,7 +3204,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3227,7 +3227,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3296,7 +3296,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3319,7 +3319,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3342,7 +3342,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3365,7 +3365,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3388,7 +3388,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3411,7 +3411,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3434,7 +3434,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3457,7 +3457,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3480,7 +3480,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3526,7 +3526,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3549,7 +3549,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3572,7 +3572,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3595,7 +3595,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3618,7 +3618,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3641,7 +3641,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3664,7 +3664,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3687,7 +3687,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3710,7 +3710,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3733,7 +3733,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3756,7 +3756,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3779,7 +3779,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3795,8 +3795,8 @@
     {
       "code": "04.04.03.0000000121",
       "description": "VASSOURA COMUM DE NYLON",
-      "stock": 6,
-      "purchaseQty": 24,
+      "stock": 4,
+      "purchaseQty": 26,
       "minStock": 10,
       "maxStock": 20,
       "stockStatus": "Comprar",
@@ -3825,7 +3825,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3848,7 +3848,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3871,7 +3871,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3910,14 +3910,14 @@
     {
       "code": "04.02.01.0000000107",
       "description": "ADESIVO PU 55 PARA-BRISAS SACHE 600ML",
-      "stock": 967,
-      "purchaseQty": -517,
+      "stock": 935,
+      "purchaseQty": -485,
       "minStock": 400,
       "maxStock": 800,
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -3933,8 +3933,8 @@
     {
       "code": "04.02.01.0000000108",
       "description": "ADESIVO PU MS BRANCO SACHE",
-      "stock": 280,
-      "purchaseQty": 130,
+      "stock": 256,
+      "purchaseQty": 154,
       "minStock": 400,
       "maxStock": 800,
       "stockStatus": "Comprar",
@@ -3986,7 +3986,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -4009,7 +4009,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -4032,7 +4032,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -4055,7 +4055,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -4078,7 +4078,7 @@
       "stockStatus": "OK",
       "maxStatus": "Ok",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -4147,7 +4147,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,
@@ -4216,7 +4216,7 @@
       "stockStatus": "OK",
       "maxStatus": "acima do maximo 🚨",
       "purchaseDate": "Não comprar",
-      "nextPurchaseDate": "2026-12-11T00:00:00",
+      "nextPurchaseDate": "2026-12-14T00:00:00",
       "reviewStatus": "Não comprar",
       "orders": {
         "PED 08/2026": 0,

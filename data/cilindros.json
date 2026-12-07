@@ -1,7 +1,7 @@
 {
   "sourceFile": "Cópia de EXPLOSAO-07-12-2026.xlsm",
   "sourceSheet": "cilindros",
-  "generatedAt": "2026-12-05",
+  "generatedAt": "2026-12-07",
   "models": [
     "18LDDI",
     "13",
@@ -203,7 +203,7 @@
       "code": "01.01.10.0000083466",
       "description": "CILINDRO SUPERIOR - SKYCITY 10",
       "unit": "UN",
-      "stock": 79,
+      "stock": 78,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -220,7 +220,7 @@
       "code": "01.01.10.0000083467",
       "description": "CILINDRO INFERIOR - SKYCITY 10",
       "unit": "UN",
-      "stock": 117,
+      "stock": 116,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -237,7 +237,7 @@
       "code": "01.01.10.0000083471",
       "description": "CILINDRO HIDRAULICO INFERIOR 15LDDI",
       "unit": "UN",
-      "stock": 14,
+      "stock": 13,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -288,7 +288,7 @@
       "code": "01.01.10.0000084041",
       "description": "CILINDRO HIDRAULICO BASCULAMENTO SKYCITY",
       "unit": "UN",
-      "stock": 133,
+      "stock": 132,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -322,7 +322,7 @@
       "code": "01.01.10.0000084361",
       "description": "CILINDRO HIDRAULICO INFERIOR SKYRITZ 13L/LD/LDI",
       "unit": "UN",
-      "stock": 366,
+      "stock": 364,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 1,

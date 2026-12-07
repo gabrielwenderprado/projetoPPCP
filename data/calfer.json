@@ -1,6 +1,6 @@
 {
   "sourceFile": "Cópia de EXPLOSAO-07-12-2026.xlsm",
-  "generatedAt": "2026-12-05",
+  "generatedAt": "2026-12-07",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -67,7 +67,7 @@
         {
           "code": "02.01.03.0000085070",
           "description": "TUBO FIBRA BRAÇO SUPERIOR SKYCITY 10",
-          "nextStock": 3,
+          "nextStock": 12,
           "quantityPerMachine": 1,
           "calferStock": 34,
           "row": 12
@@ -123,7 +123,7 @@
         {
           "code": "01.02.03.0000000044",
           "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M24 X 2,00MM CLASSE 8 ZINCADO BRANCO DIN 985",
-          "nextStock": 3622,
+          "nextStock": 3961,
           "quantityPerMachine": 1,
           "calferStock": 65,
           "row": 19
@@ -273,7 +273,7 @@
         {
           "code": "02.01.03.0000066939",
           "description": "FIBRA DO BRAÇO INFERIOR ISOLADO DO EQUIPAMENTO SKYRIZ 13LDI",
-          "nextStock": 0,
+          "nextStock": 6,
           "quantityPerMachine": 1,
           "calferStock": 26,
           "row": 39
@@ -281,7 +281,7 @@
         {
           "code": "02.01.03.0000082542",
           "description": "FIBRA BRAÇO SUPERIOR ISOLADO SKYRIZ 13",
-          "nextStock": 0,
+          "nextStock": 4,
           "quantityPerMachine": 1,
           "calferStock": 22,
           "row": 40
@@ -580,7 +580,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 3,
+      "nextStock": 12,
       "calferStock": 34
     },
     {
@@ -647,7 +647,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 3622,
+      "nextStock": 3961,
       "calferStock": 65
     },
     {
@@ -798,7 +798,7 @@
       "models": [
         "13LDI"
       ],
-      "nextStock": 0,
+      "nextStock": 6,
       "calferStock": 26
     },
     {
@@ -807,7 +807,7 @@
       "models": [
         "13LDI"
       ],
-      "nextStock": 0,
+      "nextStock": 4,
       "calferStock": 22
     },
     {
