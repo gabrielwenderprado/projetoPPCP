@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-08-12-2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-08-12-2026 (1).xlsm",
   "sourceSheet": "PinosAnual",
-  "generatedAt": "2026-12-08",
+  "generatedAt": "2026-12-09",
   "models": [
     "18LDDI",
     "15LDDI",
@@ -248,7 +248,7 @@
       "code": "02.03.01.0000079054",
       "description": "PINO INFERIOR DA SAPATA",
       "unit": "UN",
-      "stock": 557,
+      "stock": 567,
       "modelNeeds": {
         "18LDDI": 8,
         "15LDDI": 8,
@@ -1067,7 +1067,7 @@
       "code": "02.03.01.0000079053",
       "description": "PINO SUPERIOR DA SAPATA",
       "unit": "UN",
-      "stock": 102,
+      "stock": 109,
       "modelNeeds": {
         "18LDDI": 4,
         "13AT": 4,
@@ -1535,7 +1535,7 @@
       "code": "02.03.01.0000085007",
       "description": "PINO ARTICULAÇAO ALAVANCAS COMANDO",
       "unit": "UN",
-      "stock": 330,
+      "stock": 427,
       "modelNeeds": {
         "18LDDI": 1,
         "15LDDI": 1,
@@ -1652,7 +1652,7 @@
       "code": "02.03.01.0000085106",
       "description": "PINO ROSCADO DO DESLIZE",
       "unit": "UN",
-      "stock": 132,
+      "stock": 127,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -1886,7 +1886,7 @@
       "code": "02.03.01.0000084349",
       "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
       "unit": "UN",
-      "stock": 253,
+      "stock": 268,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -2120,7 +2120,7 @@
       "code": "02.03.01.0000084355",
       "description": "PINO DA  ARTICULACAO DO CILINDRO DA TORRE",
       "unit": "UN",
-      "stock": 102,
+      "stock": 111,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -2237,7 +2237,7 @@
       "code": "02.03.01.0000084356",
       "description": "PINO BASTAO TENSOR E ARTICULACAO",
       "unit": "UN",
-      "stock": 68,
+      "stock": 75,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -3173,7 +3173,7 @@
       "code": "02.03.01.0000084348",
       "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
       "unit": "UN",
-      "stock": 151,
+      "stock": 158,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -3524,7 +3524,7 @@
       "code": "02.02.01.0000078132",
       "description": "PINO FRONTAL ARTICULAÇÃO - AS",
       "unit": "UN",
-      "stock": 0,
+      "stock": 23,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -4460,7 +4460,7 @@
       "code": "02.02.01.0000086368",
       "description": "PINO FIX. CRUZETA INTERNA - AS",
       "unit": "UN",
-      "stock": 261,
+      "stock": 381,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -5162,7 +5162,7 @@
       "code": "02.03.01.0000085011",
       "description": "PINO ARTICULAÇAO CAÇAMBA",
       "unit": "UN",
-      "stock": 176,
+      "stock": 189,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,
@@ -6215,7 +6215,7 @@
       "code": "02.02.01.0000078137",
       "description": "PINO SUPERIOR ARTICULAÇÃO CAÇAMBA - AS",
       "unit": "UN",
-      "stock": 9,
+      "stock": 33,
       "modelNeeds": {
         "18LDDI": 0,
         "15LDDI": 0,

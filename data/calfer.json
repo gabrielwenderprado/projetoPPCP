@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-08-12-2026.xlsm",
-  "generatedAt": "2026-12-08",
+  "sourceFile": "Cópia de EXPLOSAO-08-12-2026 (1).xlsm",
+  "generatedAt": "2026-12-09",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -83,7 +83,7 @@
         {
           "code": "01.01.14.0000000036",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 30 X 34 X 37",
-          "nextStock": 952,
+          "nextStock": 912,
           "quantityPerMachine": 16,
           "calferStock": 800,
           "row": 14
@@ -147,7 +147,7 @@
         {
           "code": "02.03.01.0000084348",
           "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
-          "nextStock": 151,
+          "nextStock": 158,
           "quantityPerMachine": 2,
           "calferStock": 7,
           "row": 22
@@ -155,7 +155,7 @@
         {
           "code": "02.03.01.0000084349",
           "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
-          "nextStock": 253,
+          "nextStock": 268,
           "quantityPerMachine": 2,
           "calferStock": 38,
           "row": 23
@@ -163,7 +163,7 @@
         {
           "code": "02.03.01.0000084356",
           "description": "PINO BASTAO TENSOR E ARTICULACAO",
-          "nextStock": 68,
+          "nextStock": 75,
           "quantityPerMachine": 2,
           "calferStock": 6,
           "row": 24
@@ -171,7 +171,7 @@
         {
           "code": "02.03.01.0000084355",
           "description": "PINO DA  ARTICULACAO DO CILINDRO DA TORRE",
-          "nextStock": 102,
+          "nextStock": 111,
           "quantityPerMachine": 2,
           "calferStock": 21,
           "row": 25
@@ -193,7 +193,7 @@
         {
           "code": "01.01.14.0000000036",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 30 X 34 X 37 - QFM-3034-37",
-          "nextStock": 952,
+          "nextStock": 912,
           "quantityPerMachine": 10,
           "calferStock": 800,
           "row": 29
@@ -217,7 +217,7 @@
         {
           "code": "02.02.01.0000086368",
           "description": "PINO FIX. CRUZETA INTERNA - AS",
-          "nextStock": 261,
+          "nextStock": 381,
           "quantityPerMachine": 1,
           "calferStock": 10,
           "row": 32
@@ -423,7 +423,7 @@
         {
           "code": "01.01.14.0000000036",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 30 X 34 X 37",
-          "nextStock": 952,
+          "nextStock": 912,
           "quantityPerMachine": 10,
           "calferStock": 800,
           "row": 59
@@ -455,7 +455,7 @@
         {
           "code": "02.02.01.0000086368",
           "description": "PINO FIX. CRUZETA INTERNA - AS",
-          "nextStock": 261,
+          "nextStock": 381,
           "quantityPerMachine": 1,
           "calferStock": 10,
           "row": 63
@@ -600,7 +600,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 952,
+      "nextStock": 912,
       "calferStock": 800
     },
     {
@@ -675,7 +675,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 151,
+      "nextStock": 158,
       "calferStock": 7
     },
     {
@@ -684,7 +684,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 253,
+      "nextStock": 268,
       "calferStock": 38
     },
     {
@@ -693,7 +693,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 68,
+      "nextStock": 75,
       "calferStock": 6
     },
     {
@@ -702,7 +702,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 102,
+      "nextStock": 111,
       "calferStock": 21
     },
     {
@@ -740,7 +740,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 261,
+      "nextStock": 381,
       "calferStock": 10
     },
     {
