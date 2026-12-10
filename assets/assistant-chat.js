@@ -62,6 +62,34 @@
     return firstNameMatches.length === 1 ? firstNameMatches[0] : '';
   }
 
+  function resolveDashboardTab(text) {
+    const tabs = questionBank.tabs || [];
+    const matches = tabs.flatMap(tab => [tab.label, ...(tab.aliases || [])]
+      .map(alias => ({ tab, alias })))
+      .sort((a, b) => normalize(b.alias).length - normalize(a.alias).length);
+    return matches.find(entry => hasPhrase(text, [entry.alias]))?.tab || null;
+  }
+
+  function resolveModel(text, context = {}) {
+    const models = context.models || {};
+    const keys = Object.keys(models);
+    const compactText = normalize(text).replace(/[^a-z0-9]/g, '');
+    const exact = keys.slice().sort((a, b) => normalize(b).length - normalize(a).length)
+      .find(name => compactText.includes(normalize(name).replace(/[^a-z0-9]/g, '')));
+    if (exact) return exact;
+    const aliases = {
+      '13ldi': '13ldi-46kv', '13lddi': '13-69kv', '1369': '13-69kv', '1369kv': '13-69kv',
+      '15': '15LDDI', '18': '18lddi', 'guindaste16': 'guin-16T', 'guindaste165': 'guin-16T',
+      'guindaste25': 'guin-25T', 'guindaste255': 'guin-25T', 'guindaste45': 'guin-45',
+      'guindaste455': 'guin-45'
+    };
+    const aliasesByInput = context.modelAliases || aliases;
+    const candidate = Object.entries(aliasesByInput).sort((a, b) => b[0].length - a[0].length)
+      .find(([alias]) => compactText.includes(String(alias).replace(/[^a-z0-9]/gi, '').toLowerCase()))?.[1];
+    if (candidate && models[candidate]) return candidate;
+    return '';
+  }
+
   function extractCategoryTerms(text, items, analyst) {
     const lexicon = vocabulary(items);
     const ignored = new Set((questionBank.stopWords || []).map(canonicalToken));
@@ -75,6 +103,13 @@
     const text = normalize(question);
     const week = parseWeek(text);
     const synonyms = questionBank.synonyms || {};
+    const tab = resolveDashboardTab(text);
+    const asksAllTabs = hasPhrase(text, synonyms.allTabs);
+    const asksTabInfo = hasPhrase(text, synonyms.tabInfo);
+    const asksKanban = tab?.key === 'kanban';
+    const asksStructure = hasPhrase(text, synonyms.structure);
+    const model = asksStructure ? resolveModel(text, context) : '';
+    const mentionsItems = /\b(itens?|materiais?|pecas?|componentes?|lista)\b/.test(text);
     const asksShortage = hasPhrase(text, synonyms.shortage);
     const asksOverdue = hasPhrase(text, synonyms.overdue);
     const asksNoOrder = hasPhrase(text, synonyms.noOrder);
@@ -82,6 +117,8 @@
     const asksNoDemand = hasPhrase(text, synonyms.noDemand);
     const asksDemand = !asksNoDemand && hasPhrase(text, synonyms.demand);
     const asksCritical = hasPhrase(text, synonyms.critical);
+    const asksAttention = hasPhrase(text, synonyms.attention);
+    const asksNewCritical = hasPhrase(text, synonyms.newCritical);
     const asksBelowMinimum = hasPhrase(text, synonyms.belowMinimum);
     const asksInStock = !hasPhrase(text, synonyms.outOfStock) && hasPhrase(text, synonyms.inStock);
     const asksOutOfStock = hasPhrase(text, synonyms.outOfStock);
@@ -99,25 +136,37 @@
       requireOrder: asksWithOrder,
       requireOverdue: asksOverdue,
       requireCritical: asksCritical,
+      requireAttention: asksAttention,
       requireBelowMinimum: asksBelowMinimum,
       requireInStock: asksInStock,
       requireOutOfStock: asksOutOfStock,
       allMaterials: asksAllMaterials,
+      onlyNewCritical: asksNewCritical,
       purchasedOnly: asksPurchased || asksNoOrder,
-      manufacturedOnly: asksManufactured
+      manufacturedOnly: asksManufactured,
+      kanban: asksKanban
     };
     const asksHelp = hasPhrase(text, synonyms.help);
+    const asksKanbanData = asksKanban && (asksCritical || asksAttention || asksShortage || asksAllMaterials
+      || asksNoOrder || asksWithOrder || asksDemand || asksNoDemand || asksBelowMinimum || asksInStock || asksOutOfStock || mentionsItems);
     const hasSpecificFilter = analyst || categoryTerms.length || codes.length || asksShortage || asksOverdue
-      || asksNoOrder || asksWithOrder || asksDemand || asksNoDemand || asksCritical || asksBelowMinimum
-      || asksInStock || asksOutOfStock || asksAllMaterials || asksPurchased || asksManufactured;
+      || asksNoOrder || asksWithOrder || asksDemand || asksNoDemand || asksCritical || asksAttention || asksNewCritical || asksBelowMinimum
+      || asksInStock || asksOutOfStock || asksAllMaterials || asksPurchased || asksManufactured || asksKanbanData || asksStructure;
 
+    if (asksAllTabs) return { intent: 'dashboard_guide', week, tab: null, model: '', filters };
+    if (tab && (asksTabInfo || !hasSpecificFilter)) return { intent: 'tab_guide', week, tab, model: '', filters };
     if (asksHelp && !hasSpecificFilter) return { intent: 'help', week, filters };
-    if (week && (asksShortage || asksCritical || asksDemand)) return { intent: 'weekly_shortage', week, filters };
+    if (asksStructure && model) return { intent: 'model_structure', week, tab, model, filters };
+    if (asksStructure && !model) return { intent: 'model_structure_missing', week, tab, model: '', filters };
+    if (asksKanbanData) return { intent: 'kanban_items', week, tab, model: '', filters };
+    if (week && (asksShortage || asksCritical || asksDemand || asksNewCritical)) return { intent: 'weekly_shortage', week, filters };
     if (asksOverdue) return { intent: 'overdue', requireDemand: asksDemand, week, filters };
     if (asksNoOrder && asksCritical) return { intent: 'critical_without_orders', week, filters };
     if (asksNoOrder && asksDemand) return { intent: 'demand_without_orders', week, filters };
     if (asksNoOrder) return { intent: 'materials_without_orders', week, filters };
+    if (asksNewCritical && !week) return { intent: 'new_critical_missing_week', week, filters };
     if (asksShortage && !week) return { intent: 'weekly_missing_week', week, filters };
+    if (asksAttention) return { intent: 'attention_items', week, filters };
     if (asksCritical) return { intent: 'critical_items', week, filters };
     if (week) return { intent: 'week_clarification', week, filters };
     if (hasSpecificFilter) return { intent: 'material_query', week, filters };
@@ -168,6 +217,7 @@
   }
 
   function riskLabel(item, context) {
+    if (item && item._assistantRisk) return String(item._assistantRisk);
     if (typeof context.risk === 'function') {
       const value = context.risk(item, demandTotal(item, context));
       return Array.isArray(value) ? value[0] : String(value || '');
@@ -319,7 +369,7 @@
     ['projectedBalance', 'Saldo após necessidade', 22], ['shortageQuantity', 'Falta projetada', 18],
     ['demandTotal', 'Demanda total cadastrada', 22], ['demandByMonth', 'Demanda por mês', 38], ['ordersByMonth', 'Pedidos por mês', 38],
     ['purchaseRequest', 'SC mais recente', 20], ['purchaseOrder', 'Pedido de compra', 22], ['plannedDelivery', 'Previsão mais recente', 20],
-    ['obtentionText', 'Registros de obtenção', 48], ['stockValue', 'Valor do estoque', 18], ['colocarSC', 'Campo colocarSC', 18]
+    ['obtentionText', 'Registros de obtenção', 48], ['stockValue', 'Valor do estoque', 18], ['colocarSC', 'Campo colocarSC', 18], ['newCritical', 'Novo material crítico?', 20]
   ];
   const overdueColumns = [
     ['code', 'Código', 24], ['description', 'Descrição', 44], ['analyst', 'Analista', 18], ['family', 'Família', 24],
@@ -399,6 +449,7 @@
     if (filters.requireOrder && !itemHasOrder(item, context)) return false;
     if (filters.requireOverdue && !asOverdueOrders(item, context).length) return false;
     if (filters.requireCritical && riskLabel(item, context).toLowerCase() !== 'crítico') return false;
+    if (filters.requireAttention && riskLabel(item, context).toLowerCase() !== 'em atenção') return false;
     if (filters.requireBelowMinimum && numberValue(item.stock) >= minimum(item, context)) return false;
     if (filters.requireInStock && numberValue(item.stock) <= 0) return false;
     if (filters.requireOutOfStock && numberValue(item.stock) > 0) return false;
@@ -417,6 +468,7 @@
     if (filters.requireOrder) parts.push('com pedido');
     if (filters.requireOverdue) parts.push('em atraso');
     if (filters.requireCritical) parts.push('críticos');
+    if (filters.requireAttention) parts.push('em atenção');
     if (filters.requireBelowMinimum) parts.push('abaixo do mínimo');
     if (filters.requireInStock) parts.push('com estoque');
     if (filters.requireOutOfStock) parts.push('sem estoque');
@@ -436,7 +488,42 @@
     let result;
 
     if (parsed.intent === 'help') {
-      return { ...resultBase(question, parsed, 'Posso consultar os dados do painel', 'O chat interpreta perguntas por regras locais, sem enviar dados para APIs externas. Os resultados usam os dados carregados no dashboard.'), help: true };
+      return { ...resultBase(question, parsed, 'Posso consultar os dados do painel', 'O chat interpreta perguntas por regras locais, sem enviar dados para APIs externas. Posso consultar materiais, pedidos, risco, semanas, Kanban, estruturas e explicar as abas do dashboard.'), help: true, guideEntries: questionBank.tabs || [] };
+    }
+    if (parsed.intent === 'dashboard_guide') {
+      return { ...resultBase(question, parsed, 'Abas e dados do dashboard', 'Aqui está o mapa das telas, o que cada uma apresenta e quais fontes locais alimentam os dados.'), help: true, guideEntries: questionBank.tabs || [] };
+    }
+    if (parsed.intent === 'tab_guide') {
+      const entry = (questionBank.tabs || []).find(tab => tab.key === parsed.tab?.key);
+      if (!entry) return { ...resultBase(question, parsed, 'Não identifiquei essa aba', 'Peça a lista de abas do sistema ou mencione o nome da tela.'), help: true };
+      return { ...resultBase(question, parsed, `Aba ${entry.label}`, `${entry.description} Fonte: ${entry.sources}`), help: true, guideEntries: [entry] };
+    }
+    if (parsed.intent === 'model_structure_missing') {
+      const available = Object.keys(context.models || {}).join(', ');
+      return { ...resultBase(question, parsed, 'Informe o modelo da estrutura', available ? `Exemplos de modelos/estruturas carregados: ${available}.` : 'Não há estruturas de modelos carregadas nesta base.'), help: true };
+    }
+    if (parsed.intent === 'model_structure') {
+      const components = Array.isArray(context.models?.[parsed.model]) ? context.models[parsed.model] : [];
+      if (!components.length) return { ...resultBase(question, parsed, `Não encontrei a estrutura ${parsed.model}`, 'Confira o nome do modelo na Explosão carregada.'), help: true };
+      const itemByCode = new Map(items.map(item => [String(item.code || '').trim(), item]));
+      const structureColumns = [...materialColumns, ['quantityPerVehicle', 'Quantidade por veículo', 20]];
+      const resultStructure = resultBase(question, parsed, `Materiais da estrutura ${parsed.model}`, `A lista vem da estrutura cadastrada na Explosão. São ${components.length} linhas de componentes; materiais repetidos com o mesmo código aparecem consolidados quando a base os traz assim.`);
+      resultStructure.items = components.map(component => {
+        const code = String(component.code || '').trim();
+        const source = itemByCode.get(code) || { ...component, code, stock: 0, safety: 0, unit: component.unit || 'UN', demands: {}, orders: {}, obtention: [] };
+        const mapped = materialItem(source, context);
+        mapped.quantityPerVehicle = numberValue(component.quantity);
+        mapped.display.quantityPerVehicle = `${ptNumber(component.quantity)} ${source.unit || 'UN'}`;
+        mapped.details['Quantidade por veículo na estrutura'] = mapped.display.quantityPerVehicle;
+        mapped.export.quantityPerVehicle = numberValue(component.quantity);
+        return mapped;
+      }).filter(item => matchesMaterialFilters(item.sourceItem, parsed.filters, context));
+      resultStructure.count = resultStructure.items.length;
+      resultStructure.displayColumns = [['code', 'Código'], ['description', 'Descrição'], ['quantityPerVehicle', 'Qtd./veículo'], ['analyst', 'Analista'], ['stock', 'Estoque'], ['risk', 'Risco']];
+      resultStructure.columns = structureColumns;
+      resultStructure.detailItems = resultStructure.items.map(entry => entry.sourceItem);
+      resultStructure.emptyMessage = `A estrutura ${parsed.model} existe, mas nenhum componente corresponde aos filtros solicitados.`;
+      return resultStructure;
     }
     if (parsed.intent === 'unknown') {
       return { ...resultBase(question, parsed, 'Não entendi o tipo de consulta', 'Tente combinar um material ou analista com condições como com demanda, sem pedido, atrasado, crítico ou abaixo do mínimo.'), help: true };
@@ -444,8 +531,31 @@
     if (parsed.intent === 'weekly_missing_week') {
       return { ...resultBase(question, parsed, 'Informe a semana que deseja consultar', 'Exemplos: “itens que vão faltar na semana 50” ou “críticos da S50/2026”.'), help: true };
     }
+    if (parsed.intent === 'new_critical_missing_week') {
+      return { ...resultBase(question, parsed, 'Informe a semana para comparar', 'A novidade é calculada comparando os materiais críticos da semana solicitada com os da semana anterior disponível no Mapa Produtivo.'), help: true };
+    }
     if (parsed.intent === 'week_clarification') {
       return { ...resultBase(question, parsed, 'O que deseja consultar nessa semana?', `Inclua o que procura, por exemplo: “itens que vão faltar na semana ${parsed.week.week}”.`), help: true };
+    }
+
+    if (parsed.intent === 'kanban_items') {
+      const kanbanItems = Array.isArray(context.kanbanItems) ? context.kanbanItems : [];
+      const matching = kanbanItems.filter(item => matchesMaterialFilters(item, parsed.filters, context));
+      const qualifier = parsed.filters.requireCritical ? 'críticos' : parsed.filters.requireAttention ? 'em atenção' : parsed.filters.requireBelowMinimum ? 'abaixo do mínimo' : 'consultados';
+      const resultKanban = resultBase(question, parsed, `Itens ${qualifier} do Kanban`, 'Esta resposta consulta o catálogo e a mesma classificação exibida na tela Kanban, usando o estoque, a demanda e os pedidos da Explosão carregada.');
+      resultKanban.items = matching.map(item => materialItem(item, context));
+      resultKanban.count = resultKanban.items.length;
+      resultKanban.displayColumns = [['code', 'Código'], ['description', 'Descrição'], ['analyst', 'Analista'], ['family', 'Categoria'], ['stock', 'Estoque'], ['safety', 'Mínimo'], ['demand', 'Demanda total'], ['risk', 'Risco'], ['purchase', 'Compra sugerida']];
+      resultKanban.items.forEach(entry => {
+        entry.display.demand = `${ptNumber(entry.demandTotal)} ${entry.unit}`;
+        entry.display.safety = `${ptNumber(entry.safety)} ${entry.unit}`;
+        entry.display.purchase = `${ptNumber(entry.suggestedPurchase)} ${entry.unit}`;
+      });
+      resultKanban.columns = materialColumns;
+      resultKanban.detailItems = resultKanban.items.map(entry => entry.sourceItem);
+      resultKanban.emptyMessage = `Não encontrei itens no catálogo Kanban que atendam a essa combinação${filterDescription(parsed.filters) ? ` (${filterDescription(parsed.filters)})` : ''}.`;
+      resultKanban.footerNote = `Catálogo Kanban local: ${kanbanItems.length} código(s). Os códigos sem vínculo com a Explosão ficam como cadastro pendente e não são classificados como críticos.`;
+      return resultKanban;
     }
 
     if (parsed.intent === 'weekly_shortage') {
@@ -458,18 +568,61 @@
         return missingWeek;
       }
       const weeklyRows = typeof context.getWeeklyRows === 'function' ? context.getWeeklyRows(option.key) || [] : [];
-      const filteredRows = weeklyRows.filter(row => matchesMaterialFilters(row.item, parsed.filters, context));
-      result = resultBase(question, parsed, `Faltas previstas para ${option.label}`, 'Cálculo do Mapa Produtivo para a semana selecionada. A lista segue os filtros e a regra semanal do dashboard para itens comprados.');
+      const priorWeek = (context.weekOptions || [])
+        .filter(entry => Number(entry.year) < Number(option.year)
+          || (Number(entry.year) === Number(option.year) && Number(entry.week) < Number(option.week)))
+        .sort((a, b) => Number(a.year) - Number(b.year) || Number(a.week) - Number(b.week))
+        .slice(-1)[0] || null;
+      const priorRows = priorWeek && typeof context.getWeeklyRows === 'function' ? context.getWeeklyRows(priorWeek.key) || [] : [];
+      const priorCodes = new Set(priorRows.map(row => String(row.code || row.item?.code || '')).filter(Boolean));
+      const newCriticalCodes = new Set(priorWeek ? weeklyRows.map(row => String(row.code || row.item?.code || '')).filter(code => code && !priorCodes.has(code)) : []);
+      const filteredRows = weeklyRows.filter(row => matchesMaterialFilters(row.item, parsed.filters, context)
+        && (!parsed.filters.onlyNewCritical || newCriticalCodes.has(String(row.code || row.item?.code || ''))));
+      const materialCodes = new Set(filteredRows.map(row => String(row.code || row.item?.code || '')).filter(Boolean));
+      const noRequestCodes = new Set(filteredRows
+        .filter(row => !String(row.order?.request || '').trim())
+        .map(row => String(row.code || row.item?.code || '')).filter(Boolean));
+      const newCodesInResult = new Set([...newCriticalCodes].filter(code => materialCodes.has(code)));
+      const carCount = new Set(filteredRows
+        .map(row => String(row.en || row.record?.en || '').trim().toUpperCase())
+        .filter(Boolean)).size;
+      const showNovelty = !!parsed.filters.onlyNewCritical;
+      const title = parsed.filters.onlyNewCritical
+        ? `Novos itens críticos da ${option.label}`
+        : parsed.filters.requireCritical ? `Itens críticos da ${option.label}` : `Faltas previstas para ${option.label}`;
+      result = resultBase(question, parsed, title, 'Claro, aqui estão os itens críticos da semana que podem impactar a saída dos carros.');
       result.week = option;
-      result.items = filteredRows.map(row => weeklyItem(row, context, option));
+      result.comparisonWeek = priorWeek;
+      result.summary = [
+        { label: 'Carros com itens críticos', value: carCount },
+        { label: 'Ocorrências críticas', value: `${filteredRows.length} · ${materialCodes.size} material(is) único(s)` },
+        { label: 'Materiais sem solicitação', value: noRequestCodes.size }
+      ];
+      if (showNovelty) result.summary.push({ label: priorWeek ? `Novos materiais vs. ${priorWeek.label}` : 'Novos materiais críticos', value: priorWeek ? newCodesInResult.size : 'Sem semana anterior' });
+      result.note = `Na ${option.label}, há ${carCount} carro(s) na lista semanal de itens críticos, ${filteredRows.length} ocorrência(s) em ${materialCodes.size} material(is) único(s), dos quais ${noRequestCodes.size} sem solicitação.${showNovelty ? ` ${priorWeek ? `${newCodesInResult.size} material(is) entraram na crítica em comparação com ${priorWeek.label}.` : 'Não há uma semana anterior disponível para medir novas entradas na crítica.'}` : ''}`;
+      result.items = filteredRows.map(row => {
+        const entry = weeklyItem(row, context, option);
+        entry.newCritical = showNovelty && newCriticalCodes.has(entry.code);
+        if (showNovelty) {
+          entry.display.newCritical = entry.newCritical ? 'Sim · novo nesta semana' : 'Não';
+          entry.details['Entrada na crítica'] = entry.newCritical
+            ? `Novo material crítico em comparação com ${priorWeek?.label || 'semana anterior indisponível'}`
+            : priorWeek ? `Já estava crítico em ${priorWeek.label} ou em semana anterior` : 'Sem semana anterior disponível para comparação';
+          entry.export.newCritical = entry.newCritical ? 'Sim' : 'Não';
+        }
+        return entry;
+      });
       result.count = result.items.length;
       result.displayColumns = [
         ['en', 'EN'], ['code', 'Código'], ['description', 'Descrição'], ['model', 'Modelo'],
-        ['required', 'Necessário'], ['stock', 'Estoque'], ['receipt', 'Recebimento considerado'], ['balance', 'Saldo projetado']
+        ['required', 'Necessário'], ['stock', 'Estoque'], ['receipt', 'Recebimento considerado'], ['balance', 'Saldo projetado'],
+        ...(showNovelty ? [['newCritical', 'Novo na crítica?']] : [])
       ];
-      result.columns = weeklyColumns;
+      result.columns = showNovelty ? weeklyColumns : weeklyColumns.filter(([key]) => key !== 'newCritical');
       result.detailItems = result.items.map(entry => entry.sourceItem);
-      result.emptyMessage = `O cálculo do dashboard não identificou itens críticos comprados para ${option.label}.`;
+      result.emptyMessage = parsed.filters.onlyNewCritical && !priorWeek
+        ? `Não há semana anterior disponível para comparar as novas entradas na crítica de ${option.label}.`
+        : `O cálculo do dashboard não identificou itens críticos comprados para ${option.label} com esses filtros.`;
       result.footerNote = 'Saldo projetado e recebimentos usam o cálculo semanal do Mapa Produtivo; confirme datas e pedidos com Compras.';
       return result;
     }
@@ -501,12 +654,13 @@
       return result;
     }
 
-    if (['critical_without_orders', 'demand_without_orders', 'materials_without_orders', 'critical_items', 'material_query'].includes(parsed.intent)) {
+    if (['critical_without_orders', 'demand_without_orders', 'materials_without_orders', 'critical_items', 'attention_items', 'material_query'].includes(parsed.intent)) {
       const baseMatch = item => {
         if (parsed.intent === 'critical_without_orders') return isPurchased(item, context) && !itemHasOrder(item, context) && riskLabel(item, context).toLowerCase() === 'crítico';
         if (parsed.intent === 'demand_without_orders') return isPurchased(item, context) && !itemHasOrder(item, context) && demandTotal(item, context) > 0;
         if (parsed.intent === 'materials_without_orders') return isPurchased(item, context) && !itemHasOrder(item, context);
         if (parsed.intent === 'critical_items') return isPurchased(item, context) && riskLabel(item, context).toLowerCase() === 'crítico';
+        if (parsed.intent === 'attention_items') return riskLabel(item, context).toLowerCase() === 'em atenção';
         return true;
       };
       const matching = items.filter(item => baseMatch(item) && matchesMaterialFilters(item, parsed.filters, context));
@@ -514,7 +668,8 @@
         critical_without_orders: 'Itens críticos comprados sem pedido',
         demand_without_orders: 'Itens comprados com demanda e sem pedido',
         materials_without_orders: 'Itens comprados sem pedido',
-        critical_items: 'Itens críticos comprados'
+        critical_items: 'Itens críticos comprados',
+        attention_items: 'Itens comprados em atenção'
       };
       const summary = filterDescription(parsed.filters);
       const extraFilters = [parsed.filters?.analyst, ...(parsed.filters?.categoryTerms || [])].filter(Boolean).join(' · ');
@@ -531,6 +686,9 @@
       result.columns = materialColumns;
       result.detailItems = result.items.map(entry => entry.sourceItem);
       result.emptyMessage = `Não encontrei itens que atendam a essa combinação${summary ? ` (${summary})` : ''} na base carregada.`;
+      if (!result.items.length && parsed.filters.requireAttention && (parsed.filters.requireNoOrder || parsed.filters.requireNoDemand)) {
+        result.emptyMessage = 'A consulta foi reconhecida, mas não há correspondências: pela regra atual do dashboard, “Em atenção” exige demanda positiva, estoque maior que zero e pedido aberto. Por isso, “em atenção sem demanda” ou “em atenção sem pedido” não pode ocorrer com a classificação atual.';
+      }
       return result;
     }
 
@@ -542,13 +700,18 @@
     return `<div class="assistant-examples"><span>Experimente uma pergunta:</span>${examples.map(example => `<button type="button" class="assistant-prompt" data-chat-prompt="${escapeHtml(example.question)}">${escapeHtml(example.label)}</button>`).join('')}</div>`;
   }
 
+  function guideMarkup(entries) {
+    if (!Array.isArray(entries) || !entries.length) return '';
+    return `<ul class="assistant-knowledge-list">${entries.map(entry => `<li><strong>${escapeHtml(entry.label)}</strong><span>${escapeHtml(entry.description)}</span><small>Fonte: ${escapeHtml(entry.sources)}</small>${entry.examples?.length ? `<small>Exemplos: ${entry.examples.map(escapeHtml).join(' · ')}</small>` : ''}</li>`).join('')}</ul>`;
+  }
+
   function pendingMarkup() {
     return `<div class="assistant-pending" role="status" aria-live="polite"><span class="assistant-pending-spinner" aria-hidden="true"></span><p>${escapeHtml(questionBank.preparingMessage || 'Claro, já vou preparar a lista. Isso deve levar cerca de 5 segundos.')}</p></div>`;
   }
 
   function resultMarkup(result, id) {
     if (result.help) {
-      return `<p class="assistant-help-answer">${escapeHtml(result.note)}</p>${examplesMarkup()}`;
+      return `<p class="assistant-help-answer">${escapeHtml(result.note)}</p>${guideMarkup(result.guideEntries)}${examplesMarkup()}`;
     }
     const visibleCount = Math.min(result.visibleCount || 50, result.items.length);
     const visibleItems = result.items.slice(0, visibleCount);
@@ -559,7 +722,7 @@
         return `<td>${escapeHtml(displayValue(value))}</td>`;
       }).join('');
       const details = Object.entries(item.details || {}).map(([label, value]) => `<div class="assistant-detail-field"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(displayValue(value))}</dd></div>`).join('');
-      return `<tr><td class="assistant-row-index">${index + 1}</td>${values}<td class="assistant-details-cell"><details><summary>Detalhes</summary><dl>${details}</dl></details></td></tr>`;
+      return `<tr${item.newCritical ? ' class="assistant-new-critical"' : ''}><td class="assistant-row-index">${index + 1}</td>${values}<td class="assistant-details-cell"><details><summary>Detalhes</summary><dl>${details}</dl></details></td></tr>`;
     }).join('');
     const moreButton = result.items.length > visibleCount
       ? `<button class="secondary-btn assistant-show-more" type="button" data-chat-more="${escapeHtml(id)}">Mostrar mais ${Math.min(50, result.items.length - visibleCount)} · ${visibleCount} de ${result.items.length}</button>`
@@ -567,8 +730,11 @@
     const table = result.items.length
       ? `<div class="assistant-table-wrap"><table class="data-table assistant-results-table"><thead><tr><th>#</th>${header}<th>Informações disponíveis</th></tr></thead><tbody>${body}</tbody></table></div>${moreButton}`
       : `<div class="assistant-empty">${escapeHtml(result.emptyMessage || 'Nenhum resultado encontrado.')}</div>`;
+    const summary = result.summary?.length
+      ? `<div class="assistant-week-summary" role="group" aria-label="Resumo da semana">${result.summary.map(metric => `<div class="assistant-week-summary-card"><b>${escapeHtml(displayValue(metric.value))}</b><span>${escapeHtml(metric.label)}</span></div>`).join('')}</div>`
+      : '';
     const exportButton = result.items.length ? `<button type="button" class="primary-btn assistant-export" data-chat-export="${escapeHtml(id)}">Exportar ${result.items.length} itens para Excel</button>` : '';
-    return `<div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3><p>${escapeHtml(result.note)}</p></div><span class="assistant-count">${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}</span></div>${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'A planilha inclui dados do material, demanda, pedidos, estoque e registros de obtenção disponíveis.')}</small>${exportButton}</div>`;
+    return `<div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3><p>${escapeHtml(result.note)}</p></div><span class="assistant-count">${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}</span></div>${summary}${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'A planilha inclui dados do material, demanda, pedidos, estoque e registros de obtenção disponíveis.')}</small>${exportButton}</div>`;
   }
 
   function renderView(history) {
@@ -577,9 +743,9 @@
       const result = entry.result;
       const resultId = escapeHtml(entry.id);
       const answer = entry.pending ? pendingMarkup() : resultMarkup(result, resultId);
-      return `<article class="assistant-exchange"><div class="assistant-user-message"><span>Você</span><p>${escapeHtml(entry.question)}</p></div><div class="assistant-bot-message"><div class="assistant-avatar" aria-hidden="true">C</div><div class="assistant-bot-content"><div class="assistant-bot-label">Chat local</div>${answer}</div></div></article>`;
+      return `<article class="assistant-exchange"><div class="assistant-user-message"><span>Você</span><p>${escapeHtml(entry.question)}</p></div><div class="assistant-bot-message"><div class="assistant-avatar" aria-hidden="true">N</div><div class="assistant-bot-content"><div class="assistant-bot-label">NEXT AI</div>${answer}</div></div></article>`;
     }).join('');
-    return `<div class="assistant-chat-page"><div class="view-title"><div><h2>Chat local do dashboard</h2><p>Consulte materiais e cálculos existentes sem enviar dados para uma API externa.</p></div><div class="assistant-title-actions"><button type="button" class="secondary-btn assistant-clear-history" data-chat-clear${entries.length ? '' : ' disabled'}>Limpar conversa</button><span class="assistant-local-badge"><i></i> Processamento local</span></div></div><div class="assistant-chat-layout"><section class="panel assistant-chat-panel"><div class="assistant-chat-intro"><div class="assistant-intro-icon" aria-hidden="true">⌕</div><div><h3>Pergunte sobre estoque, pedidos, analistas e faltas</h3><p>Combine o nome do material ou do analista com demanda, pedidos, atraso, risco ou estoque mínimo.</p></div></div><div class="assistant-chat-history" id="assistant-chat-history" aria-live="polite">${messages || `<div class="assistant-welcome"><b>Como posso ajudar?</b><p>Combine filtros na mesma pergunta ou escolha um exemplo.</p>${examplesMarkup()}</div>`}</div><form class="assistant-composer" id="assistant-chat-form"><label class="sr-only" for="assistant-chat-question">Escreva sua pergunta</label><textarea id="assistant-chat-question" rows="2" maxlength="600" placeholder="Ex.: itens do Gabriel com demanda e sem pedido" required></textarea><button class="primary-btn" type="submit">Consultar</button></form><p class="assistant-data-note">As respostas usam regras e dados locais. A consulta leva cerca de 5 segundos para apresentar a lista.</p></section></div></div>`;
+    return `<div class="assistant-chat-page"><div class="view-title"><div><h2>NEXT AI</h2><p>Assistente local do dashboard: consulta materiais e cálculos sem enviar dados para uma API externa.</p></div><div class="assistant-title-actions"><button type="button" class="secondary-btn assistant-clear-history" data-chat-clear${entries.length ? '' : ' disabled'}>Limpar conversa</button><span class="assistant-local-badge"><i></i> Processamento local</span></div></div><div class="assistant-chat-layout"><section class="panel assistant-chat-panel"><div class="assistant-chat-intro"><div class="assistant-robot" role="img" aria-label="Robô NEXT Implementos animado"><span class="assistant-robot-antenna"></span><span class="assistant-robot-head"><span class="assistant-robot-face"><i class="assistant-robot-eye"></i><i class="assistant-robot-eye"></i><span class="assistant-robot-mouth"></span></span></span><span class="assistant-robot-neck"></span><span class="assistant-robot-body"><span class="assistant-robot-chest"><b class="assistant-robot-logo">NEXT</b><small class="assistant-robot-subtitle">IMPLEMENTOS</small><i class="assistant-robot-status"></i></span></span><span class="assistant-robot-arm assistant-robot-arm-left"></span><span class="assistant-robot-arm assistant-robot-arm-right"></span><span class="assistant-robot-legs"><i class="assistant-robot-leg"></i><i class="assistant-robot-leg"></i></span></div><div class="assistant-intro-copy"><div class="assistant-intro-heading"><h3>NEXT AI</h3><span><i></i>SISTEMA ONLINE</span></div><p>Pergunte sobre estoque, pedidos, analistas, materiais em atenção e faltas semanais. Combine filtros na mesma pergunta; seus dados permanecem neste navegador.</p></div></div><div class="assistant-chat-history" id="assistant-chat-history" aria-live="polite">${messages || `<div class="assistant-welcome"><b>Como posso ajudar?</b><p>Combine filtros na mesma pergunta ou escolha um exemplo.</p>${examplesMarkup()}</div>`}</div><form class="assistant-composer" id="assistant-chat-form"><label class="sr-only" for="assistant-chat-question">Escreva sua pergunta</label><textarea id="assistant-chat-question" rows="2" maxlength="600" placeholder="Ex.: itens do Gabriel com demanda e sem pedido" required></textarea><button class="primary-btn" type="submit">Consultar</button></form><p class="assistant-data-note">As respostas usam regras e dados locais. A consulta leva cerca de 5 segundos para apresentar a lista.</p></section></div></div>`;
   }
 
   async function buildWorkbook(result, ExcelJS) {

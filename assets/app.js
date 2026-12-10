@@ -1422,6 +1422,14 @@ function criticalItemsExcelDate(value) {
   const match = String(value || '').slice(0, 10).match(/^(\d{4})-(\d{2})-(\d{2})$/);
   return match ? new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12) : null;
 }
+function criticalItemsCarsForWeek(weekKey) {
+  const cars = new Map();
+  criticalItemsReportRows(weekKey).forEach(row => {
+    const en = String(row.en || '').trim().toUpperCase();
+    if (en) cars.set(en, row);
+  });
+  return [...cars.values()];
+}
 function criticalItemsReportRows(weekKey) {
   return criticalItemsRowsForWeek(weekKey).map(entry => {
     const record = entry.record || {};
@@ -1571,7 +1579,7 @@ function overview() {
   const attention = base.filter(item => risk(item)[0] !== 'Regular').length;
   const regular = base.length - attention;
   const stockValue = base.reduce((sum, item) => sum + n(item.stockValue), 0);
-  return `${filterBar()}${metrics()}<div class="dashboard-grid">${riskChart()}${orderPanel()}</div>${planMonthPanel()}${programacaoAlertPanel()}`;
+  return `${filterBar()}${metrics()}<div class="dashboard-grid">${riskChart()}${orderPanel()}</div>${planMonthPanel()}`;
 }
 
 function stockView() {
@@ -1589,6 +1597,22 @@ function kanbanRows() {
     getRisk: item => risk(item),
     getMinimum: item => configuredMinimum(item)
   });
+}
+
+function assistantKanbanItems() {
+  return kanbanRows().map(row => ({
+    ...(row.source || {}),
+    code: String(row.code || ''),
+    description: String(row.description || row.source?.description || ''),
+    unit: String(row.unit || row.source?.unit || 'UN'),
+    stock: row.stockKnown ? n(row.stock) : null,
+    safety: n(row.minimum),
+    family: row.source?.family || (row.categories || []).join(' · '),
+    obtentionType: row.source?.obtentionType || 'Comprado',
+    _assistantRisk: String(row.risk || 'Cadastro pendente'),
+    categories: Array.isArray(row.categories) ? row.categories.slice() : [],
+    stockKnown: Boolean(row.stockKnown)
+  }));
 }
 
 function kanbanFormat(value) {
@@ -2794,7 +2818,7 @@ function openProductionAlertDetail(id) {
 // Reconstrói o conteúdo da tela sempre que uma área ou filtro muda.
 function render() {
   if (!DATA) return;
-  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', kanban: 'KANBAM', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', assistantChat: 'Chat local', productionAlerts: 'Aviso da produção' };
+  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', kanban: 'KANBAM', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', assistantChat: 'NEXT AI', productionAlerts: 'Aviso da produção' };
   $('#page-title').textContent = titles[view];
   const pages = { productionMap: productionMapView, overview, criticalItems: criticalItemsView, stock: stockView, kanban: kanbanView, simulation, followup: followUpView, assistantChat: () => window.PCPAssistantChat.renderView(assistantChatHistory), history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
   const renderPage = pages[view];
@@ -2846,12 +2870,6 @@ function bindView() {
     const clearFilters = $('#production-map-clear-filters');
     if (clearFilters) clearFilters.onclick = () => { productionMapQuery = ''; productionMapStatus = 'all'; productionMapDateStart = ''; productionMapDateEnd = ''; productionMapWeekStart = 'all'; productionMapWeekEnd = 'all'; render(); };
     document.querySelectorAll('.production-en-btn').forEach(button => button.onclick = () => openProductionMapDetail(button.dataset.productionEn || ''));
-  }
-  if (view === 'overview') {
-    const releaseWeek = $('#release-week-filter');
-    if (releaseWeek) releaseWeek.onchange = () => { releaseWeekFilter = releaseWeek.value; render(); };
-    const exportRelease = $('#export-release-week');
-    if (exportRelease) exportRelease.onclick = () => exportReleaseWeekXlsx().catch(error => { console.error('Falha ao exportar carros a liberar.', error); alert('Não foi possível gerar o Excel. Tente novamente.'); });
   }
   if (view === 'criticalItems') {
     const week = $('#critical-items-week');
@@ -2931,8 +2949,16 @@ function bindView() {
       configuredMinimum,
       suggestedPurchase,
       risk,
+      models: DATA?.models || {},
+      modelAliases: {
+        '13ldi': '13ldi-46kv', '13lddi': '13-69kv', '1369': '13-69kv', '1369kv': '13-69kv',
+        '15': '15LDDI', '18': '18lddi', 'guindaste16': 'guin-16T', 'guindaste165': 'guin-16T',
+        'guindaste25': 'guin-25T', 'guindaste255': 'guin-25T', 'guindaste45': 'guin-45', 'guindaste455': 'guin-45'
+      },
+      kanbanItems: assistantKanbanItems(),
       weekOptions: criticalItemsWeekOptions(),
-      getWeeklyRows: criticalItemsReportRows
+      getWeeklyRows: criticalItemsReportRows,
+      getWeeklyCars: criticalItemsCarsForWeek
     });
     const submitQuestion = question => {
       const text = String(question || '').trim();
@@ -3003,7 +3029,7 @@ function bindView() {
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       } catch (error) {
-        console.error('Falha ao exportar consulta do chat local.', error);
+        console.error('Falha ao exportar consulta do NEXT AI.', error);
         alert('Não foi possível gerar o Excel desta consulta. Tente novamente.');
       } finally {
         button.disabled = false;

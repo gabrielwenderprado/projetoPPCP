@@ -100,7 +100,7 @@ check(html.includes('data-view="kanban"'), 'Menu precisa expor a tela KANBAM.');
 check(html.indexOf('<script src="assets/kanban.js') < html.indexOf('<script src="assets/app.js'), 'Módulo Kanban deve carregar antes do app.');
 check(app.includes("kanban: kanbanView") && app.includes("fetch('data/kanban-catalog.json')"), 'App deve carregar e renderizar o catálogo.');
 check(app.includes('getRisk: item => risk(item)') && app.includes('getMinimum: item => configuredMinimum(item)'), 'Integração deve reutilizar as regras e mínimos existentes.');
-check(worker.includes('dashboard-estoque-v28-kanban') && worker.includes('./data/kanban-catalog.json'), 'PWA deve invalidar cache e incluir o catálogo.');
+check(worker.includes('dashboard-estoque-v32-next-ai-weekly-report') && worker.includes('./data/kanban-catalog.json'), 'PWA deve invalidar o cache atual e incluir o catálogo.');
 check(fs.existsSync(path.join(root, 'assets/styles.css')), 'Folha de estilos deve existir.');
 
 console.log(`KANBAN_TESTS_OK checks=${checks} catalog=${catalog.items.length} matched=${catalog.items.length - absent.length} pending=${absent.length}`);

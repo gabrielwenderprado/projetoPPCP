@@ -7,6 +7,7 @@ require('../assets/assistant-question-bank.js');
 const chat = require('../assets/assistant-chat.js');
 const ExcelJS = require('../assets/exceljs.min.js');
 const { buildCriticalWeekRows } = require('../assets/critical-items.js');
+const KanbanCatalog = require('../assets/kanban.js');
 
 const root = path.resolve(__dirname, '..');
 const numeric = value => {
@@ -58,6 +59,10 @@ function makeFixtureContext() {
     {
       code: 'MAT-PARAFUSO-SEM-DEMANDA', description: 'Parafuso arruela', analyst: 'GABRIEL WENDER DO PRADO', family: 'Fixação',
       obtentionType: 'Comprado', unit: 'UN', stock: 10, safety: 0, demands: {}, orders: {}, obtention: []
+    },
+    {
+      code: 'MAT-FABRICADO-ATENCAO', description: 'Peça fabricada em atenção', analyst: 'FAB',
+      obtentionType: 'Fabricado', unit: 'UN', stock: 2, safety: 0, demands: { 'DEM 12/2026': 8 }, orders: { 'PED 12/2026': 2 }, obtention: []
     }
   ];
   return {
@@ -79,14 +84,18 @@ function makeFixtureContext() {
       if (order) return ['Em atenção', 'amber'];
       return numeric(item.stock) < numeric(demand) ? ['Crítico', 'red'] : ['Regular', 'green'];
     },
-    weekOptions: [{ key: 'week-50-2026', week: 50, year: 2026, label: 'Semana 50 · 2026' }],
-    getWeeklyRows: () => [{
+    weekOptions: [
+      { key: 'week-49-2026', week: 49, year: 2026, label: 'Semana 49 · 2026' },
+      { key: 'week-50-2026', week: 50, year: 2026, label: 'Semana 50 · 2026' }
+    ],
+    getWeeklyRows: key => key === 'week-49-2026' ? [] : [{
       record: { en: 'EN000050', pv: 'PV-50', client: 'Cliente teste', model: 'Modelo 10S', productionStatus: 'EM PRODUÇÃO' },
       en: 'EN000050', pv: 'PV-50', usage: 'Modelo 10S', model: 'Modelo 10S', date: '2026-12-08',
       item: items[3], code: items[3].code, required: 4, stock: 1, orderMonth: 'PED 12/2026',
       weeklyReceiptQuantity: 1, balanceWithOrder: -2,
-      order: { request: '0000001234', quantity: 3, purchaseOrder: 'PC-44', deliveryDate: '2026-12-12' }
-    }]
+      order: { request: '', quantity: 0, purchaseOrder: '', deliveryDate: '' }
+    }],
+    getWeeklyCars: key => key === 'week-50-2026' ? ['EN000050'] : []
   };
 }
 
@@ -174,6 +183,7 @@ function createRealDataContext() {
   const data = JSON.parse(fs.readFileSync(path.join(root, 'data/explosao.json'), 'utf8'));
   const planMonth = JSON.parse(fs.readFileSync(path.join(root, 'data/plano-mes.json'), 'utf8'));
   const cabins = JSON.parse(fs.readFileSync(path.join(root, 'data/cabines.json'), 'utf8'));
+  const kanbanCatalog = JSON.parse(fs.readFileSync(path.join(root, 'data/kanban-catalog.json'), 'utf8'));
   applyRuntimePlanMonthDemands(data, planMonth, cabins);
   const map = JSON.parse(fs.readFileSync(path.join(root, 'data/mapa-produtivo.json'), 'utf8'));
   const plan = JSON.parse(fs.readFileSync(path.join(root, 'data/plano-anual.json'), 'utf8'));
@@ -241,6 +251,22 @@ function createRealDataContext() {
     if (hasOrder) return ['Em atenção', 'amber'];
     return numeric(item.stock) < numeric(demand) ? ['Crítico', 'red'] : ['Regular', 'green'];
   };
+  context.kanbanItems = KanbanCatalog.buildRows(kanbanCatalog.items || [], data.items || [], {
+    getRisk: item => context.risk(item, context.totalDemand(item)),
+    getMinimum: item => context.configuredMinimum(item)
+  }).map(row => ({
+    ...(row.source || {}),
+    code: String(row.code || ''),
+    description: String(row.description || row.source?.description || ''),
+    unit: String(row.unit || row.source?.unit || 'UN'),
+    stock: row.stockKnown ? numeric(row.stock) : null,
+    safety: numeric(row.minimum),
+    family: row.source?.family || (row.categories || []).join(' · '),
+    obtentionType: row.source?.obtentionType || 'Comprado',
+    _assistantRisk: String(row.risk || 'Cadastro pendente'),
+    categories: Array.isArray(row.categories) ? row.categories.slice() : [],
+    stockKnown: Boolean(row.stockKnown)
+  }));
   context.weekOptions = weekOptions;
   context.getWeeklyRows = key => buildCriticalWeekRows({
     records: map.records || [], weekKey: key, getScheduleDate: scheduleDate, getWeekKey: weekKey,
@@ -260,6 +286,8 @@ function createRealDataContext() {
     weeklyReceiptMonth: String(row.orderMonth || ''),
     order: { request: '', quantity: 0, purchaseOrder: '', deliveryDate: '' }
   }));
+  context.getWeeklyCars = key => [...new Set(context.getWeeklyRows(key)
+    .map(row => String(row.en || row.record?.en || '').trim().toUpperCase()).filter(Boolean))];
   return context;
 }
 
@@ -268,6 +296,8 @@ async function run() {
   assertIntent('O que vai faltar na S50/2026?', 'weekly_shortage');
   assertIntent('Quais peças vão faltar na semana S50?', 'weekly_shortage');
   assertIntent('Quais materiais críticos da semana 50?', 'weekly_shortage');
+  assertIntent('Quais materiais novos entraram na crítica na semana 50?', 'weekly_shortage');
+  assertIntent('Novos materiais em crítica na S50', 'weekly_shortage');
   assertIntent('Itens que estão em atraso e têm demanda para mandar ao time de compras', 'overdue', { requireDemand: true });
   assertIntent('Materiais com previsão vencida e consumo', 'overdue', { requireDemand: true });
   assertIntent('Liste pedidos vencidos', 'overdue', { requireDemand: false });
@@ -277,9 +307,34 @@ async function run() {
   assertIntent('O que falta na semana 52?', 'weekly_shortage');
   assertIntent('Qual semana 50?', 'week_clarification');
   assertIntent('Itens críticos', 'critical_items');
-  assertIntent('Me mostre o estoque', 'unknown');
+  assertIntent('Itens em atenção que têm demanda', 'attention_items');
+  assertIntent('Itens em atenção que não têm demanda', 'attention_items');
+  assertIntent('Itens em atenção que não têm mais pedido', 'materials_without_orders');
+  assertIntent('Me mostre o estoque', 'tab_guide');
 
   const fixture = makeFixtureContext();
+  const allTabGuide = chat.evaluate('Quais são as abas do sistema e o que tem em cada uma?', fixture);
+  assert.equal(allTabGuide.intent, 'dashboard_guide');
+  assert.equal(allTabGuide.guideEntries.length, 18, 'O guia deve explicar todas as abas do sistema.');
+  const kanbanGuide = chat.evaluate('Como funciona a aba KANBAM?', fixture);
+  assert.equal(kanbanGuide.intent, 'tab_guide');
+  assert.equal(kanbanGuide.guideEntries[0].key, 'kanban');
+  const kanbanFixture = {
+    ...fixture,
+    kanbanItems: [{ ...fixture.items[3], _assistantRisk: 'Crítico', categories: ['Hidráulica'] }]
+  };
+  const kanbanQuestion = 'Me traga os itens críticos que estão no Kanbam';
+  assertIntent(kanbanQuestion, 'kanban_items');
+  const kanbanCritical = chat.evaluate(kanbanQuestion, kanbanFixture);
+  assert.deepEqual(kanbanCritical.items.map(item => item.code), ['MAT-CRITICO-SEM-PEDIDO']);
+  const structureFixture = {
+    ...fixture,
+    models: { '10S': [{ code: fixture.items[0].code, quantity: 2 }] }
+  };
+  const structureResult = chat.evaluate('Quais materiais fazem parte da estrutura 10S?', structureFixture);
+  assert.equal(structureResult.intent, 'model_structure');
+  assert.equal(structureResult.count, 1);
+  assert.equal(structureResult.items[0].quantityPerVehicle, 2);
   const gabrielQuestion = 'Traga os itens do analista Gabriel que têm demanda e estão sem pedido';
   const gabrielParsed = chat.parseQuestion(gabrielQuestion, fixture);
   assert.equal(gabrielParsed.intent, 'demand_without_orders');
@@ -290,6 +345,18 @@ async function run() {
   assert.deepEqual(screws.items.map(item => item.code).sort(), ['MAT-GABRIEL-PARAFUSO', 'MAT-PARAFUSO-COM-PEDIDO']);
   const crossFilter = chat.evaluate('Somente parafusos do analista Gabriel com demanda e sem pedido', fixture);
   assert.deepEqual(crossFilter.items.map(item => item.code), ['MAT-GABRIEL-PARAFUSO']);
+  const attentionDemand = chat.evaluate('Itens em atenção que têm demanda', fixture);
+  assert.deepEqual(attentionDemand.items.map(item => item.code).sort(), ['MAT-ATRASADO', 'MAT-FABRICADO-ATENCAO', 'MAT-PARAFUSO-COM-PEDIDO']);
+  const attentionAnalyst = chat.evaluate('Itens em atenção com demanda e pedido do analista Bruno', fixture);
+  assert.deepEqual(attentionAnalyst.items.map(item => item.code), ['MAT-PARAFUSO-COM-PEDIDO']);
+  const attentionNoDemand = chat.evaluate('Itens em atenção que não têm demanda', fixture);
+  assert.equal(attentionNoDemand.count, 0, 'Pela regra de risco atual, um item sem demanda não pode estar em atenção.');
+  assert.match(attentionNoDemand.emptyMessage, /consulta foi reconhecida/i);
+  const attentionNoOrder = chat.evaluate('Itens em atenção que não têm mais pedido', fixture);
+  assert.equal(attentionNoOrder.count, 0, 'Pela regra de risco atual, um item em atenção tem pedido aberto; o filtro não deve inventar resultados.');
+  assert.match(attentionNoOrder.emptyMessage, /pedido aberto/i);
+  const gabrielAttentionNoOrder = chat.evaluate('Itens em atenção do analista Gabriel sem pedido', fixture);
+  assert.equal(gabrielAttentionNoOrder.count, 0);
   const generalMaterials = chat.evaluate('Liste todos os materiais', fixture);
   assert.equal(generalMaterials.count, fixture.items.length);
   const inStock = chat.evaluate('Quais materiais têm estoque?', fixture);
@@ -305,6 +372,11 @@ async function run() {
   assert.doesNotMatch(pendingView, /Consultas reconhecidas|assistant-guide-panel/);
   assert.match(chat.renderView([]), /Limpar conversa/);
   assert.match(chat.renderView([]), /disabled/);
+  assert.match(chat.renderView([]), /assistant-robot/);
+  assert.match(chat.renderView([]), /assistant-robot-logo">NEXT/);
+  assert.match(chat.renderView([]), /SISTEMA ONLINE/);
+  assert.match(chat.renderView([]), /<h2>NEXT AI<\/h2>/);
+  assert.doesNotMatch(chat.renderView([]), /assistant-intro-icon|⌕|Chat local do dashboard/);
 
   const overdue = chat.evaluate('Quais itens atrasados têm demanda?', fixture);
   assert.equal(overdue.count, 1);
@@ -329,6 +401,25 @@ async function run() {
   assert.equal(weekly.items[0].en, 'EN000050');
   assert.equal(weekly.items[0].receiptQuantity, 1);
   assert.equal(weekly.items[0].shortageQuantity, 2);
+  assert.equal(weekly.summary[0].value, 1);
+  assert.equal(weekly.summary[2].value, 1);
+  assert.equal(weekly.summary.length, 3, 'A resposta padrão não deve resumir novos materiais na crítica.');
+  assert.equal(weekly.items[0].newCritical, false);
+  assert.doesNotMatch(weekly.displayColumns.map(([, label]) => label).join(' '), /novo na crítica/i);
+  assert.doesNotMatch(weekly.columns.map(([, label]) => label).join(' '), /novo material crítico/i);
+  assert.doesNotMatch(weekly.note, /entraram na crítica|novos materiais/i);
+  assert.match(weekly.note, /1 carro/);
+  assert.match(weekly.note, /1 sem solicitação/);
+  const weeklyView = chat.renderView([{ id: 'weekly', question: 'Críticos da semana 50', result: weekly }]);
+  assert.match(weeklyView, /assistant-week-summary/);
+  assert.doesNotMatch(weeklyView, /assistant-new-critical|Novo material crítico\?/);
+  const onlyNewCritical = chat.evaluate('Quais materiais novos entraram na crítica na semana 50?', fixture);
+  assert.equal(onlyNewCritical.count, 1);
+  assert.equal(onlyNewCritical.items[0].newCritical, true);
+  assert.equal(onlyNewCritical.summary.length, 4);
+  assert.ok(onlyNewCritical.displayColumns.some(([, label]) => /novo na crítica/i.test(label)));
+  assert.ok(onlyNewCritical.columns.some(([, label]) => /novo material crítico/i.test(label)));
+  assert.equal(chat.evaluate('Quais materiais novos entraram na crítica?', fixture).intent, 'new_critical_missing_week');
 
   const emptyWeek = chat.evaluate('Faltas da semana 52', { ...fixture, weekOptions: fixture.weekOptions, getWeeklyRows: () => [] });
   assert.equal(emptyWeek.count, 0);
@@ -342,6 +433,11 @@ async function run() {
   const actualScrews = chat.evaluate('Quero somente os parafusos com demanda', actualContext);
   assert.ok(actualScrews.count > 0, 'A base real deve retornar parafusos com demanda.');
   assert.ok(actualScrews.items.every(item => /parafus/i.test(`${item.description} ${item.family}`) && item.demandTotal > 0));
+  const actualAttention = chat.evaluate('Liste os materiais em atenção que têm demanda', actualContext);
+  assert.ok(actualAttention.count > 0, 'A base real deve retornar materiais em atenção com demanda.');
+  assert.ok(actualAttention.items.every(item => item.risk === 'Em atenção' && item.demandTotal > 0));
+  const actualGabrielAttention = chat.evaluate('Materiais em atenção com demanda do analista Gabriel', actualContext);
+  assert.ok(actualGabrielAttention.items.every(item => /^gabriel\b/i.test(item.analyst) && item.risk === 'Em atenção'));
   const actualOverdue = chat.evaluate('Me liste os itens em atraso que têm demanda para Compras', actualContext);
   assert.ok(actualOverdue.count > 0, 'A base real deve conter pelo menos um pedido de mês anterior com demanda.');
   assert.equal(actualOverdue.count, 373, 'A contagem deve usar a demanda sincronizada do Plano Mês, como no dashboard.');
@@ -349,12 +445,36 @@ async function run() {
   const actualNoOrder = chat.evaluate('Itens críticos sem pedido', actualContext);
   assert.equal(actualNoOrder.count, 357, 'A contagem de itens críticos sem pedido deve refletir a demanda sincronizada do Plano Mês.');
   assert.ok(actualNoOrder.items.every(item => item.hasOrder === false && item.obtentionType.toLowerCase().startsWith('comprado')));
+  const actualKanbanCritical = chat.evaluate('Me traga os itens críticos que estão no Kanbam', actualContext);
+  const expectedKanbanCritical = actualContext.kanbanItems.filter(item => item._assistantRisk === 'Crítico');
+  assert.equal(actualKanbanCritical.intent, 'kanban_items');
+  assert.deepEqual(actualKanbanCritical.items.map(item => item.code).sort(), expectedKanbanCritical.map(item => item.code).sort(),
+    'A consulta do chat deve refletir a classificação crítica do catálogo Kanban empacotado.');
   const option50 = actualContext.weekOptions.find(option => option.week === 50 && option.year === 2026);
   assert.ok(option50, 'O Mapa Produtivo deve oferecer a semana 50 de 2026.');
   const actualWeekly = chat.evaluate('O que vai faltar na semana 50?', actualContext);
   assert.equal(actualWeekly.week.key, option50.key);
   assert.equal(actualWeekly.count, actualContext.getWeeklyRows(option50.key).length);
   assert.ok(actualWeekly.items.every(item => item.code && item.en && item.required > 0));
+  assert.equal(actualWeekly.summary[0].value, actualContext.getWeeklyCars(option50.key).length);
+  assert.equal(actualWeekly.summary[0].value, new Set(actualWeekly.items.map(item => item.en)).size,
+    'O resumo deve contar as mesmas ENs únicas presentes na lista semanal.');
+  assert.equal(actualWeekly.summary.length, 3, 'A resposta semanal padrão não deve exibir novidades.');
+  const actualNewCritical = chat.evaluate('Quantos materiais novos entraram na crítica da semana 50?', actualContext);
+  assert.equal(actualNewCritical.week.key, option50.key);
+  assert.ok(actualNewCritical.items.every(item => item.newCritical));
+  assert.equal(actualNewCritical.summary.at(-1).value,
+    new Set(actualNewCritical.items.map(item => item.code)).size,
+    'A comparação de novos materiais só deve aparecer quando solicitada.');
+  const option53 = actualContext.weekOptions.find(option => option.week === 53 && option.year === 2026);
+  let actualWeek53 = null;
+  if (option53) {
+    actualWeek53 = chat.evaluate('Traga os itens críticos da semana 53', actualContext);
+    assert.equal(actualWeek53.week.key, option53.key);
+    assert.equal(actualWeek53.summary[0].value, new Set(actualWeek53.items.map(item => item.en)).size,
+      'A semana 53 deve contar ENs distintas das mesmas linhas críticas apresentadas.');
+    assert.equal(actualWeek53.summary.length, 3, 'A novidade não deve aparecer na crítica semanal sem solicitação.');
+  }
 
   const buffer = await chat.buildWorkbook(overdue, ExcelJS);
   const reopened = new ExcelJS.Workbook();
@@ -370,27 +490,36 @@ async function run() {
   await weeklyBook.xlsx.load(weeklyBuffer);
   assert.equal(weeklyBook.worksheets[0].name, 'Faltas semanais');
   assert.equal(weeklyBook.worksheets[0].getCell('A4').value, 'EN');
+  assert.equal(weeklyBook.worksheets[0].getRow(4).values.includes('Novo material crítico?'), false,
+    'A exportação padrão também deve omitir a coluna de novidades.');
   assert.equal(weeklyBook.worksheets[0].rowCount, actualWeekly.count + 4);
 
   const appSource = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
   assert.match(appSource, /\.filter\(item => item\.overdueOrders\.length > 0 && hasOpenOrder\(item\)\)/, 'Follow-up deve filtrar pedido vencido e pedido existente.');
   assert.match(appSource, /syncPlanMonthDemands\(\);/, 'A demanda consultada deve ser sincronizada com o Plano Mês antes da renderização.');
   assert.match(appSource, /assistantChat: \(\) => window\.PCPAssistantChat\.renderView/, 'A navegação deve apontar para a vista do chat.');
+  assert.match(appSource, /function criticalItemsCarsForWeek\(weekKey\)[\s\S]*criticalItemsReportRows\(weekKey\)/, 'A contagem semanal deve partir das mesmas linhas do relatório de itens críticos.');
+  assert.match(appSource, /kanbanItems: assistantKanbanItems\(\)/, 'O chat deve receber o catálogo Kanban local.');
+  assert.match(appSource, /models: DATA\?\.models \|\| \{\}/, 'O chat deve receber as estruturas carregadas da Explosão.');
+  assert.doesNotMatch(appSource, /return `\$\{filterBar\(\)\}\$\{metrics\(\)\}[\s\S]*programacaoAlertPanel\(\)/, 'O painel carros a liberar deve sair da visão geral.');
+  assert.doesNotMatch(appSource, /if \(view === 'overview'\) \{\s*const releaseWeek/, 'Os eventos do painel removido não devem ser ligados.');
   const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  assert.match(htmlSource, /data-view="assistantChat"/, 'A navegação deve exibir Chat local.');
+  assert.match(htmlSource, /data-view="assistantChat"><span>◌<\/span> NEXT AI/, 'A navegação deve exibir NEXT AI.');
   assert.match(htmlSource, /assistant-question-bank\.js[\s\S]*assistant-chat\.js[\s\S]*assets\/app\.js/, 'O catálogo deve carregar antes do chat e do app.js.');
+  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261210-next-ai-v4[\s\S]*assistant-chat\.js\?v=20261210-next-ai-v4[\s\S]*assets\/app\.js\?v=20261210-next-ai-v4/, 'O HTML deve carregar a mesma versão do Next AI e do app.');
   const workerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-  assert.match(workerSource, /assistant-question-bank\.js\?v=20261210-chat-v2/, 'O service worker deve armazenar o catálogo offline.');
-  assert.match(workerSource, /assistant-chat\.js\?v=20261210-chat-v2/, 'O service worker deve armazenar o módulo do chat offline.');
+  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v32-next-ai-weekly-report'/, 'O cache PWA deve avançar para esta revisão.');
+  assert.match(workerSource, /assistant-question-bank\.js\?v=20261210-next-ai-v4/, 'O service worker deve armazenar o catálogo offline atualizado.');
+  assert.match(workerSource, /assistant-chat\.js\?v=20261210-next-ai-v4/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
   assert.match(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), /setTimeout\(\(\) => \{[\s\S]*chat\.evaluate\(text, makeContext\(\)\)/, 'A resposta só deve ser entregue depois da preparação.');
   const chatSource = fs.readFileSync(path.join(root, 'assets/assistant-chat.js'), 'utf8');
   assert.doesNotMatch(chatSource, /\b(fetch|XMLHttpRequest|WebSocket)\b/, 'O chat não deve enviar consultas para serviços externos.');
 
   console.log(JSON.stringify({
     status: 'PASS',
-    parserCases: 14,
-    fixtureQueries: { overdueWithDemand: overdue.count, overdueAnyDemand: allOverdue.count, criticalWithoutOrders: noOrders.count, weeklyShortage: weekly.count },
-    realDataQueries: { gabrielDemandNoOrder: actualGabriel.count, screwsWithDemand: actualScrews.count, overdueWithDemand: actualOverdue.count, criticalWithoutOrders: actualNoOrder.count, week50Shortages: actualWeekly.count },
+    parserCases: 21,
+    fixtureQueries: { overdueWithDemand: overdue.count, overdueAnyDemand: allOverdue.count, criticalWithoutOrders: noOrders.count, weeklyShortage: weekly.count, attentionWithDemand: attentionDemand.count, attentionNoDemand: attentionNoDemand.count, attentionNoOrder: attentionNoOrder.count, newCriticalMaterials: onlyNewCritical.count },
+    realDataQueries: { gabrielDemandNoOrder: actualGabriel.count, screwsWithDemand: actualScrews.count, overdueWithDemand: actualOverdue.count, criticalWithoutOrders: actualNoOrder.count, kanbanCriticalItems: actualKanbanCritical.count, week50Shortages: actualWeekly.count, week50Summary: actualWeekly.summary, week53CriticalENs: actualWeek53?.summary[0].value ?? null },
     workbookSheets: reopened.worksheets.map(sheet => sheet.name),
     weeklyWorkbookSheets: weeklyBook.worksheets.map(sheet => sheet.name)
   }, null, 2));
