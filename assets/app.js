@@ -11,6 +11,7 @@ let PRODUCTION_MAP = { records: [], summary: {} };
 let view = 'productionMap';
 let assistantChatHistory = [];
 let assistantChatCounter = 0;
+const assistantChatTimers = new Map();
 let analyst = 'all';
 let family = 'all';
 let obtentionType = 'all';
@@ -2921,6 +2922,7 @@ function bindView() {
     const input = $('#assistant-chat-question');
     const makeContext = () => ({
       items: DATA?.items || [],
+      analysts: [...new Set((DATA?.items || []).map(item => String(item.analyst || '').trim()).filter(Boolean))],
       today: new Date(),
       totalDemand,
       hasOpenOrder,
@@ -2935,14 +2937,42 @@ function bindView() {
     const submitQuestion = question => {
       const text = String(question || '').trim();
       if (!text || !chat) return;
-      const result = chat.evaluate(text, makeContext());
-      assistantChatHistory.push({ id: `chat-${Date.now()}-${++assistantChatCounter}`, question: text, result });
-      assistantChatHistory = assistantChatHistory.slice(-8);
+      const id = `chat-${Date.now()}-${++assistantChatCounter}`;
+      const entry = { id, question: text, pending: true };
+      assistantChatHistory.push(entry);
+      const retained = assistantChatHistory.slice(-8);
+      const retainedIds = new Set(retained.map(item => item.id));
+      assistantChatTimers.forEach((timer, timerId) => {
+        if (!retainedIds.has(timerId)) { clearTimeout(timer); assistantChatTimers.delete(timerId); }
+      });
+      assistantChatHistory = retained;
       render();
       requestAnimationFrame(() => {
         const history = $('#assistant-chat-history');
         if (history) history.scrollTop = history.scrollHeight;
       });
+      const delay = Math.max(0, Number(chat.responseDelayMs) || 5000);
+      const timer = setTimeout(() => {
+        assistantChatTimers.delete(id);
+        const pendingEntry = assistantChatHistory.find(item => item.id === id);
+        if (!pendingEntry || !pendingEntry.pending) return;
+        pendingEntry.result = chat.evaluate(text, makeContext());
+        pendingEntry.pending = false;
+        if (view !== 'assistantChat') return;
+        render();
+        requestAnimationFrame(() => {
+          const history = $('#assistant-chat-history');
+          if (history) history.scrollTop = history.scrollHeight;
+        });
+      }, delay);
+      assistantChatTimers.set(id, timer);
+    };
+    const clearHistoryButton = $('[data-chat-clear]');
+    if (clearHistoryButton) clearHistoryButton.onclick = () => {
+      assistantChatTimers.forEach(timer => clearTimeout(timer));
+      assistantChatTimers.clear();
+      assistantChatHistory = [];
+      render();
     };
     if (form) form.onsubmit = event => { event.preventDefault(); submitQuestion(input?.value); };
     if (input) input.onkeydown = event => {

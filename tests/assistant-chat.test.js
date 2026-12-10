@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+require('../assets/assistant-question-bank.js');
 const chat = require('../assets/assistant-chat.js');
 const ExcelJS = require('../assets/exceljs.min.js');
 const { buildCriticalWeekRows } = require('../assets/critical-items.js');
@@ -45,6 +46,18 @@ function makeFixtureContext() {
     {
       code: 'MAT-FABRICADO-CRITICO', description: 'Fabricado não vai para compras', analyst: 'FAB',
       obtentionType: 'Fabricado', unit: 'UN', stock: 0, safety: 0, demands: { 'DEM 12/2026': 5 }, orders: {}, obtention: []
+    },
+    {
+      code: 'MAT-GABRIEL-PARAFUSO', description: 'Parafuso sextavado galvanizado', analyst: 'GABRIEL WENDER DO PRADO', family: 'Fixação',
+      obtentionType: 'Comprado', unit: 'UN', stock: 0, safety: 2, demands: { 'DEM 12/2026': 8 }, orders: {}, obtention: []
+    },
+    {
+      code: 'MAT-PARAFUSO-COM-PEDIDO', description: 'Parafuso allen', analyst: 'BRUNO', family: 'Fixação',
+      obtentionType: 'Comprado', unit: 'UN', stock: 10, safety: 0, demands: { 'DEM 12/2026': 3 }, orders: { 'PED 12/2026': 2 }, obtention: []
+    },
+    {
+      code: 'MAT-PARAFUSO-SEM-DEMANDA', description: 'Parafuso arruela', analyst: 'GABRIEL WENDER DO PRADO', family: 'Fixação',
+      obtentionType: 'Comprado', unit: 'UN', stock: 10, safety: 0, demands: {}, orders: {}, obtention: []
     }
   ];
   return {
@@ -267,6 +280,32 @@ async function run() {
   assertIntent('Me mostre o estoque', 'unknown');
 
   const fixture = makeFixtureContext();
+  const gabrielQuestion = 'Traga os itens do analista Gabriel que têm demanda e estão sem pedido';
+  const gabrielParsed = chat.parseQuestion(gabrielQuestion, fixture);
+  assert.equal(gabrielParsed.intent, 'demand_without_orders');
+  assert.equal(gabrielParsed.filters.analyst, 'GABRIEL WENDER DO PRADO');
+  const gabrielItems = chat.evaluate(gabrielQuestion, fixture);
+  assert.deepEqual(gabrielItems.items.map(item => item.code), ['MAT-GABRIEL-PARAFUSO']);
+  const screws = chat.evaluate('Quero somente os parafusos com demanda', fixture);
+  assert.deepEqual(screws.items.map(item => item.code).sort(), ['MAT-GABRIEL-PARAFUSO', 'MAT-PARAFUSO-COM-PEDIDO']);
+  const crossFilter = chat.evaluate('Somente parafusos do analista Gabriel com demanda e sem pedido', fixture);
+  assert.deepEqual(crossFilter.items.map(item => item.code), ['MAT-GABRIEL-PARAFUSO']);
+  const generalMaterials = chat.evaluate('Liste todos os materiais', fixture);
+  assert.equal(generalMaterials.count, fixture.items.length);
+  const inStock = chat.evaluate('Quais materiais têm estoque?', fixture);
+  assert.ok(inStock.items.length > 0 && inStock.items.every(item => item.stock > 0));
+  const outOfStock = chat.evaluate('Liste os itens sem estoque', fixture);
+  assert.ok(outOfStock.items.length > 0 && outOfStock.items.every(item => item.stock <= 0));
+  const phraseVariant = chat.evaluate('Quais parafusos do Gabriel precisam de compra e não possuem pedidos?', fixture);
+  assert.deepEqual(phraseVariant.items.map(item => item.code), ['MAT-GABRIEL-PARAFUSO']);
+  assert.equal(chat.responseDelayMs, 5000, 'O tempo de preparação da resposta deve ser de 5 segundos.');
+  const pendingView = chat.renderView([{ id: 'pending-1', question: gabrielQuestion, pending: true }]);
+  assert.match(pendingView, /Claro, já vou preparar a lista/);
+  assert.match(pendingView, /data-chat-clear/);
+  assert.doesNotMatch(pendingView, /Consultas reconhecidas|assistant-guide-panel/);
+  assert.match(chat.renderView([]), /Limpar conversa/);
+  assert.match(chat.renderView([]), /disabled/);
+
   const overdue = chat.evaluate('Quais itens atrasados têm demanda?', fixture);
   assert.equal(overdue.count, 1);
   assert.equal(overdue.items[0].code, 'MAT-ATRASADO');
@@ -278,7 +317,7 @@ async function run() {
   assert.equal(allOverdue.items.some(item => item.code === 'MAT-PEDIDO-FUTURO'), false, 'Pedido futuro não deve aparecer como vencido.');
 
   const noOrders = chat.evaluate('Liste os itens críticos sem pedidos', fixture);
-  assert.deepEqual(noOrders.items.map(item => item.code), ['MAT-CRITICO-SEM-PEDIDO']);
+  assert.deepEqual(noOrders.items.map(item => item.code).sort(), ['MAT-CRITICO-SEM-PEDIDO', 'MAT-GABRIEL-PARAFUSO']);
   assert.equal(noOrders.items.some(item => item.code === 'MAT-FABRICADO-CRITICO'), false, 'Material fabricado não deve entrar na lista de compras.');
   const demandNoOrder = chat.evaluate('Materiais com demanda e sem pedido', fixture);
   assert.ok(demandNoOrder.items.some(item => item.code === 'MAT-PEDIDO-ZERO'), 'Pedido de quantidade zero não deve contar como pedido aberto.');
@@ -297,6 +336,12 @@ async function run() {
   assert.equal(chat.evaluate('O que vai faltar?', fixture).intent, 'weekly_missing_week');
 
   const actualContext = createRealDataContext();
+  const actualGabriel = chat.evaluate('Traga os itens do analista Gabriel que têm demanda e estão sem pedido', actualContext);
+  assert.ok(actualGabriel.count > 0, 'A base real deve retornar materiais do Gabriel com demanda e sem pedido.');
+  assert.ok(actualGabriel.items.every(item => /^gabriel\b/i.test(item.analyst) && item.demandTotal > 0 && !item.hasOrder));
+  const actualScrews = chat.evaluate('Quero somente os parafusos com demanda', actualContext);
+  assert.ok(actualScrews.count > 0, 'A base real deve retornar parafusos com demanda.');
+  assert.ok(actualScrews.items.every(item => /parafus/i.test(`${item.description} ${item.family}`) && item.demandTotal > 0));
   const actualOverdue = chat.evaluate('Me liste os itens em atraso que têm demanda para Compras', actualContext);
   assert.ok(actualOverdue.count > 0, 'A base real deve conter pelo menos um pedido de mês anterior com demanda.');
   assert.equal(actualOverdue.count, 373, 'A contagem deve usar a demanda sincronizada do Plano Mês, como no dashboard.');
@@ -333,9 +378,11 @@ async function run() {
   assert.match(appSource, /assistantChat: \(\) => window\.PCPAssistantChat\.renderView/, 'A navegação deve apontar para a vista do chat.');
   const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(htmlSource, /data-view="assistantChat"/, 'A navegação deve exibir Chat local.');
-  assert.match(htmlSource, /assets\/assistant-chat\.js[\s\S]*assets\/app\.js/, 'O módulo do chat deve carregar antes do app.js.');
+  assert.match(htmlSource, /assistant-question-bank\.js[\s\S]*assistant-chat\.js[\s\S]*assets\/app\.js/, 'O catálogo deve carregar antes do chat e do app.js.');
   const workerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-  assert.match(workerSource, /assistant-chat\.js\?v=20261210-chat-v1/, 'O service worker deve armazenar o módulo do chat offline.');
+  assert.match(workerSource, /assistant-question-bank\.js\?v=20261210-chat-v2/, 'O service worker deve armazenar o catálogo offline.');
+  assert.match(workerSource, /assistant-chat\.js\?v=20261210-chat-v2/, 'O service worker deve armazenar o módulo do chat offline.');
+  assert.match(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), /setTimeout\(\(\) => \{[\s\S]*chat\.evaluate\(text, makeContext\(\)\)/, 'A resposta só deve ser entregue depois da preparação.');
   const chatSource = fs.readFileSync(path.join(root, 'assets/assistant-chat.js'), 'utf8');
   assert.doesNotMatch(chatSource, /\b(fetch|XMLHttpRequest|WebSocket)\b/, 'O chat não deve enviar consultas para serviços externos.');
 
@@ -343,7 +390,7 @@ async function run() {
     status: 'PASS',
     parserCases: 14,
     fixtureQueries: { overdueWithDemand: overdue.count, overdueAnyDemand: allOverdue.count, criticalWithoutOrders: noOrders.count, weeklyShortage: weekly.count },
-    realDataQueries: { overdueWithDemand: actualOverdue.count, criticalWithoutOrders: actualNoOrder.count, week50Shortages: actualWeekly.count },
+    realDataQueries: { gabrielDemandNoOrder: actualGabriel.count, screwsWithDemand: actualScrews.count, overdueWithDemand: actualOverdue.count, criticalWithoutOrders: actualNoOrder.count, week50Shortages: actualWeekly.count },
     workbookSheets: reopened.worksheets.map(sheet => sheet.name),
     weeklyWorkbookSheets: weeklyBook.worksheets.map(sheet => sheet.name)
   }, null, 2));
