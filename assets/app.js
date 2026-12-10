@@ -9,6 +9,8 @@ let kanbanMinimumFilter = 'all';
 let PRODUCTION_MAP = { records: [], summary: {} };
 // Controla qual área do dashboard está aberta neste momento.
 let view = 'productionMap';
+let assistantChatHistory = [];
+let assistantChatCounter = 0;
 let analyst = 'all';
 let family = 'all';
 let obtentionType = 'all';
@@ -641,11 +643,11 @@ function overdueOrders(item) {
   return orderEntries(item).filter(entry => entry.overdue);
 }
 
-// Todo item com pedido aberto entra no acompanhamento, inclusive quando o estoque é zero.
+// O acompanhamento lista somente materiais com pedido quantitativo em mês anterior.
 function followUpItems(items = scopedItems()) {
   return items
     .map(item => ({ ...item, overdueOrders: overdueOrders(item) }))
-    .filter(item => hasOpenOrder(item));
+    .filter(item => item.overdueOrders.length > 0 && hasOpenOrder(item));
 }
 
 // Calcula a necessidade bruta de compra; a decisão operacional aplica prioridade à sugestão positiva.
@@ -1022,7 +1024,7 @@ function followUpRows(items) {
 function followUpView() {
   const items = followUpItems();
   const rows = followUpRows(items);
-  return `${filterBar()}<div class="view-title"><div><h2>Pedidos atrasados para acompanhamento</h2><p>Pedidos abertos em meses anteriores ao mês atual. Confirme o status com o time de compras.</p></div><button class="secondary-btn" id="back-to-overview">← Voltar à visão geral</button></div><div class="summary-strip"><div class="summary-box"><b class="danger">${fmt(items.length)}</b><span>Itens para acompanhamento</span></div><div class="summary-box"><b>${esc(currentMonthDate().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }))}</b><span>Mês de referência</span></div></div><div class="panel"><div class="panel-header"><h3>Lista de pedidos atrasados</h3><span>${fmt(items.length)} itens</span></div><div class="panel-body"><div class="toolbar"><input class="input" id="follow-up-search" placeholder="Pesquisar código, descrição ou analista" /></div><div id="follow-up-table"><div class="table-wrap"><table class="data-table"><thead><tr><th>Material</th><th>Analista</th><th>Estoque</th><th>Estoque máximo</th><th>Pedido em atraso</th><th>Situação</th></tr></thead><tbody>${rows || '<tr><td colspan="7" class="empty">Nenhum pedido de mês anterior encontrado.</td></tr>'}</tbody></table></div></div></div></div>`;
+  return `${filterBar()}<div class="view-title"><div><h2>Pedidos atrasados para acompanhamento</h2><p>Mostra somente materiais com pedido PED positivo em mês anterior ao atual. Itens sem pedido ficam fora. Confirme o recebimento com Compras.</p></div><button class="secondary-btn" id="back-to-overview">← Voltar à visão geral</button></div><div class="summary-strip"><div class="summary-box"><b class="danger">${fmt(items.length)}</b><span>Itens com pedido vencido</span></div><div class="summary-box"><b>${esc(currentMonthDate().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }))}</b><span>Mês de referência</span></div></div><div class="panel"><div class="panel-header"><h3>Lista de pedidos atrasados</h3><span>${fmt(items.length)} itens</span></div><div class="panel-body"><div class="toolbar"><input class="input" id="follow-up-search" placeholder="Pesquisar código, descrição ou analista" /></div><div id="follow-up-table"><div class="table-wrap"><table class="data-table"><thead><tr><th>Material</th><th>Analista</th><th>Estoque</th><th>Estoque máximo</th><th>Pedido em atraso</th><th>Situação</th></tr></thead><tbody>${rows || '<tr><td colspan="6" class="empty">Nenhum pedido de mês anterior encontrado.</td></tr>'}</tbody></table></div></div></div></div>`;
 }
 
 // Formata o valor máximo do eixo vertical sem sobrecarregar o gráfico.
@@ -1429,6 +1431,8 @@ function criticalItemsReportRows(weekKey) {
       en,
       pv: String(record.pv || record.pedidoVenda || en).trim(),
       usage: String(record.model || entry.model || '—').trim(),
+      weeklyReceiptQuantity: n(entry.order),
+      weeklyReceiptMonth: String(entry.orderMonth || ''),
       order,
       key: `${weekKey}::${en}::${entry.code}`
     };
@@ -1635,7 +1639,7 @@ function kanbanView() {
   const belowMinimum = rows.filter(row => row.belowMinimum === true).length;
   const pending = rows.filter(row => row.risk === 'Cadastro pendente').length;
   const categoryOptions = categories.map(category => `<option value="${esc(category)}" ${kanbanCategoryFilter === category ? 'selected' : ''}>${esc(category)}</option>`).join('');
-  return `<div class="view-title kanban-heading"><div><span class="eyebrow"></span><h2>KANBAM</h2><p></p></div><div class="date-pill">${fmt(rows.length)} artigos · ${fmt(categories.length)} categorias</div></div><div class="kanban-metrics"><div class="metric blue"><span>Artigos cadastrados</span><b>${fmt(rows.length)}</b></div><div class="metric red"><span>Críticos</span><b>${fmt(critical)}</b></div><div class="metric amber"><span>Com pedido em aberto</span><b>${fmt(orders)}</b></div><div class="metric purple"><span>Abaixo do mínimo</span><b>${fmt(belowMinimum)}</b></div><div class="metric gray"><span>Não localizados</span><b>${fmt(pending)}</b></div></div><div class="panel kanban-panel"><div class="toolbar kanban-filters"><input class="input" id="kanban-search" value="${esc(kanbanSearch)}" placeholder="Pesquisar código ou descrição" aria-label="Pesquisar no Kanban" /><select class="select" id="kanban-category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option>${categoryOptions}</select><select class="select" id="kanban-risk" aria-label="Filtrar situação"><option value="all">Todas as situações</option><option value="Crítico" ${kanbanRiskFilter === 'Crítico' ? 'selected' : ''}>Crítico</option><option value="Em atenção" ${kanbanRiskFilter === 'Em atenção' ? 'selected' : ''}>Em atenção</option><option value="Regular" ${kanbanRiskFilter === 'Regular' ? 'selected' : ''}>Regular</option><option value="Cadastro pendente" ${kanbanRiskFilter === 'Cadastro pendente' ? 'selected' : ''}>Cadastro pendente</option></select><select class="select" id="kanban-orders" aria-label="Filtrar pedidos"><option value="all">Pedidos: todos</option><option value="yes" ${kanbanOrderFilter === 'yes' ? 'selected' : ''}>Com pedido</option><option value="no" ${kanbanOrderFilter === 'no' ? 'selected' : ''}>Sem pedido</option></select><select class="select" id="kanban-minimum" aria-label="Filtrar mínimo"><option value="all">Mínimo: todos</option><option value="yes" ${kanbanMinimumFilter === 'yes' ? 'selected' : ''}>Abaixo do mínimo</option><option value="no" ${kanbanMinimumFilter === 'no' ? 'selected' : ''}>No mínimo ou acima</option></select><button class="secondary-btn" id="kanban-clear-filters" type="button">Limpar filtros</button><span class="kanban-result-count" id="kanban-result-count"></span></div>${pending ? `<p class="kanban-warning">${fmt(pending)} códigos do workbook não foram encontrados na Explosão carregada. O estoque e os pedidos não são presumidos; esses registos estão identificados como cadastro pendente.</p>` : ''}<div class="kanban-board" id="kanban-board"></div><p class="kanban-footnote">Os mínimos do workbook são aplicados por padrão. Um mínimo já editado neste navegador continua a prevalecer. Após actualizar ou importar uma nova Explosão, recarregue os dados: o catálogo permanece cadastrado e os valores são associados à base activa.</p></div>`;
+  return `<div class="view-title kanban-heading"><div><span class="eyebrow">Abastecimento de materiais</span><h2>KANBAM</h2><p>Catálogo cadastrado a partir do workbook. Estoque, pedidos e criticidade são recalculados com a Explosão carregada.</p></div><div class="date-pill">${fmt(rows.length)} artigos · ${fmt(categories.length)} categorias</div></div><div class="kanban-metrics"><div class="metric blue"><span>Artigos cadastrados</span><b>${fmt(rows.length)}</b></div><div class="metric red"><span>Críticos</span><b>${fmt(critical)}</b></div><div class="metric amber"><span>Com pedido em aberto</span><b>${fmt(orders)}</b></div><div class="metric purple"><span>Abaixo do mínimo</span><b>${fmt(belowMinimum)}</b></div><div class="metric gray"><span>Não localizados</span><b>${fmt(pending)}</b></div></div><div class="panel kanban-panel"><div class="toolbar kanban-filters"><input class="input" id="kanban-search" value="${esc(kanbanSearch)}" placeholder="Pesquisar código ou descrição" aria-label="Pesquisar no Kanban" /><select class="select" id="kanban-category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option>${categoryOptions}</select><select class="select" id="kanban-risk" aria-label="Filtrar situação"><option value="all">Todas as situações</option><option value="Crítico" ${kanbanRiskFilter === 'Crítico' ? 'selected' : ''}>Crítico</option><option value="Em atenção" ${kanbanRiskFilter === 'Em atenção' ? 'selected' : ''}>Em atenção</option><option value="Regular" ${kanbanRiskFilter === 'Regular' ? 'selected' : ''}>Regular</option><option value="Cadastro pendente" ${kanbanRiskFilter === 'Cadastro pendente' ? 'selected' : ''}>Cadastro pendente</option></select><select class="select" id="kanban-orders" aria-label="Filtrar pedidos"><option value="all">Pedidos: todos</option><option value="yes" ${kanbanOrderFilter === 'yes' ? 'selected' : ''}>Com pedido</option><option value="no" ${kanbanOrderFilter === 'no' ? 'selected' : ''}>Sem pedido</option></select><select class="select" id="kanban-minimum" aria-label="Filtrar mínimo"><option value="all">Mínimo: todos</option><option value="yes" ${kanbanMinimumFilter === 'yes' ? 'selected' : ''}>Abaixo do mínimo</option><option value="no" ${kanbanMinimumFilter === 'no' ? 'selected' : ''}>No mínimo ou acima</option></select><button class="secondary-btn" id="kanban-clear-filters" type="button">Limpar filtros</button><span class="kanban-result-count" id="kanban-result-count"></span></div>${pending ? `<p class="kanban-warning">${fmt(pending)} códigos do workbook não foram encontrados na Explosão carregada. O estoque e os pedidos não são presumidos; esses registos estão identificados como cadastro pendente.</p>` : ''}<div class="kanban-board" id="kanban-board"></div><p class="kanban-footnote">Os mínimos do workbook são aplicados por padrão. Um mínimo já editado neste navegador continua a prevalecer. Após actualizar ou importar uma nova Explosão, recarregue os dados: o catálogo permanece cadastrado e os valores são associados à base activa.</p></div>`;
 }
 
 function ordersItemsForMonth(base, month) {
@@ -2789,9 +2793,9 @@ function openProductionAlertDetail(id) {
 // Reconstrói o conteúdo da tela sempre que uma área ou filtro muda.
 function render() {
   if (!DATA) return;
-  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', kanban: 'KANBAM', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', productionAlerts: 'Aviso da produção' };
+  const titles = { productionMap: 'Mapa produtivo', overview: 'Visão geral', criticalItems: 'Itens críticos semanais', stock: 'Estoque', kanban: 'KANBAM', simulation: 'Simulação', history: 'Evolução do estoque', consumables: 'Consumíveis', pins: 'Pinos por modelo', modelNiguri: 'NIGURI dos modelos', cylinders: 'Cilindros por modelo', cabins: 'Cabines por modelo', sheetMetal: 'Chaparias', calfer: 'Estoque Calfer', purchaseProcess: 'Processo de compra', excess: 'Pedidos em excesso', followup: 'Acompanhamento', assistantChat: 'Chat local', productionAlerts: 'Aviso da produção' };
   $('#page-title').textContent = titles[view];
-  const pages = { productionMap: productionMapView, overview, criticalItems: criticalItemsView, stock: stockView, kanban: kanbanView, simulation, followup: followUpView, history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
+  const pages = { productionMap: productionMapView, overview, criticalItems: criticalItemsView, stock: stockView, kanban: kanbanView, simulation, followup: followUpView, assistantChat: () => window.PCPAssistantChat.renderView(assistantChatHistory), history: stockHistoryView, consumables: consumablesView, pins: pinsView, modelNiguri: modelNiguriView, cylinders: cylindersView, cabins: cabinsView, sheetMetal: sheetMetalView, calfer: calferView, purchaseProcess: renderPurchaseProcessPage, excess: excessView, productionAlerts: productionAlertsView };
   const renderPage = pages[view];
   if (typeof renderPage !== 'function') {
     $('#app').innerHTML = '<div class="panel empty">A vista selecionada não foi encontrada. Volte à Visão geral e tente novamente.</div>';
@@ -2906,9 +2910,75 @@ function bindView() {
       const query = ($('#follow-up-search').value || '').toLowerCase();
       const items = followUpItems().filter(item => `${item.code} ${item.description} ${item.analyst || ''}`.toLowerCase().includes(query));
       const target = $('#follow-up-table tbody');
-      if (target) target.innerHTML = followUpRows(items) || '<tr><td colspan="5" class="empty">Nenhum item encontrado.</td></tr>';
+      if (target) target.innerHTML = followUpRows(items) || '<tr><td colspan="6" class="empty">Nenhum pedido vencido encontrado.</td></tr>';
       bindMaterialButtons();
     };
+  }
+
+  if (view === 'assistantChat') {
+    const chat = window.PCPAssistantChat;
+    const form = $('#assistant-chat-form');
+    const input = $('#assistant-chat-question');
+    const makeContext = () => ({
+      items: DATA?.items || [],
+      today: new Date(),
+      totalDemand,
+      hasOpenOrder,
+      getOverdueOrders: overdueOrders,
+      isPurchased: isPurchasedMaterial,
+      configuredMinimum,
+      suggestedPurchase,
+      risk,
+      weekOptions: criticalItemsWeekOptions(),
+      getWeeklyRows: criticalItemsReportRows
+    });
+    const submitQuestion = question => {
+      const text = String(question || '').trim();
+      if (!text || !chat) return;
+      const result = chat.evaluate(text, makeContext());
+      assistantChatHistory.push({ id: `chat-${Date.now()}-${++assistantChatCounter}`, question: text, result });
+      assistantChatHistory = assistantChatHistory.slice(-8);
+      render();
+      requestAnimationFrame(() => {
+        const history = $('#assistant-chat-history');
+        if (history) history.scrollTop = history.scrollHeight;
+      });
+    };
+    if (form) form.onsubmit = event => { event.preventDefault(); submitQuestion(input?.value); };
+    if (input) input.onkeydown = event => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        form?.requestSubmit();
+      }
+    };
+    document.querySelectorAll('[data-chat-prompt]').forEach(button => button.onclick = () => submitQuestion(button.dataset.chatPrompt));
+    document.querySelectorAll('[data-chat-more]').forEach(button => button.onclick = () => {
+      const entry = assistantChatHistory.find(item => item.id === button.dataset.chatMore);
+      if (!entry) return;
+      entry.result.visibleCount = (entry.result.visibleCount || 50) + 50;
+      render();
+    });
+    document.querySelectorAll('[data-chat-export]').forEach(button => button.onclick = async () => {
+      const entry = assistantChatHistory.find(item => item.id === button.dataset.chatExport);
+      if (!entry) return;
+      button.disabled = true;
+      try {
+        const buffer = await chat.buildWorkbook(entry.result, window.ExcelJS);
+        const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const slug = entry.result.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        link.href = url;
+        link.download = `consulta-${slug}-${new Date().toISOString().slice(0, 10)}.xlsx`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (error) {
+        console.error('Falha ao exportar consulta do chat local.', error);
+        alert('Não foi possível gerar o Excel desta consulta. Tente novamente.');
+      } finally {
+        button.disabled = false;
+      }
+    });
   }
 
   if (view === 'excess') {

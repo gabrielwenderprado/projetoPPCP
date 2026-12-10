@@ -1,0 +1,355 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const chat = require('../assets/assistant-chat.js');
+const ExcelJS = require('../assets/exceljs.min.js');
+const { buildCriticalWeekRows } = require('../assets/critical-items.js');
+
+const root = path.resolve(__dirname, '..');
+const numeric = value => {
+  const out = Number(value || 0);
+  return Number.isFinite(out) ? out : 0;
+};
+
+function makeFixtureContext() {
+  const items = [
+    {
+      code: 'MAT-ATRASADO', description: 'Material atrasado com demanda', analyst: 'ANA', family: 'Mecânica',
+      obtentionType: 'Comprado', unit: 'UN', stock: 4, safety: 2, stockMax: 20, stockValue: 80,
+      demands: { 'DEM 12/2026': 9 }, orders: { 'PED 11/2026': 3 }, colocarSC: 'SIM',
+      obtention: [{ request: '0000001234', quantity: 3, plannedDate: '2026-11-25', status: 'AP', purchaseOrder: 'PC-44' }]
+    },
+    {
+      code: 'MAT-ATRASADO-SEM-DEMANDA', description: 'Pedido antigo sem demanda', analyst: 'BIA',
+      obtentionType: 'Comprado', unit: 'UN', stock: 5, safety: 0, demands: {}, orders: { 'PED 10/2026': 7 }, obtention: []
+    },
+    {
+      code: 'MAT-PEDIDO-FUTURO', description: 'Pedido futuro com demanda', analyst: 'CAIO',
+      obtentionType: 'Comprado', unit: 'UN', stock: 0, safety: 0, demands: { 'DEM 12/2026': 4 }, orders: { 'PED 12/2026': 5 }, obtention: []
+    },
+    {
+      code: 'MAT-CRITICO-SEM-PEDIDO', description: 'Crítico comprado sem pedido', analyst: 'DANI',
+      obtentionType: 'Comprado', unit: 'UN', stock: 1, safety: 0, stockMax: 10, stockValue: 10,
+      demands: { 'DEM 12/2026': 6 }, orders: {}, obtention: []
+    },
+    {
+      code: 'MAT-REGULAR-SEM-PEDIDO', description: 'Regular sem pedido', analyst: 'ELI',
+      obtentionType: 'Comprado', unit: 'UN', stock: 30, safety: 1, demands: { 'DEM 12/2026': 2 }, orders: {}, obtention: []
+    },
+    {
+      code: 'MAT-PEDIDO-ZERO', description: 'Pedido antigo zerado', analyst: 'ISA',
+      obtentionType: 'Comprado', unit: 'UN', stock: 20, safety: 0, demands: { 'DEM 12/2026': 1 }, orders: { 'PED 11/2026': 0 }, obtention: []
+    },
+    {
+      code: 'MAT-FABRICADO-CRITICO', description: 'Fabricado não vai para compras', analyst: 'FAB',
+      obtentionType: 'Fabricado', unit: 'UN', stock: 0, safety: 0, demands: { 'DEM 12/2026': 5 }, orders: {}, obtention: []
+    }
+  ];
+  return {
+    items,
+    today: new Date(2026, 11, 10, 12),
+    totalDemand: item => Object.values(item.demands || {}).reduce((sum, value) => sum + numeric(value), 0),
+    hasOpenOrder: item => Object.values(item.orders || {}).some(value => numeric(value) > 0),
+    getOverdueOrders: item => Object.entries(item.orders || {}).filter(([label, value]) => {
+      const match = String(label).match(/(\d{2})\/(\d{4})/);
+      return numeric(value) > 0 && match && new Date(Number(match[2]), Number(match[1]) - 1, 1) < new Date(2026, 11, 1);
+    }).map(([month, quantity]) => ({ month, quantity: numeric(quantity), overdue: true })),
+    isPurchased: item => /^comprado/i.test(String(item.obtentionType || '')),
+    configuredMinimum: item => numeric(item.safety),
+    suggestedPurchase: (item, demand) => Math.max(0, numeric(demand) + numeric(item.safety) - numeric(item.stock)),
+    risk: (item, demand) => {
+      const order = Object.values(item.orders || {}).some(value => numeric(value) > 0);
+      if (numeric(demand) <= 0) return ['Regular', 'green'];
+      if (numeric(item.stock) <= 0) return ['Crítico', 'red'];
+      if (order) return ['Em atenção', 'amber'];
+      return numeric(item.stock) < numeric(demand) ? ['Crítico', 'red'] : ['Regular', 'green'];
+    },
+    weekOptions: [{ key: 'week-50-2026', week: 50, year: 2026, label: 'Semana 50 · 2026' }],
+    getWeeklyRows: () => [{
+      record: { en: 'EN000050', pv: 'PV-50', client: 'Cliente teste', model: 'Modelo 10S', productionStatus: 'EM PRODUÇÃO' },
+      en: 'EN000050', pv: 'PV-50', usage: 'Modelo 10S', model: 'Modelo 10S', date: '2026-12-08',
+      item: items[3], code: items[3].code, required: 4, stock: 1, orderMonth: 'PED 12/2026',
+      weeklyReceiptQuantity: 1, balanceWithOrder: -2,
+      order: { request: '0000001234', quantity: 3, purchaseOrder: 'PC-44', deliveryDate: '2026-12-12' }
+    }]
+  };
+}
+
+function assertIntent(question, intent, expected = {}) {
+  const parsed = chat.parseQuestion(question);
+  assert.equal(parsed.intent, intent, `Pergunta: ${question}`);
+  Object.entries(expected).forEach(([key, value]) => assert.equal(parsed[key], value, `${key} na pergunta: ${question}`));
+  return parsed;
+}
+
+function weekKey(date) {
+  const d = new Date(`${date.slice(0, 10)}T12:00:00Z`);
+  const weekday = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() - weekday + 1);
+  return `${d.getUTCFullYear()}-${d.getUTCMonth()}-${d.getUTCDate()}`;
+}
+
+function weekInfo(date) {
+  const d = new Date(`${date.slice(0, 10)}T12:00:00Z`);
+  const day = d.getUTCDay() || 7;
+  const thursday = new Date(d);
+  thursday.setUTCDate(thursday.getUTCDate() + (4 - day));
+  const year = thursday.getUTCFullYear();
+  const jan1 = new Date(Date.UTC(year, 0, 1));
+  const week = Math.ceil((((thursday - jan1) / 86400000) + 1) / 7);
+  return { key: weekKey(date), week, year, label: `Semana ${String(week).padStart(2, '0')} · ${year}` };
+}
+
+function applyRuntimePlanMonthDemands(data, planMonth, cabins) {
+  const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const structureNames = Object.keys(data.models || {});
+  const aliases = {
+    '13': '13ldi-46kv', '13ldi': '13ldi-46kv', '1369': '13-69kv', '1369kv': '13-69kv',
+    '13lddi': '13-69kv', '18': '18lddi', 'guindaste16': 'guin-16T', 'guindaste25': 'guin-25T',
+    'guindate25': 'guin-25T', 'guindaste45': 'guin-45', 'guindaste21': '21T',
+    'guindaste30t': '30-T', 'guindaste12': '12-T', 'guindaste75': '7T'
+  };
+  const craneAliases = { '7': '7T', '12': '12-T', '16': 'guin-16T', '21': '21T', '25': 'guin-25T', '30': '30-T', '35': 'guin-35T', '45': 'guin-45' };
+  const cabinAliases = {
+    'cabine4lugar': '4 LUGAR', 'cabine6lugar': '6 LUGAR',
+    'cabine6lugarcombanheiro': '6 LUGAR C/ BANHEIRO', 'cabine8lugar': '8 LUGAR'
+  };
+  const structureFor = model => {
+    const normalized = normalize(model);
+    const crane = normalized.match(/^(?:guindaste|guindate)(\d+)/);
+    const craneBase = crane ? Object.keys(craneAliases).sort((a, b) => b.length - a.length).find(prefix => crane[1].startsWith(prefix)) : '';
+    const preferred = aliases[normalized] || (craneBase ? craneAliases[craneBase] : model);
+    if (data.models?.[preferred]) return data.models[preferred];
+    const exact = structureNames.find(name => normalize(name) === normalize(preferred));
+    const fuzzy = exact || structureNames.find(name => normalize(name).includes(normalized))
+      || structureNames.find(name => normalized && normalized.includes(normalize(name)));
+    if (fuzzy) return data.models[fuzzy];
+    const cabinName = cabinAliases[normalized] || (cabins.models || []).find(name => normalize(name) === normalized);
+    return cabinName ? (cabins.items || []).map(item => ({
+      ...item, quantity: numeric(item.modelNeeds?.[cabinName])
+    })).filter(item => item.quantity > 0) : [];
+  };
+
+  const periods = Array.isArray(planMonth.periods) ? planMonth.periods : [];
+  const demandByCode = new Map();
+  (planMonth.models || []).forEach(modelEntry => {
+    const quantities = periods.map(period => numeric(modelEntry.quantidades?.[period.key] ?? modelEntry.quantidades?.[period.month]));
+    if (!quantities.some(quantity => quantity > 0)) return;
+    const components = structureFor(modelEntry.modelo);
+    if (!components.length) return;
+    periods.forEach((period, index) => {
+      const plannedMachines = quantities[index];
+      if (!plannedMachines) return;
+      components.forEach(component => {
+        const code = String(component.code || '').trim();
+        if (!code) return;
+        const byPeriod = demandByCode.get(code) || {};
+        byPeriod[period.key] = numeric(byPeriod[period.key]) + numeric(component.quantity) * plannedMachines;
+        demandByCode.set(code, byPeriod);
+      });
+    });
+  });
+  data.items.forEach(item => {
+    const planned = demandByCode.get(String(item.code)) || {};
+    item.demands = Object.fromEntries(periods.map(period => [`DEM ${period.key}`, numeric(planned[period.key])]));
+  });
+}
+
+function createRealDataContext() {
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'data/explosao.json'), 'utf8'));
+  const planMonth = JSON.parse(fs.readFileSync(path.join(root, 'data/plano-mes.json'), 'utf8'));
+  const cabins = JSON.parse(fs.readFileSync(path.join(root, 'data/cabines.json'), 'utf8'));
+  applyRuntimePlanMonthDemands(data, planMonth, cabins);
+  const map = JSON.parse(fs.readFileSync(path.join(root, 'data/mapa-produtivo.json'), 'utf8'));
+  const plan = JSON.parse(fs.readFileSync(path.join(root, 'data/plano-anual.json'), 'utf8'));
+  const planByEN = new Map((plan.rows || []).map(row => [String(row.pedido || '').trim().toUpperCase(), row]));
+  const itemByCode = new Map((data.items || []).map(item => [String(item.code || '').trim(), item]));
+  const scheduleDate = row => {
+    const annual = planByEN.get(String(row.en || '').trim().toUpperCase());
+    return String(annual?.data || row.finalDate || row.date || '').slice(0, 10);
+  };
+  const modelFor = row => {
+    const annual = planByEN.get(String(row.en || '').trim().toUpperCase());
+    if (annual?.modelo && data.models?.[annual.modelo]) return annual.modelo;
+    const raw = String(annual?.modelo || row.model || '').trim();
+    const candidate = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const exact = Object.keys(data.models || {}).find(key => key.toLowerCase().replace(/[^a-z0-9]/g, '') === candidate);
+    if (exact) return exact;
+    const sky = raw.match(/(?:skycity|skyritz)?\s*(\d{1,2})\s*([a-z]{1,4})/i);
+    if (sky) {
+      const compact = `${sky[1]}${sky[2]}`.toLowerCase();
+      return Object.keys(data.models || {}).find(key => {
+        const normalized = key.toLowerCase().replace(/[^a-z0-9]/g, '');
+        return normalized === compact || normalized.startsWith(compact);
+      }) || '';
+    }
+    return annual?.modelo || '';
+  };
+  const excluded = value => ['ENTREGUE', 'VITRINI', 'VITRINE'].includes(String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim());
+  const stagesComplete = row => {
+    const stages = Array.isArray(row?.stages) ? row.stages : [];
+    const required = ['montagem final', 'maquina', 'integracao'];
+    if (!stages.length || !stages.every(stage => stage.completed === true)) return false;
+    return required.every(name => stages.some(stage => String(stage.name || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(name) && stage.completed === true));
+  };
+  const orderForMonth = (item, row) => {
+    const date = String(row.finalDate || row.date || '').slice(0, 10);
+    const month = date.slice(5, 7); const year = date.slice(0, 4);
+    const exact = `PED ${month}/${year}`; const monthly = `PED ${month}`;
+    const key = Object.keys(item.orders || {}).find(value => value.trim().toUpperCase() === exact)
+      || Object.keys(item.orders || {}).find(value => value.trim().toUpperCase() === monthly);
+    return { key: key || exact, quantity: numeric(item.orders?.[key]) };
+  };
+  const weekOptionsMap = new Map();
+  (map.records || []).forEach(row => {
+    const date = scheduleDate(row);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) weekOptionsMap.set(weekInfo(date).key, weekInfo(date));
+  });
+  const weekOptions = [...weekOptionsMap.values()].sort((a, b) => a.key.localeCompare(b.key));
+  const fixedToday = new Date(2026, 11, 10, 12);
+  const context = makeFixtureContext();
+  context.items = data.items;
+  context.today = fixedToday;
+  context.totalDemand = item => Object.values(item.demands || {}).reduce((sum, value) => sum + numeric(value), 0);
+  context.hasOpenOrder = item => Object.values(item.orders || {}).some(value => numeric(value) > 0);
+  context.getOverdueOrders = item => Object.entries(item.orders || {}).filter(([label, value]) => {
+    const match = String(label).match(/(\d{2})\/(\d{4})/);
+    return numeric(value) > 0 && match && new Date(Number(match[2]), Number(match[1]) - 1, 1) < new Date(2026, 11, 1);
+  }).map(([month, quantity]) => ({ month, quantity: numeric(quantity), overdue: true }));
+  context.isPurchased = item => /^comprado(?:\s|$)/i.test(String(item.obtentionType || '').trim());
+  context.configuredMinimum = item => numeric(item.safety);
+  context.suggestedPurchase = (item, demand) => Math.max(0, numeric(demand) + numeric(item.safety) - numeric(item.stock));
+  context.risk = (item, demand) => {
+    const hasOrder = Object.values(item.orders || {}).some(value => numeric(value) > 0);
+    if (numeric(demand) <= 0) return ['Regular', 'green'];
+    if (numeric(item.stock) <= 0) return ['Crítico', 'red'];
+    if (hasOrder) return ['Em atenção', 'amber'];
+    return numeric(item.stock) < numeric(demand) ? ['Crítico', 'red'] : ['Regular', 'green'];
+  };
+  context.weekOptions = weekOptions;
+  context.getWeeklyRows = key => buildCriticalWeekRows({
+    records: map.records || [], weekKey: key, getScheduleDate: scheduleDate, getWeekKey: weekKey,
+    getModel: modelFor, getComponents: model => data.models?.[model] || [],
+    getItem: code => itemByCode.get(String(code || '').trim()),
+    isPurchased: context.isPurchased,
+    orderForMonth,
+    isExcluded: row => excluded(row.productionStatusNormalized || row.productionStatus),
+    isStagesComplete: stagesComplete,
+    isDismissed: () => false
+  }).map(row => ({
+    ...row,
+    en: String(row.record?.en || '').trim().toUpperCase(),
+    pv: String(row.record?.pv || row.record?.pedidoVenda || row.record?.en || '').trim(),
+    usage: String(row.record?.model || row.model || '').trim(),
+    weeklyReceiptQuantity: numeric(row.order),
+    weeklyReceiptMonth: String(row.orderMonth || ''),
+    order: { request: '', quantity: 0, purchaseOrder: '', deliveryDate: '' }
+  }));
+  return context;
+}
+
+async function run() {
+  assertIntent('Me liste os itens que vão faltar pra semana 50', 'weekly_shortage');
+  assertIntent('O que vai faltar na S50/2026?', 'weekly_shortage');
+  assertIntent('Quais peças vão faltar na semana S50?', 'weekly_shortage');
+  assertIntent('Quais materiais críticos da semana 50?', 'weekly_shortage');
+  assertIntent('Itens que estão em atraso e têm demanda para mandar ao time de compras', 'overdue', { requireDemand: true });
+  assertIntent('Materiais com previsão vencida e consumo', 'overdue', { requireDemand: true });
+  assertIntent('Liste pedidos vencidos', 'overdue', { requireDemand: false });
+  assertIntent('Quais itens críticos estão sem pedidos?', 'critical_without_orders');
+  assertIntent('Críticos sem pedidos', 'critical_without_orders');
+  assertIntent('Materiais com demanda e sem pedido', 'demand_without_orders');
+  assertIntent('O que falta na semana 52?', 'weekly_shortage');
+  assertIntent('Qual semana 50?', 'week_clarification');
+  assertIntent('Itens críticos', 'critical_items');
+  assertIntent('Me mostre o estoque', 'unknown');
+
+  const fixture = makeFixtureContext();
+  const overdue = chat.evaluate('Quais itens atrasados têm demanda?', fixture);
+  assert.equal(overdue.count, 1);
+  assert.equal(overdue.items[0].code, 'MAT-ATRASADO');
+  assert.match(overdue.items[0].display.pending, /PED 11\/2026/);
+  assert.match(overdue.items[0].details['Registros de obtenção (SC, quantidade, data prevista, status e pedido de compra)'], /PC-44/);
+
+  const allOverdue = chat.evaluate('Liste os materiais em atraso', fixture);
+  assert.equal(allOverdue.count, 2, 'Pedidos antigos sem demanda ainda aparecem quando a pergunta não exige demanda.');
+  assert.equal(allOverdue.items.some(item => item.code === 'MAT-PEDIDO-FUTURO'), false, 'Pedido futuro não deve aparecer como vencido.');
+
+  const noOrders = chat.evaluate('Liste os itens críticos sem pedidos', fixture);
+  assert.deepEqual(noOrders.items.map(item => item.code), ['MAT-CRITICO-SEM-PEDIDO']);
+  assert.equal(noOrders.items.some(item => item.code === 'MAT-FABRICADO-CRITICO'), false, 'Material fabricado não deve entrar na lista de compras.');
+  const demandNoOrder = chat.evaluate('Materiais com demanda e sem pedido', fixture);
+  assert.ok(demandNoOrder.items.some(item => item.code === 'MAT-PEDIDO-ZERO'), 'Pedido de quantidade zero não deve contar como pedido aberto.');
+  assert.equal(chat.evaluate('Itens críticos sem pedido', { ...fixture, items: [] }).count, 0);
+
+  const weekly = chat.evaluate('Me liste o que vai faltar na semana 50', fixture);
+  assert.equal(weekly.week.year, 2026);
+  assert.equal(weekly.count, 1);
+  assert.equal(weekly.items[0].en, 'EN000050');
+  assert.equal(weekly.items[0].receiptQuantity, 1);
+  assert.equal(weekly.items[0].shortageQuantity, 2);
+
+  const emptyWeek = chat.evaluate('Faltas da semana 52', { ...fixture, weekOptions: fixture.weekOptions, getWeeklyRows: () => [] });
+  assert.equal(emptyWeek.count, 0);
+  assert.match(emptyWeek.emptyMessage, /Semana 52/);
+  assert.equal(chat.evaluate('O que vai faltar?', fixture).intent, 'weekly_missing_week');
+
+  const actualContext = createRealDataContext();
+  const actualOverdue = chat.evaluate('Me liste os itens em atraso que têm demanda para Compras', actualContext);
+  assert.ok(actualOverdue.count > 0, 'A base real deve conter pelo menos um pedido de mês anterior com demanda.');
+  assert.equal(actualOverdue.count, 373, 'A contagem deve usar a demanda sincronizada do Plano Mês, como no dashboard.');
+  assert.ok(actualOverdue.items.every(item => item.demandTotal > 0 && item.overdueOrdersText !== '—'));
+  const actualNoOrder = chat.evaluate('Itens críticos sem pedido', actualContext);
+  assert.equal(actualNoOrder.count, 357, 'A contagem de itens críticos sem pedido deve refletir a demanda sincronizada do Plano Mês.');
+  assert.ok(actualNoOrder.items.every(item => item.hasOrder === false && item.obtentionType.toLowerCase().startsWith('comprado')));
+  const option50 = actualContext.weekOptions.find(option => option.week === 50 && option.year === 2026);
+  assert.ok(option50, 'O Mapa Produtivo deve oferecer a semana 50 de 2026.');
+  const actualWeekly = chat.evaluate('O que vai faltar na semana 50?', actualContext);
+  assert.equal(actualWeekly.week.key, option50.key);
+  assert.equal(actualWeekly.count, actualContext.getWeeklyRows(option50.key).length);
+  assert.ok(actualWeekly.items.every(item => item.code && item.en && item.required > 0));
+
+  const buffer = await chat.buildWorkbook(overdue, ExcelJS);
+  const reopened = new ExcelJS.Workbook();
+  await reopened.xlsx.load(buffer);
+  assert.equal(reopened.worksheets[0].name, 'Pedidos vencidos');
+  assert.equal(reopened.worksheets[0].getCell('A4').value, 'Código');
+  assert.equal(reopened.worksheets[0].getCell('A5').value, 'MAT-ATRASADO');
+  assert.ok(reopened.getWorksheet('Registros de obtenção'), 'O Excel deve incluir a aba de solicitações/recebimentos detalhados.');
+  assert.equal(reopened.getWorksheet('Registros de obtenção').getCell('A2').value, 'MAT-ATRASADO');
+
+  const weeklyBuffer = await chat.buildWorkbook(actualWeekly, ExcelJS);
+  const weeklyBook = new ExcelJS.Workbook();
+  await weeklyBook.xlsx.load(weeklyBuffer);
+  assert.equal(weeklyBook.worksheets[0].name, 'Faltas semanais');
+  assert.equal(weeklyBook.worksheets[0].getCell('A4').value, 'EN');
+  assert.equal(weeklyBook.worksheets[0].rowCount, actualWeekly.count + 4);
+
+  const appSource = fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8');
+  assert.match(appSource, /\.filter\(item => item\.overdueOrders\.length > 0 && hasOpenOrder\(item\)\)/, 'Follow-up deve filtrar pedido vencido e pedido existente.');
+  assert.match(appSource, /syncPlanMonthDemands\(\);/, 'A demanda consultada deve ser sincronizada com o Plano Mês antes da renderização.');
+  assert.match(appSource, /assistantChat: \(\) => window\.PCPAssistantChat\.renderView/, 'A navegação deve apontar para a vista do chat.');
+  const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(htmlSource, /data-view="assistantChat"/, 'A navegação deve exibir Chat local.');
+  assert.match(htmlSource, /assets\/assistant-chat\.js[\s\S]*assets\/app\.js/, 'O módulo do chat deve carregar antes do app.js.');
+  const workerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
+  assert.match(workerSource, /assistant-chat\.js\?v=20261210-chat-v1/, 'O service worker deve armazenar o módulo do chat offline.');
+  const chatSource = fs.readFileSync(path.join(root, 'assets/assistant-chat.js'), 'utf8');
+  assert.doesNotMatch(chatSource, /\b(fetch|XMLHttpRequest|WebSocket)\b/, 'O chat não deve enviar consultas para serviços externos.');
+
+  console.log(JSON.stringify({
+    status: 'PASS',
+    parserCases: 14,
+    fixtureQueries: { overdueWithDemand: overdue.count, overdueAnyDemand: allOverdue.count, criticalWithoutOrders: noOrders.count, weeklyShortage: weekly.count },
+    realDataQueries: { overdueWithDemand: actualOverdue.count, criticalWithoutOrders: actualNoOrder.count, week50Shortages: actualWeekly.count },
+    workbookSheets: reopened.worksheets.map(sheet => sheet.name),
+    weeklyWorkbookSheets: weeklyBook.worksheets.map(sheet => sheet.name)
+  }, null, 2));
+}
+
+run().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

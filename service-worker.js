@@ -1,6 +1,6 @@
-const CACHE_NAME = 'dashboard-estoque-v28-kanban';
+const CACHE_NAME = 'dashboard-estoque-v29-local-chat';
 const APP_FILES = [
-  './', './index.html', './assets/exceljs.min.js?v=4.4.0', './assets/explosion-import.js?v=20261201-excel-import-v1', './assets/critical-items.js?v=20261202-critical-weeks-v1', './assets/kanban.js?v=20261207-kanban-v1', './assets/app.js?v=20261207-kanban-v1', './assets/styles.css',
+  './', './index.html', './assets/exceljs.min.js?v=4.4.0', './assets/explosion-import.js?v=20261201-excel-import-v1', './assets/critical-items.js?v=20261202-critical-weeks-v1', './assets/kanban.js?v=20261207-kanban-v1', './assets/assistant-chat.js?v=20261210-chat-v1', './assets/app.js?v=20261210-chat-v1', './assets/styles.css',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './data/explosao.json', './data/mapa-produtivo.json', './data/plano-mes.json', './data/programacao-modelos.json', './data/chaparias.json',
   './data/cabines.json', './data/pinos.json', './data/cilindros.json', './data/plano-anual.json',
