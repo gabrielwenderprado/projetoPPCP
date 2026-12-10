@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-08-12-2026 (1).xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-10-12-2026.xlsm",
   "sourceSheet": "cilindros",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10",
   "models": [
     "18LDDI",
     "13",
@@ -322,7 +322,7 @@
       "code": "01.01.10.0000084361",
       "description": "CILINDRO HIDRAULICO INFERIOR SKYRITZ 13L/LD/LDI",
       "unit": "UN",
-      "stock": 361,
+      "stock": 357,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 1,
@@ -356,7 +356,7 @@
       "code": "01.01.10.0000085209",
       "description": "CILINDRO HIDRAULICO SUPERIOR SKYCITY 18",
       "unit": "UN",
-      "stock": 11,
+      "stock": 8,
       "modelNeeds": {
         "18LDDI": 1,
         "13": 0,

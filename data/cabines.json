@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-08-12-2026 (1).xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-10-12-2026.xlsm",
   "sourceSheet": "cabines",
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10",
   "models": [
     "4 LUGAR",
     "6 LUGAR",
@@ -41,7 +41,7 @@
       "code": "01.02.02.0000000012",
       "description": "ARRUELA LISA MEDIA M8 X 17 X 1,60MM ZINCADO BRANCO DIN 125 A",
       "unit": "UN",
-      "stock": 6267,
+      "stock": 0,
       "modelNeeds": {
         "4 LUGAR": 16,
         "6 LUGAR": 60,
@@ -55,7 +55,7 @@
       "code": "01.02.01.0000000113",
       "description": "PARAFUSO SEXTAVADO M8 X 1,25 X 25MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
       "unit": "UN",
-      "stock": 4950,
+      "stock": 4350,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 52,
@@ -69,7 +69,7 @@
       "code": "01.02.01.0000000059",
       "description": "PARAFUSO SEXTAVADO M10 X 1,50 X 30MM CLASSE 8.8 ROSCA INTEIRA ZINCADO BRANCO DIN 933",
       "unit": "UN",
-      "stock": 5848,
+      "stock": 4257,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 58,
@@ -83,7 +83,7 @@
       "code": "01.02.02.0000000010",
       "description": "ARRUELA LISA MEDIA M10 X 21 X 2,00MM ZINCADO BRANCO DIN 125 A",
       "unit": "UN",
-      "stock": 0,
+      "stock": 6000,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 58,
@@ -111,7 +111,7 @@
       "code": "01.02.01.0000000024",
       "description": "PARAFUSO SEXTAVADO AUTO PERFURANTE 1/4 X 1\" (6,35X1,75X25MM) ROSCA INTEIRA ZINCADO BRANCO",
       "unit": "UN",
-      "stock": 2000,
+      "stock": 1600,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 45,
@@ -125,7 +125,7 @@
       "code": "01.02.03.0000000034",
       "description": "PORCA SEXTAVADA COMUM M8 X 1,25MM CLASSE 8 ZINCADO BRANCO DIN 934",
       "unit": "UN",
-      "stock": 4800,
+      "stock": 4785,
       "modelNeeds": {
         "4 LUGAR": 24,
         "6 LUGAR": 18,
@@ -195,7 +195,7 @@
       "code": "01.02.03.0000000029",
       "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M10 X 1,50MM CLASSE 8 ZINCADO BRANCO DIN 985",
       "unit": "UN",
-      "stock": 5800,
+      "stock": 3800,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 30,
@@ -209,7 +209,7 @@
       "code": "01.02.03.0000000074",
       "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M8 X 1,25MM CLASSE 8 ZINCADO BRANCO DIN 985",
       "unit": "UN",
-      "stock": 7000,
+      "stock": 6000,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 20,
@@ -237,7 +237,7 @@
       "code": "01.02.02.0000000060",
       "description": "ARRUELA M8 X 24 X 8,40MM DIN 9021",
       "unit": "UN",
-      "stock": 368,
+      "stock": 338,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 24,
@@ -265,7 +265,7 @@
       "code": "01.02.03.0000000040",
       "description": "PORCA SEXTAVADA COMUM M10 X 1,50MM CLASSE 8 ZINCADO BRANCO DIN 934",
       "unit": "UN",
-      "stock": 1235,
+      "stock": 517,
       "modelNeeds": {
         "4 LUGAR": 12,
         "6 LUGAR": 16,
@@ -447,7 +447,7 @@
       "code": "01.02.02.0000000014",
       "description": "ARRUELA LISA MEDIA M6 X 12,50 X 1,60MM ZINCADO BRANCO DIN 125 A",
       "unit": "UN",
-      "stock": 117032,
+      "stock": 153002,
       "modelNeeds": {
         "4 LUGAR": 0,
         "6 LUGAR": 8,
