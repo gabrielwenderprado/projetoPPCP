@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-10-12-2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-11-12-2026 (1).xlsm",
   "sourceSheet": "cilindros",
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-11",
   "models": [
     "18LDDI",
     "13",
@@ -16,7 +16,7 @@
       "code": "01.01.10.0000018380",
       "description": "CILINDRO HIDRAULICO SAPATA SKYRITZ",
       "unit": "UN",
-      "stock": 685,
+      "stock": 665,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 2,
@@ -152,7 +152,7 @@
       "code": "01.01.10.0000078125",
       "description": "CILINDRO HIDRAULICO EXTENSIVO SKYCITY 13AT",
       "unit": "UN",
-      "stock": 31,
+      "stock": 30,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -203,7 +203,7 @@
       "code": "01.01.10.0000083466",
       "description": "CILINDRO SUPERIOR - SKYCITY 10",
       "unit": "UN",
-      "stock": 105,
+      "stock": 135,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -220,7 +220,7 @@
       "code": "01.01.10.0000083467",
       "description": "CILINDRO INFERIOR - SKYCITY 10",
       "unit": "UN",
-      "stock": 70,
+      "stock": 100,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -254,7 +254,7 @@
       "code": "01.01.10.0000083972",
       "description": "CILINDRO HIDRAULICO NIVELAMENTO MESTRE SKYCITY 13AT",
       "unit": "UN",
-      "stock": 32,
+      "stock": 31,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -271,7 +271,7 @@
       "code": "01.01.10.0000083973",
       "description": "CILINDRO HIDRAULICO NIVELAMENTO ESCRAVO SKYCITY 13AT",
       "unit": "UN",
-      "stock": 34,
+      "stock": 33,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
