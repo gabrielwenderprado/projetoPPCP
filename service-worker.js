@@ -1,7 +1,7 @@
-const CACHE_NAME = 'dashboard-estoque-v32-next-ai-weekly-report';
+const CACHE_NAME = 'dashboard-estoque-v36-next-ai-weekly-critical-notices';
 const APP_FILES = [
-  './', './index.html', './assets/exceljs.min.js?v=4.4.0', './assets/explosion-import.js?v=20261201-excel-import-v1', './assets/critical-items.js?v=20261202-critical-weeks-v1', './assets/kanban.js?v=20261207-kanban-v1', './assets/assistant-question-bank.js?v=20261210-next-ai-v4', './assets/assistant-chat.js?v=20261210-next-ai-v4', './assets/app.js?v=20261210-next-ai-v4', './assets/styles.css',
-  './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  './', './index.html', './assets/exceljs.min.js?v=4.4.0', './assets/explosion-import.js?v=20261201-excel-import-v1', './assets/critical-items.js?v=20261202-critical-weeks-v1', './assets/kanban.js?v=20261207-kanban-v1', './assets/plan-month-demand.js?v=20261211-plan-demand-v1', './assets/assistant-question-bank.js?v=20261211-next-ai-v6', './assets/assistant-chat.js?v=20261211-next-ai-v7', './assets/app.js?v=20261211-next-ai-v8', './assets/styles.css',
+  './manifest.webmanifest', './NEXT%20-%20Logo_edited.avif', './icons/icon-192.png', './icons/icon-512.png',
   './data/explosao.json', './data/mapa-produtivo.json', './data/plano-mes.json', './data/programacao-modelos.json', './data/chaparias.json',
   './data/cabines.json', './data/pinos.json', './data/cilindros.json', './data/plano-anual.json',
   './data/historico-estoque.json', './data/consumiveis.json', './data/kanban-catalog.json'

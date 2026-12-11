@@ -8,6 +8,7 @@ const chat = require('../assets/assistant-chat.js');
 const ExcelJS = require('../assets/exceljs.min.js');
 const { buildCriticalWeekRows } = require('../assets/critical-items.js');
 const KanbanCatalog = require('../assets/kanban.js');
+const { syncPlanMonthDemands } = require('../assets/plan-month-demand.js');
 
 const root = path.resolve(__dirname, '..');
 const numeric = value => {
@@ -154,29 +155,7 @@ function applyRuntimePlanMonthDemands(data, planMonth, cabins) {
     })).filter(item => item.quantity > 0) : [];
   };
 
-  const periods = Array.isArray(planMonth.periods) ? planMonth.periods : [];
-  const demandByCode = new Map();
-  (planMonth.models || []).forEach(modelEntry => {
-    const quantities = periods.map(period => numeric(modelEntry.quantidades?.[period.key] ?? modelEntry.quantidades?.[period.month]));
-    if (!quantities.some(quantity => quantity > 0)) return;
-    const components = structureFor(modelEntry.modelo);
-    if (!components.length) return;
-    periods.forEach((period, index) => {
-      const plannedMachines = quantities[index];
-      if (!plannedMachines) return;
-      components.forEach(component => {
-        const code = String(component.code || '').trim();
-        if (!code) return;
-        const byPeriod = demandByCode.get(code) || {};
-        byPeriod[period.key] = numeric(byPeriod[period.key]) + numeric(component.quantity) * plannedMachines;
-        demandByCode.set(code, byPeriod);
-      });
-    });
-  });
-  data.items.forEach(item => {
-    const planned = demandByCode.get(String(item.code)) || {};
-    item.demands = Object.fromEntries(periods.map(period => [`DEM ${period.key}`, numeric(planned[period.key])]));
-  });
+  syncPlanMonthDemands({ items: data.items, planMonth, resolveStructure: structureFor });
 }
 
 function createRealDataContext() {
@@ -440,10 +419,23 @@ async function run() {
   assert.ok(actualGabrielAttention.items.every(item => /^gabriel\b/i.test(item.analyst) && item.risk === 'Em atenção'));
   const actualOverdue = chat.evaluate('Me liste os itens em atraso que têm demanda para Compras', actualContext);
   assert.ok(actualOverdue.count > 0, 'A base real deve conter pelo menos um pedido de mês anterior com demanda.');
-  assert.equal(actualOverdue.count, 373, 'A contagem deve usar a demanda sincronizada do Plano Mês, como no dashboard.');
+  const expectedOverdueWithDemand = actualContext.items.filter(item => {
+    const hasDemand = actualContext.totalDemand(item) > 0;
+    const hasOverdueOrder = actualContext.getOverdueOrders(item).length > 0;
+    return hasDemand && hasOverdueOrder && actualContext.hasOpenOrder(item);
+  });
+  assert.equal(actualOverdue.count, expectedOverdueWithDemand.length, 'A consulta deve refletir a demanda sincronizada do Plano Mês.');
   assert.ok(actualOverdue.items.every(item => item.demandTotal > 0 && item.overdueOrdersText !== '—'));
+  const conversationalView = chat.renderView([{ id: 'ui-check', question: 'Quais itens estão em atraso?', result: actualOverdue }]);
+  assert.match(conversationalView, /assistant-material-code/, 'Os códigos do NEXT AI devem ser clicáveis.');
+  assert.doesNotMatch(conversationalView, /Informações disponíveis|assistant-details-list/, 'A tabela do NEXT AI não deve exibir a coluna de informações disponíveis.');
+  assert.doesNotMatch(conversationalView, /<details open>/, 'A tabela não deve ficar dentro de uma caixa expansível.');
+  assert.match(conversationalView, /Situação/, 'A resposta deve mostrar a situação operacional do material.');
+  assert.match(conversationalView, /assistant-chat-history/, 'A conversa deve conter a área com a marca d’água da NEXT Implementos.');
   const actualNoOrder = chat.evaluate('Itens críticos sem pedido', actualContext);
-  assert.equal(actualNoOrder.count, 357, 'A contagem de itens críticos sem pedido deve refletir a demanda sincronizada do Plano Mês.');
+  const expectedCriticalWithoutOrders = actualContext.items.filter(item => actualContext.isPurchased(item)
+    && !actualContext.hasOpenOrder(item) && actualContext.risk(item, actualContext.totalDemand(item))[0] === 'Crítico');
+  assert.equal(actualNoOrder.count, expectedCriticalWithoutOrders.length, 'A consulta crítica deve refletir a demanda sincronizada do Plano Mês.');
   assert.ok(actualNoOrder.items.every(item => item.hasOrder === false && item.obtentionType.toLowerCase().startsWith('comprado')));
   const actualKanbanCritical = chat.evaluate('Me traga os itens críticos que estão no Kanbam', actualContext);
   const expectedKanbanCritical = actualContext.kanbanItems.filter(item => item._assistantRisk === 'Crítico');
@@ -498,6 +490,12 @@ async function run() {
   assert.match(appSource, /\.filter\(item => item\.overdueOrders\.length > 0 && hasOpenOrder\(item\)\)/, 'Follow-up deve filtrar pedido vencido e pedido existente.');
   assert.match(appSource, /syncPlanMonthDemands\(\);/, 'A demanda consultada deve ser sincronizada com o Plano Mês antes da renderização.');
   assert.match(appSource, /assistantChat: \(\) => window\.PCPAssistantChat\.renderView/, 'A navegação deve apontar para a vista do chat.');
+  assert.match(appSource, /querySelectorAll\('\.assistant-material-code'\)[\s\S]*openMaterialDetail/, 'Os códigos do NEXT AI devem abrir a mesma janela de detalhes do dashboard.');
+  assert.match(appSource, /showWeeklyCriticalNotice/, 'O login deve disparar o aviso semanal de itens críticos.');
+  assert.match(appSource, /scheduleWeeklyCriticalNotice/, 'O aviso semanal deve ser agendado depois do carregamento do dashboard.');
+  assert.match(appSource, /criticalNoticeRowsForAnalyst/, 'O aviso deve filtrar os itens críticos pelo analista.');
+  assert.match(appSource, /weekly-critical-show/, 'O administrador deve ter a ação de mostrar itens por analista.');
+  assert.match(appSource, /openCriticalItemsInAssistant/, 'O botão do aviso deve encaminhar a lista para o NEXT AI.');
   assert.match(appSource, /function criticalItemsCarsForWeek\(weekKey\)[\s\S]*criticalItemsReportRows\(weekKey\)/, 'A contagem semanal deve partir das mesmas linhas do relatório de itens críticos.');
   assert.match(appSource, /kanbanItems: assistantKanbanItems\(\)/, 'O chat deve receber o catálogo Kanban local.');
   assert.match(appSource, /models: DATA\?\.models \|\| \{\}/, 'O chat deve receber as estruturas carregadas da Explosão.');
@@ -506,13 +504,15 @@ async function run() {
   const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(htmlSource, /data-view="assistantChat"><span>◌<\/span> NEXT AI/, 'A navegação deve exibir NEXT AI.');
   assert.match(htmlSource, /assistant-question-bank\.js[\s\S]*assistant-chat\.js[\s\S]*assets\/app\.js/, 'O catálogo deve carregar antes do chat e do app.js.');
-  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261210-next-ai-v4[\s\S]*assistant-chat\.js\?v=20261210-next-ai-v4[\s\S]*assets\/app\.js\?v=20261210-next-ai-v4/, 'O HTML deve carregar a mesma versão do Next AI e do app.');
+  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261211-next-ai-v6[\s\S]*assistant-chat\.js\?v=20261211-next-ai-v7[\s\S]*assets\/app\.js\?v=20261211-next-ai-v8/, 'O HTML deve carregar a versão atualizada do app.');
   const workerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v32-next-ai-weekly-report'/, 'O cache PWA deve avançar para esta revisão.');
-  assert.match(workerSource, /assistant-question-bank\.js\?v=20261210-next-ai-v4/, 'O service worker deve armazenar o catálogo offline atualizado.');
-  assert.match(workerSource, /assistant-chat\.js\?v=20261210-next-ai-v4/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
+  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v36-next-ai-weekly-critical-notices'/, 'O cache PWA deve avançar para esta revisão.');
+  assert.match(workerSource, /assistant-question-bank\.js\?v=20261211-next-ai-v6/, 'O service worker deve armazenar o catálogo offline atualizado.');
+  assert.match(workerSource, /assistant-chat\.js\?v=20261211-next-ai-v7/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
+  assert.match(workerSource, /app\.js\?v=20261211-next-ai-v8/, 'O service worker deve armazenar o app atualizado.');
   assert.match(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), /setTimeout\(\(\) => \{[\s\S]*chat\.evaluate\(text, makeContext\(\)\)/, 'A resposta só deve ser entregue depois da preparação.');
   const chatSource = fs.readFileSync(path.join(root, 'assets/assistant-chat.js'), 'utf8');
+  assert.match(chatSource, /<table class="data-table assistant-results-table"/, 'A resposta deve usar o modelo original de tabela.');
   assert.doesNotMatch(chatSource, /\b(fetch|XMLHttpRequest|WebSocket)\b/, 'O chat não deve enviar consultas para serviços externos.');
 
   console.log(JSON.stringify({

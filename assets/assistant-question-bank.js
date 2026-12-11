@@ -76,4 +76,43 @@
       { label: 'Estoque zerado', question: 'Quais materiais estão sem estoque?' }
     ])
   });
+
+  // Gera combinações naturais a partir das intenções base, mantendo tudo local,
+  // determinístico e auditável. Isto amplia o vocabulário sem depender de API.
+  const bank = global.PCPAssistantQuestionBank;
+  const conversationalPrefixes = [
+    'pode', 'podes', 'consegue', 'conseguem', 'tem como', 'será que consegue',
+    'por favor', 'preciso que mostre', 'gostaria de ver', 'quero saber',
+    'me ajude a encontrar', 'me informe', 'me diga', 'me mostre', 'me traga'
+  ];
+  const conversationalSuffixes = [
+    'por favor', 'para mim', 'para compras', 'para a produção', 'no sistema',
+    'na base atual', 'com os dados atuais', 'em detalhes', 'agora'
+  ];
+  Object.values(bank.synonyms || {}).forEach(list => {
+    if (!Array.isArray(list)) return;
+    const originals = [...list];
+    const expanded = new Set(list);
+    originals.forEach(phrase => {
+      conversationalPrefixes.forEach(prefix => expanded.add(`${prefix} ${phrase}`));
+      conversationalSuffixes.forEach(suffix => expanded.add(`${phrase} ${suffix}`));
+      conversationalPrefixes.forEach(prefix => conversationalSuffixes.forEach(suffix => expanded.add(`${prefix} ${phrase} ${suffix}`)));
+    });
+    Object.defineProperty(list, 'basePhrases', { value: originals, enumerable: false, configurable: false });
+    list.splice(0, list.length, ...expanded);
+  });
+  const extraNaturalTerms = {
+    demand: ['tem consumo', 'gera consumo', 'possui consumo', 'tem utilização', 'tem utilizacao', 'entra no plano', 'está planejado', 'esta planejado', 'vai ser usado', 'será usado'],
+    noOrder: ['não foi comprado', 'nao foi comprado', 'ainda não comprei', 'ainda nao comprei', 'sem solicitação', 'sem solicitacao', 'sem requisição', 'sem requisicao', 'não tem oc aberta', 'nao tem oc aberta'],
+    overdue: ['pedido antigo', 'pedido pendente', 'pedido vencido', 'compra atrasada', 'compras atrasadas', 'está pendente', 'esta pendente', 'fora da data'],
+    critical: ['faltando no estoque', 'falta de material', 'risco alto', 'risco vermelho', 'precisa comprar urgente', 'urgente para compras'],
+    attention: ['precisa acompanhar', 'em acompanhamento', 'com acompanhamento', 'risco amarelo', 'atenção de compras', 'atencao de compras'],
+    belowMinimum: ['abaixo da segurança', 'abaixo da seguranca', 'não atinge o mínimo', 'nao atinge o minimo', 'saldo menor que segurança', 'saldo menor que seguranca']
+  };
+  Object.entries(extraNaturalTerms).forEach(([key, values]) => {
+    if (Array.isArray(bank.synonyms?.[key])) {
+      bank.synonyms[key].push(...values);
+      bank.synonyms[key].basePhrases.push(...values);
+    }
+  });
 })(typeof window !== 'undefined' ? window : globalThis);

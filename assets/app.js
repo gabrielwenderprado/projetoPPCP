@@ -170,6 +170,7 @@ let releaseWeekFilter = '';
 let criticalItemsWeekFilter = '';
 const CRITICAL_ITEMS_MANUAL_STORAGE_KEY = 'pcm-critical-items-manual-v1';
 let CRITICAL_ITEMS_MANUAL = loadCriticalItemsManual();
+let weeklyCriticalNoticeKey = '';
 // Dados consolidados da aba Cilindros, tratados com a mesma lógica de Pinos.
 let CYLINDERS = { items: [], models: [] };
 let selectedCylinderModel = '';
@@ -382,13 +383,14 @@ const LOGIN_USERS = [
     username: 'admin',
     password: 'Next2026',
     name: 'Administrador',
-    analyst: ''
+    analyst: '',
+    role: 'admin'
   },
    {
     username: 'gabriel',
     password: 'Next2026',
-    name: 'Administrador',
-    analyst: ''
+    name: 'Gabriel',
+    analyst: 'GABRIEL WENDER DO PRADO'
   },
     {
     username: 'edicleia@next',
@@ -406,7 +408,8 @@ const LOGIN_USERS = [
     username: 'rodrigo',
     password: 'Next2026',
     name: 'Administrador',
-    analyst: ''
+    analyst: '',
+    role: 'admin'
   },
    {
     username: 'bruno',
@@ -990,12 +993,15 @@ function openMaterialDetail(code) {
   const demands = planDemands.length ? planDemands.map(entry => [`DEM ${entry.month}`, entry.quantity]) : Object.entries(item.demands || {}).filter(([, value]) => n(value) > 0);
   const orders = orderEntries(item);
   const purchase = suggestedPurchase(item);
+  const obtentions = Array.isArray(item.obtention) ? item.obtention.filter(entry => entry && (n(entry.quantity) > 0 || entry.request || entry.purchaseOrder || entry.plannedDate)) : [];
+  const itemRisk = risk(item, totalDemand(item));
   const overlay = document.createElement('div');
   overlay.className = 'detail-overlay';
   overlay.innerHTML = `<section class="material-detail" role="dialog" aria-modal="true" aria-label="Detalhe do material">
     <div class="material-detail-header"><div><span class="eyebrow">Detalhe do material</span><h2>${esc(item.code)}</h2><p>${esc(item.description)}</p></div><button class="icon-btn" id="close-material-detail" aria-label="Fechar">×</button></div>
     <div class="detail-metrics"><div><span>Estoque atual</span><b>${fmt(item.stock)} ${esc(item.unit)}</b></div><div><span>Estoque máximo</span><b>${fmt(item.stockMax || 0)} ${esc(item.unit)}</b></div><div><span>Segurança</span><b>${fmt(configuredMinimum(item))} ${esc(item.unit)}</b></div><div><span>Compra sugerida</span><b class="detail-danger">${fmt(purchase)} ${esc(item.unit)}</b></div><div><span>Analista</span><b>${esc(item.analyst || '—')}</b></div></div>
     <div class="detail-grid"><div class="detail-section"><h3>Consumo nos meses</h3>${demands.length ? `<div class="detail-list">${demands.map(([month, value]) => `<div><span>${esc(month.replace('DEM ', ''))}</span><b>${fmt(value)} ${esc(item.unit)}</b></div>`).join('')}</div>` : '<p class="empty">Sem consumo mensal registado.</p>'}</div><div class="detail-section"><h3>Pedidos futuros e em aberto</h3>${orders.length ? `<div class="detail-list">${orders.map(order => `<div class="${order.overdue ? 'detail-overdue' : ''}"><span>${esc(order.month.replace('PED ', ''))}${order.overdue ? ' · FOLLOW-UP' : ''}</span><b>${fmt(order.quantity)} ${esc(item.unit)}</b></div>`).join('')}</div>` : '<p class="empty">Sem pedidos em aberto.</p>'}</div></div>
+    <div class="detail-section material-all-info"><h3>Informações disponíveis</h3><div class="detail-list"><div><span>Família</span><b>${esc(item.family || '—')}</b></div><div><span>Tipo de obtenção</span><b>${esc(item.obtentionType || '—')}</b></div><div><span>Unidade</span><b>${esc(item.unit || '—')}</b></div><div><span>Classificação</span><b><span class="status ${itemRisk[1]}">${esc(itemRisk[0])}</span></b></div><div><span>Valor do estoque</span><b>${money(item.stockValue || 0)}</b></div></div>${obtentions.length ? `<h3 class="material-obtention-heading">Registros de obtenção</h3><div class="detail-list">${obtentions.map(entry => `<div><span>SC ${esc(entry.request || '—')} · ${esc(entry.status || '—')} · ${esc(entry.plannedDate || 'sem data')}</span><b>${fmt(entry.quantity)} ${esc(item.unit || 'UN')}${entry.purchaseOrder ? ` · ${esc(entry.purchaseOrder)}` : ''}</b></div>`).join('')}</div>` : '<p class="empty">Sem registros de obtenção disponíveis.</p>'}</div>
     <div class="detail-footer"><span>${esc(item.family || '—')} · ${esc(item.obtentionType || '—')}</span><button class="secondary-btn" id="close-material-detail-bottom">Fechar detalhe</button></div>
   </section>`;
   document.body.appendChild(overlay);
@@ -1446,6 +1452,94 @@ function criticalItemsReportRows(weekKey) {
       key: `${weekKey}::${en}::${entry.code}`
     };
   });
+}
+function criticalNoticeNormalize(value) {
+  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+function criticalNoticeUniqueCodes(rows) {
+  return [...new Set((rows || []).map(row => String(row.code || row.item?.code || '').trim()).filter(Boolean))];
+}
+function criticalNoticeRowsForAnalyst(weekKey, analystName) {
+  const target = criticalNoticeNormalize(analystName);
+  return criticalItemsReportRows(weekKey).filter(row => criticalNoticeNormalize(row.item?.analyst || row.analyst) === target);
+}
+function criticalNoticeIsAdmin(user = currentUser) {
+  return user?.role === 'admin' || ['admin', 'rodrigo'].includes(String(user?.username || '').toLowerCase());
+}
+function criticalNoticeAnalysts() {
+  return [...new Set((DATA?.items || []).map(item => String(item.analyst || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+}
+function criticalNoticeWeek() {
+  const options = criticalItemsWeekOptions();
+  const key = criticalItemsDefaultWeekKey(options);
+  return { options, key, info: options.find(option => option.key === key) || null };
+}
+function criticalNoticeQuery(analystName, weekInfo) {
+  return `mostre os itens críticos comprados do analista ${analystName} na semana S${weekInfo.week}/${weekInfo.year}`;
+}
+function scheduleWeeklyCriticalNotice(user = currentUser) {
+  window.setTimeout(() => {
+    try {
+      showWeeklyCriticalNotice(user);
+    } catch (error) {
+      console.error('Não foi possível abrir o aviso semanal de itens críticos:', error);
+    }
+  }, 180);
+}
+function openCriticalItemsInAssistant(analystName, weekInfo, overlay) {
+  if (overlay) overlay.remove();
+  view = 'assistantChat';
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.view === view));
+  render();
+  requestAnimationFrame(() => {
+    const input = $('#assistant-chat-question');
+    const form = $('#assistant-chat-form');
+    if (!input || !form) return;
+    input.value = criticalNoticeQuery(analystName, weekInfo);
+    if (typeof form.requestSubmit === 'function') form.requestSubmit();
+    else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  });
+}
+function showWeeklyCriticalNotice(user = currentUser) {
+  if (!user || !DATA || document.querySelector('.weekly-critical-overlay')) return;
+  const { key, info } = criticalNoticeWeek();
+  if (!key || !info) return;
+  const noticeScope = criticalNoticeIsAdmin(user) ? 'admin' : criticalNoticeNormalize(user.analyst || user.name);
+  const noticeKey = `${user.username || user.name}::${key}::${noticeScope}`;
+  if (weeklyCriticalNoticeKey === noticeKey) return;
+  weeklyCriticalNoticeKey = noticeKey;
+  const overlay = document.createElement('div');
+  overlay.className = 'detail-overlay weekly-critical-overlay';
+  const close = () => overlay.remove();
+  if (criticalNoticeIsAdmin(user)) {
+    const rows = criticalNoticeAnalysts().map(analystName => {
+      const criticalRows = criticalNoticeRowsForAnalyst(key, analystName);
+      const count = criticalNoticeUniqueCodes(criticalRows).length;
+      return `<tr><td><strong>${esc(analystName)}</strong></td><td><span class="status ${count ? 'red' : 'green'}">${fmt(count)} ${count === 1 ? 'item' : 'itens'}</span></td><td><button type="button" class="primary-btn weekly-critical-show" data-analyst="${esc(analystName)}" ${count ? '' : 'disabled'}>Mostrar itens</button></td></tr>`;
+    }).join('');
+    overlay.innerHTML = `<section class="material-detail weekly-critical-notice" role="dialog" aria-modal="true" aria-labelledby="weekly-critical-title"><div class="material-detail-header"><div><span class="eyebrow">Aviso semanal · administrador</span><h2 id="weekly-critical-title">Itens críticos por analista</h2><p>Na ${esc(info.label)}, estes são os materiais comprados que podem impactar a produção.</p></div><button class="icon-btn" id="close-weekly-critical" aria-label="Fechar">×</button></div><div class="weekly-critical-body"><div class="weekly-critical-admin-lead"><strong>Visão administrativa</strong><span>Seleccione “Mostrar itens” para encaminhar a consulta diretamente ao NEXT AI.</span></div><div class="table-wrap weekly-critical-admin-table-wrap"><table class="data-table"><thead><tr><th>Analista</th><th>Itens críticos</th><th>Ação</th></tr></thead><tbody>${rows || '<tr><td colspan="3" class="empty">Nenhum analista com itens cadastrados.</td></tr>'}</tbody></table></div></div><div class="detail-footer"><span>${esc(info.label)} · somente materiais comprados</span><button type="button" class="secondary-btn" id="close-weekly-critical-bottom">Fechar</button></div></section>`;
+  } else {
+    const analystName = user.analyst || criticalNoticeAnalysts().find(name => criticalNoticeNormalize(name).includes(criticalNoticeNormalize(user.name))) || user.name;
+    const rows = criticalNoticeRowsForAnalyst(key, analystName);
+    const count = criticalNoticeUniqueCodes(rows).length;
+    const hasItems = count > 0;
+    const message = hasItems
+      ? `Você tem <strong>${fmt(count)} ${count === 1 ? 'item crítico' : 'itens críticos'}</strong> que podem impactar a produção. Dê uma olhada urgente. Qualquer coisa, me peça quais são esses itens que te mostro.`
+      : 'Nesta semana não foram encontrados itens críticos comprados para o seu analista. O aviso continuará disponível para a próxima semana carregada.';
+    const action = hasItems
+      ? '<button type="button" class="primary-btn" id="show-weekly-critical">Mostrar itens</button>'
+      : '';
+    overlay.innerHTML = `<section class="material-detail weekly-critical-notice" role="dialog" aria-modal="true" aria-labelledby="weekly-critical-title"><div class="material-detail-header"><div><span class="eyebrow">Aviso semanal · ${esc(info.label)}</span><h2 id="weekly-critical-title">${esc(user.name)} na ${esc(info.label)}</h2><p>${message}</p></div><button class="icon-btn" id="close-weekly-critical" aria-label="Fechar">×</button></div><div class="weekly-critical-body"><div class="weekly-critical-alert"><span class="weekly-critical-alert-icon">${hasItems ? '!' : '✓'}</span><div><strong>${hasItems ? 'Somente materiais comprados' : 'Nenhum item crítico comprado encontrado'}</strong><span>${hasItems ? 'A lista será aberta no NEXT AI com os códigos e todas as informações disponíveis.' : 'A verificação semanal foi concluída para o analista associado ao seu login.'}</span></div></div><div class="weekly-critical-actions">${action}<button type="button" class="secondary-btn" id="close-weekly-critical-action">Fechar</button></div></div></section>`;
+    if (hasItems) overlay.querySelector('#show-weekly-critical').onclick = () => openCriticalItemsInAssistant(analystName, info, overlay);
+    overlay.querySelector('#close-weekly-critical-action').onclick = close;
+  }
+  document.body.appendChild(overlay);
+  const closeTop = overlay.querySelector('#close-weekly-critical');
+  const closeBottom = overlay.querySelector('#close-weekly-critical-bottom');
+  if (closeTop) closeTop.onclick = close;
+  if (closeBottom) closeBottom.onclick = close;
+  overlay.onclick = event => { if (event.target === overlay) close(); };
+  overlay.querySelectorAll('.weekly-critical-show').forEach(button => button.onclick = () => openCriticalItemsInAssistant(button.dataset.analyst, info, overlay));
 }
 function criticalItemsManualInput(row, field, label, type = 'text', className = '') {
   const value = String(CRITICAL_ITEMS_MANUAL[row.key]?.[field] || '');
@@ -2360,33 +2454,23 @@ function orderQuantityForPeriod(item, periodKey) {
 }
 function syncPlanMonthDemands() {
   if (!DATA?.items) return;
-  const periods = planMonthPeriods();
-  const demandByCode = new Map();
-  const unmatched = new Set();
-  (DATA.planMonth?.models || []).forEach(modelEntry => {
-    const quantities = periods.map(period => planMonthModelQuantity(modelEntry, period));
-    if (!quantities.some(quantity => quantity > 0)) return;
-    const components = planModelStructureRows(modelEntry.modelo);
-    if (!components.length) { unmatched.add(String(modelEntry.modelo)); return; }
-    periods.forEach((period, index) => {
-      const plannedMachines = quantities[index];
-      if (!plannedMachines) return;
-      components.forEach(component => {
-        const code = String(component.code || '').trim();
-        if (!code) return;
-        const demand = n(component.quantity) * plannedMachines;
-        const byPeriod = demandByCode.get(code) || {};
-        byPeriod[period.key] = n(byPeriod[period.key]) + demand;
-        demandByCode.set(code, byPeriod);
-      });
-    });
+  const shared = window.PCPPlanMonthDemand;
+  if (!shared?.syncPlanMonthDemands) {
+    console.error('Módulo partilhado de demanda não carregado.');
+    return;
+  }
+  const result = shared.syncPlanMonthDemands({
+    items: DATA.items,
+    planMonth: DATA.planMonth || {},
+    resolveStructure: model => planModelStructureRows(model)
   });
-  DATA.demandMonths = periods.map(period => `DEM ${period.key}`);
-  DATA.planMonthUnmatchedModels = [...unmatched];
-  DATA.items.forEach(item => {
-    const planned = demandByCode.get(String(item.code)) || {};
-    item.demands = Object.fromEntries(periods.map(period => [`DEM ${period.key}`, n(planned[period.key])]));
-  });
+  DATA.demandMonths = result.periods.map(period => `DEM ${period.key}`);
+  DATA.planMonthUnmatchedModels = result.unmatchedModels;
+  DATA.planMonthDemandStats = {
+    itemsWithDemand: result.itemsWithDemand,
+    totalDemand: result.totalDemand,
+    periods: result.periods.map(period => period.key)
+  };
 }
 function modelNiguriStructureRows(model) {
   const base = new Map((DATA?.items || []).map(item => [String(item.code), item]));
@@ -3007,6 +3091,7 @@ function bindView() {
         form?.requestSubmit();
       }
     };
+    document.querySelectorAll('.assistant-material-code').forEach(button => button.onclick = () => openMaterialDetail(button.dataset.code || ''));
     document.querySelectorAll('[data-chat-prompt]').forEach(button => button.onclick = () => submitQuestion(button.dataset.chatPrompt));
     document.querySelectorAll('[data-chat-more]').forEach(button => button.onclick = () => {
       const entry = assistantChatHistory.find(item => item.id === button.dataset.chatMore);
@@ -3286,10 +3371,12 @@ async function showSplashThenDashboard(user) {
   await Promise.all([minimumSplashTime, load()]);
   $('#splash-screen').hidden = true;
   $('#dashboard-shell').hidden = false;
+  scheduleWeeklyCriticalNotice(user);
 }
 
 function showLogin(message = '') {
   currentUser = null;
+  weeklyCriticalNoticeKey = '';
   sessionStorage.removeItem(AUTH_STORAGE_KEY);
   $('#splash-screen').hidden = true;
   $('#dashboard-shell').hidden = true;
@@ -3395,6 +3482,7 @@ async function load() {
       : `Base carregada · ${DATA.generatedAt}`;
     $('#restore-official-data').hidden = !LOCAL_EXPLOSION_OVERRIDE_ACTIVE;
     render();
+    if (!$('#dashboard-shell').hidden) scheduleWeeklyCriticalNotice(currentUser);
   } catch (error) {
     console.error('Falha ao carregar os dados do dashboard:', error);
     $('#app').innerHTML = '<div class="panel empty">Não foi possível carregar os dados. Confirme a ligação e a disponibilidade de data/explosao.json.</div>';

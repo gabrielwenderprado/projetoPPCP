@@ -9,7 +9,7 @@
   const questionBank = global.PCPAssistantQuestionBank || { synonyms: {}, stopWords: [], examples: [], responseDelayMs: 5000 };
   const normalize = value => String(value || '')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[?!,;:()\[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
+    .toLowerCase().replace(/[.!?,;:()\[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
@@ -30,7 +30,8 @@
 
   function hasPhrase(text, phrases) {
     const padded = ` ${normalize(text)} `;
-    return (phrases || []).some(phrase => padded.includes(` ${normalize(phrase)} `));
+    const candidates = phrases?.basePhrases || phrases || [];
+    return candidates.some(phrase => padded.includes(` ${normalize(phrase)} `));
   }
 
   function canonicalToken(value) {
@@ -93,7 +94,8 @@
   function extractCategoryTerms(text, items, analyst) {
     const lexicon = vocabulary(items);
     const ignored = new Set((questionBank.stopWords || []).map(canonicalToken));
-    Object.values(questionBank.synonyms || {}).flat().forEach(phrase => normalize(phrase).split(/\s+/).forEach(word => ignored.add(canonicalToken(word))));
+    Object.values(questionBank.synonyms || {}).flatMap(phrases => phrases?.basePhrases || phrases || [])
+      .forEach(phrase => normalize(phrase).split(/\s+/).forEach(word => ignored.add(canonicalToken(word))));
     normalize(analyst).split(/\s+/).filter(Boolean).forEach(word => ignored.add(canonicalToken(word)));
     return [...new Set(normalize(text).split(/[^a-z0-9]+/).map(canonicalToken)
       .filter(word => word.length >= 3 && !ignored.has(word) && lexicon.has(word)))];
@@ -711,30 +713,40 @@
 
   function resultMarkup(result, id) {
     if (result.help) {
-      return `<p class="assistant-help-answer">${escapeHtml(result.note)}</p>${guideMarkup(result.guideEntries)}${examplesMarkup()}`;
+      return `<div class="assistant-natural-reply"><span class="assistant-reply-label">NEXT AI</span><p>${escapeHtml(result.note)}</p></div>${guideMarkup(result.guideEntries)}${examplesMarkup()}`;
     }
     const visibleCount = Math.min(result.visibleCount || 50, result.items.length);
     const visibleItems = result.items.slice(0, visibleCount);
-    const header = result.displayColumns.map(([, label]) => `<th>${escapeHtml(label)}</th>`).join('');
+    const displayColumns = [...(result.displayColumns || []), ['__assistantRisk', 'Situação']];
+    const header = displayColumns.map(([, label]) => `<th>${escapeHtml(label)}</th>`).join('');
     const body = visibleItems.map((item, index) => {
-      const values = result.displayColumns.map(([key]) => {
+      const values = displayColumns.map(([key]) => {
         const value = item.display?.[key] ?? item[key];
+        if (key === '__assistantRisk') {
+          const risk = String(item.risk || item._assistantRisk || 'Sem classificação');
+          const color = risk.toLowerCase().includes('crítico') || risk.toLowerCase().includes('critico') ? 'red' : risk.toLowerCase().includes('atenção') || risk.toLowerCase().includes('atencao') ? 'amber' : 'green';
+          return `<td><span class="status ${color}">${escapeHtml(risk)}</span></td>`;
+        }
+        if (key === 'code') {
+          const code = String(value || item.code || '').trim();
+          return `<td><button type="button" class="material-code assistant-material-code" data-code="${escapeHtml(code)}" title="Abrir detalhe de ${escapeHtml(code)}">${escapeHtml(code || '—')}</button></td>`;
+        }
         return `<td>${escapeHtml(displayValue(value))}</td>`;
       }).join('');
-      const details = Object.entries(item.details || {}).map(([label, value]) => `<div class="assistant-detail-field"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(displayValue(value))}</dd></div>`).join('');
-      return `<tr${item.newCritical ? ' class="assistant-new-critical"' : ''}><td class="assistant-row-index">${index + 1}</td>${values}<td class="assistant-details-cell"><details><summary>Detalhes</summary><dl>${details}</dl></details></td></tr>`;
+      return `<tr${item.newCritical ? ' class="assistant-new-critical"' : ''}><td class="assistant-row-index">${index + 1}</td>${values}</tr>`;
     }).join('');
     const moreButton = result.items.length > visibleCount
       ? `<button class="secondary-btn assistant-show-more" type="button" data-chat-more="${escapeHtml(id)}">Mostrar mais ${Math.min(50, result.items.length - visibleCount)} · ${visibleCount} de ${result.items.length}</button>`
       : '';
     const table = result.items.length
-      ? `<div class="assistant-table-wrap"><table class="data-table assistant-results-table"><thead><tr><th>#</th>${header}<th>Informações disponíveis</th></tr></thead><tbody>${body}</tbody></table></div>${moreButton}`
+      ? `<div class="assistant-table-wrap"><table class="data-table assistant-results-table"><thead><tr><th>#</th>${header}</tr></thead><tbody>${body}</tbody></table></div>${moreButton}`
       : `<div class="assistant-empty">${escapeHtml(result.emptyMessage || 'Nenhum resultado encontrado.')}</div>`;
     const summary = result.summary?.length
       ? `<div class="assistant-week-summary" role="group" aria-label="Resumo da semana">${result.summary.map(metric => `<div class="assistant-week-summary-card"><b>${escapeHtml(displayValue(metric.value))}</b><span>${escapeHtml(metric.label)}</span></div>`).join('')}</div>`
       : '';
     const exportButton = result.items.length ? `<button type="button" class="primary-btn assistant-export" data-chat-export="${escapeHtml(id)}">Exportar ${result.items.length} itens para Excel</button>` : '';
-    return `<div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3><p>${escapeHtml(result.note)}</p></div><span class="assistant-count">${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}</span></div>${summary}${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'A planilha inclui dados do material, demanda, pedidos, estoque e registros de obtenção disponíveis.')}</small>${exportButton}</div>`;
+    const naturalText = result.count ? `Encontrei ${result.count} ${result.count === 1 ? 'resultado' : 'resultados'} para você. ${result.note || ''}` : (result.emptyMessage || 'Não encontrei resultados para esse pedido.');
+    return `<div class="assistant-natural-reply"><span class="assistant-reply-label">NEXT AI</span><p>${escapeHtml(naturalText)}</p></div><div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3></div><span class="assistant-count">${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}</span></div>${summary}${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'Consulte um código para abrir os detalhes completos do material.')}</small>${exportButton}</div>`;
   }
 
   function renderView(history) {
@@ -743,7 +755,7 @@
       const result = entry.result;
       const resultId = escapeHtml(entry.id);
       const answer = entry.pending ? pendingMarkup() : resultMarkup(result, resultId);
-      return `<article class="assistant-exchange"><div class="assistant-user-message"><span>Você</span><p>${escapeHtml(entry.question)}</p></div><div class="assistant-bot-message"><div class="assistant-avatar" aria-hidden="true">N</div><div class="assistant-bot-content"><div class="assistant-bot-label">NEXT AI</div>${answer}</div></div></article>`;
+      return `<article class="assistant-exchange"><div class="assistant-user-message"><span>Você</span><p>${escapeHtml(entry.question)}</p></div><div class="assistant-bot-message"><div class="assistant-avatar" aria-hidden="true">N</div><div class="assistant-bot-content"><div class="assistant-bot-label">NEXT AI <small>resposta local</small></div>${answer}</div></div></article>`;
     }).join('');
     return `<div class="assistant-chat-page"><div class="view-title"><div><h2>NEXT AI</h2><p>Assistente local do dashboard: consulta materiais e cálculos sem enviar dados para uma API externa.</p></div><div class="assistant-title-actions"><button type="button" class="secondary-btn assistant-clear-history" data-chat-clear${entries.length ? '' : ' disabled'}>Limpar conversa</button><span class="assistant-local-badge"><i></i> Processamento local</span></div></div><div class="assistant-chat-layout"><section class="panel assistant-chat-panel"><div class="assistant-chat-intro"><div class="assistant-robot" role="img" aria-label="Robô NEXT Implementos animado"><span class="assistant-robot-antenna"></span><span class="assistant-robot-head"><span class="assistant-robot-face"><i class="assistant-robot-eye"></i><i class="assistant-robot-eye"></i><span class="assistant-robot-mouth"></span></span></span><span class="assistant-robot-neck"></span><span class="assistant-robot-body"><span class="assistant-robot-chest"><b class="assistant-robot-logo">NEXT</b><small class="assistant-robot-subtitle">IMPLEMENTOS</small><i class="assistant-robot-status"></i></span></span><span class="assistant-robot-arm assistant-robot-arm-left"></span><span class="assistant-robot-arm assistant-robot-arm-right"></span><span class="assistant-robot-legs"><i class="assistant-robot-leg"></i><i class="assistant-robot-leg"></i></span></div><div class="assistant-intro-copy"><div class="assistant-intro-heading"><h3>NEXT AI</h3><span><i></i>SISTEMA ONLINE</span></div><p>Pergunte sobre estoque, pedidos, analistas, materiais em atenção e faltas semanais. Combine filtros na mesma pergunta; seus dados permanecem neste navegador.</p></div></div><div class="assistant-chat-history" id="assistant-chat-history" aria-live="polite">${messages || `<div class="assistant-welcome"><b>Como posso ajudar?</b><p>Combine filtros na mesma pergunta ou escolha um exemplo.</p>${examplesMarkup()}</div>`}</div><form class="assistant-composer" id="assistant-chat-form"><label class="sr-only" for="assistant-chat-question">Escreva sua pergunta</label><textarea id="assistant-chat-question" rows="2" maxlength="600" placeholder="Ex.: itens do Gabriel com demanda e sem pedido" required></textarea><button class="primary-btn" type="submit">Consultar</button></form><p class="assistant-data-note">As respostas usam regras e dados locais. A consulta leva cerca de 5 segundos para apresentar a lista.</p></section></div></div>`;
   }
