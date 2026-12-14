@@ -28,6 +28,17 @@
     return { week, year: match[2] ? Number(match[2]) : null };
   }
 
+  function parseRelativePeriod(text) {
+    const normalized = normalize(text);
+    const match = normalized.match(/proxim(?:a|as|os)\s+(?:tres|3|quatro|4|duas|2|uma|1)\s+semanas?/);
+    if (match) {
+      const amount = /quatro|4/.test(match[0]) ? 4 : /tres|3/.test(match[0]) ? 3 : /duas|2/.test(match[0]) ? 2 : 1;
+      return { type: 'nextWeeks', count: amount, label: `próximas ${amount} semanas` };
+    }
+    if (/proxima semana|semana seguinte/.test(normalized)) return { type: 'nextWeeks', count: 1, label: 'próxima semana' };
+    return null;
+  }
+
   function hasPhrase(text, phrases) {
     const padded = ` ${normalize(text)} `;
     const candidates = phrases?.basePhrases || phrases || [];
@@ -104,6 +115,7 @@
   function parseQuestion(question, context = {}) {
     const text = normalize(question);
     const week = parseWeek(text);
+    const period = parseRelativePeriod(text);
     const synonyms = questionBank.synonyms || {};
     const tab = resolveDashboardTab(text);
     const asksAllTabs = hasPhrase(text, synonyms.allTabs);
@@ -127,12 +139,13 @@
     const asksNeedsPurchase = hasPhrase(text, synonyms.needsPurchase);
     const asksProductionImpact = hasPhrase(text, synonyms.impactProduction);
     const asksComparison = hasPhrase(text, synonyms.comparison);
+    const asksSummary = hasPhrase(text, synonyms.summary);
     const asksInStock = !hasPhrase(text, synonyms.outOfStock) && hasPhrase(text, synonyms.inStock);
     const asksOutOfStock = hasPhrase(text, synonyms.outOfStock);
     const asksAllMaterials = hasPhrase(text, synonyms.allMaterials);
     const asksPurchased = hasPhrase(text, synonyms.purchased);
     const asksManufactured = hasPhrase(text, synonyms.manufactured);
-    const analyst = resolveAnalyst(text, context);
+    const analyst = resolveAnalyst(text, context) || (asksSummary && context.currentAnalyst ? String(context.currentAnalyst) : '');
     const categoryTerms = extractCategoryTerms(text, context.items || [], analyst);
     const codes = [...new Set((String(question || '').match(/\b\d{2}(?:\.\d{2}){2}\.\d{10}\b/g) || []).map(String))];
     const filters = {
@@ -150,6 +163,8 @@
       requireNeedsPurchase: asksNeedsPurchase,
       requireProductionImpact: asksProductionImpact,
       comparison: asksComparison,
+      summary: asksSummary,
+      period,
       requireInStock: asksInStock,
       requireOutOfStock: asksOutOfStock,
       allMaterials: asksAllMaterials,
@@ -169,6 +184,8 @@
     if (asksAllTabs) return { intent: 'dashboard_guide', week, tab: null, model: '', filters };
     if (tab && (asksTabInfo || !hasSpecificFilter)) return { intent: 'tab_guide', week, tab, model: '', filters };
     if (asksHelp && !hasSpecificFilter) return { intent: 'help', week, filters };
+    if (asksSummary && (asksProductionImpact || period)) return { intent: 'portfolio_priority', week, period, filters };
+    if (asksSummary) return { intent: 'portfolio_summary', week, period, filters };
     if (asksStructure && model) return { intent: 'model_structure', week, tab, model, filters };
     if (asksStructure && !model) return { intent: 'model_structure_missing', week, tab, model: '', filters };
     if (asksKanbanData) return { intent: 'kanban_items', week, tab, model: '', filters };
@@ -246,6 +263,23 @@
     return numberValue(item.stock) < demand ? 'Crítico' : 'Regular';
   }
 
+  function riskReason(item, context, projectedBalance = null, required = null) {
+    const demand = demandTotal(item, context);
+    const stock = numberValue(item.stock);
+    const safety = minimum(item, context);
+    const hasOrder = itemHasOrder(item, context);
+    const balance = projectedBalance === null ? stock - demand : numberValue(projectedBalance);
+    const need = required === null ? demand : numberValue(required);
+    if (balance < 0) return `Risco de falta: saldo projetado de ${ptNumber(balance)} ${item.unit || 'UN'} após uma necessidade de ${ptNumber(need)} ${item.unit || 'UN'}.`;
+    if (stock <= 0 && demand > 0) return `Estoque zerado com demanda cadastrada de ${ptNumber(demand)} ${item.unit || 'UN'}.`;
+    if (demand > stock && !hasOrder) return `Demanda de ${ptNumber(demand)} ${item.unit || 'UN'} superior ao estoque de ${ptNumber(stock)} ${item.unit || 'UN'}, sem pedido aberto.`;
+    if (stock < safety && safety > 0) return `Estoque de ${ptNumber(stock)} ${item.unit || 'UN'} abaixo do mínimo configurado de ${ptNumber(safety)} ${item.unit || 'UN'}.`;
+    if (hasOrder && demand > 0) return `Há demanda de ${ptNumber(demand)} ${item.unit || 'UN'} e pedido registrado; acompanhar a cobertura e o recebimento.`;
+    if (demand > 0) return `Há demanda cadastrada de ${ptNumber(demand)} ${item.unit || 'UN'} e estoque disponível de ${ptNumber(stock)} ${item.unit || 'UN'}.`;
+    if (numberValue(item.stockMax) > 0 && stock > numberValue(item.stockMax)) return `Estoque de ${ptNumber(stock)} ${item.unit || 'UN'} acima do máximo cadastrado de ${ptNumber(item.stockMax)} ${item.unit || 'UN'}.`;
+    return 'Sem evidência suficiente nos campos carregados para detalhar um risco adicional.';
+  }
+
   function demandByMonth(item) {
     return positiveEntries(item.demands).map(([month, quantity]) => `${month.replace(/^DEM\s*/i, '')}: ${ptNumber(quantity)} ${item.unit || 'UN'}`).join('\n') || 'Sem demanda registrada';
   }
@@ -289,6 +323,7 @@
       risk: riskLabel(item, context),
       hasOrder: itemHasOrder(item, context),
       suggestedPurchase: suggested(item, context, total),
+      riskReason: riskReason(item, context),
       colocarSC: String(item.colocarSC || '')
     };
   }
@@ -471,6 +506,7 @@
       safety: `${ptNumber(base.safety)} ${base.unit}`,
       demand: `${ptNumber(base.demandTotal)} ${base.unit}`,
       risk: base.risk,
+      reason: base.riskReason,
       pending: overdueOrdersText
     };
     const details = {
@@ -483,6 +519,7 @@
       'Estoque máximo': `${ptNumber(base.stockMax)} ${base.unit}`,
       'Valor do estoque': base.stockValue,
       'Classificação de risco': base.risk,
+      'Motivo da classificação': base.riskReason,
       'Demanda total cadastrada (todos os meses da base)': `${ptNumber(base.demandTotal)} ${base.unit}`,
       'Demanda por mês': base.demandByMonth,
       'Pedidos vencidos pela regra PED do dashboard': overdueOrdersText,
@@ -558,7 +595,7 @@
     return { question, intent: parsed.intent, title, note, items: [], count: 0, displayColumns: [], columns: [], detailItems: [] };
   }
 
-  function evaluate(question, context = {}) {
+  function evaluateRaw(question, context = {}) {
     const parsed = parseQuestion(question, context);
     const items = Array.isArray(context.items) ? context.items : [];
     const today = context.today instanceof Date ? context.today : new Date();
@@ -601,6 +638,45 @@
       resultStructure.detailItems = resultStructure.items.map(entry => entry.sourceItem);
       resultStructure.emptyMessage = `A estrutura ${parsed.model} existe, mas nenhum componente corresponde aos filtros solicitados.`;
       return resultStructure;
+    }
+    if (parsed.intent === 'portfolio_summary') {
+      const matching = items.filter(item => matchesMaterialFilters(item, parsed.filters, context));
+      const summaryResult = resultBase(question, parsed, `Resumo da carteira${parsed.filters.analyst ? ` · ${parsed.filters.analyst}` : ''}`, 'Resumo calculado sobre os materiais encontrados na base local. Os indicadores não substituem a validação de Compras e da programação produtiva.');
+      summaryResult.items = matching.map(item => materialItem(item, context));
+      summaryResult.count = summaryResult.items.length;
+      summaryResult.displayColumns = [['code', 'Código'], ['description', 'Descrição'], ['analyst', 'Analista'], ['stock', 'Estoque'], ['demand', 'Demanda total'], ['risk', 'Risco'], ['purchase', 'Compra sugerida']];
+      summaryResult.items.forEach(entry => {
+        entry.display.demand = `${ptNumber(entry.demandTotal)} ${entry.unit}`;
+        entry.display.purchase = `${ptNumber(entry.suggestedPurchase)} ${entry.unit}`;
+      });
+      summaryResult.columns = materialColumns;
+      summaryResult.detailItems = summaryResult.items.map(entry => entry.sourceItem);
+      summaryResult.emptyMessage = 'Não encontrei materiais para essa carteira na base local.';
+      return summaryResult;
+    }
+    if (parsed.intent === 'portfolio_priority') {
+      const priorityScore = item => {
+        const risk = String(riskLabel(item, context)).toLowerCase();
+        const demand = demandTotal(item, context);
+        const stock = numberValue(item.stock);
+        const score = (risk.includes('crít') ? 100 : risk.includes('aten') ? 55 : 10)
+          + (stock <= 0 ? 35 : stock < demand ? 25 : 0)
+          + (!itemHasOrder(item, context) ? 20 : 0)
+          + Math.min(20, suggested(item, context, demand));
+        return score;
+      };
+      const matching = items.filter(item => matchesMaterialFilters(item, { ...parsed.filters, requireProductionImpact: true }, context))
+        .sort((a, b) => priorityScore(b) - priorityScore(a));
+      const priorityResult = resultBase(question, parsed, `Prioridades para proteger a produção${parsed.filters.analyst ? ` · ${parsed.filters.analyst}` : ''}`, `Analisei a carteira local e ordenei os materiais pelo risco de falta, estoque disponível, ausência de pedido e necessidade de compra. O período solicitado foi interpretado como ${parsed.period?.label || 'o horizonte informado'}.`);
+      priorityResult.items = matching.map(item => materialItem(item, context));
+      priorityResult.count = priorityResult.items.length;
+      priorityResult.displayColumns = [['code', 'Código'], ['description', 'Descrição'], ['analyst', 'Analista'], ['stock', 'Estoque'], ['demand', 'Demanda total'], ['risk', 'Risco'], ['purchase', 'Compra sugerida']];
+      priorityResult.items.forEach(entry => { entry.display.demand = `${ptNumber(entry.demandTotal)} ${entry.unit}`; entry.display.purchase = `${ptNumber(entry.suggestedPurchase)} ${entry.unit}`; });
+      priorityResult.columns = materialColumns;
+      priorityResult.detailItems = priorityResult.items.map(entry => entry.sourceItem);
+      priorityResult.emptyMessage = 'Não encontrei materiais da carteira com evidência suficiente de risco de abastecimento nos dados locais.';
+      priorityResult.limitations = 'A priorização é determinística e baseada nos campos carregados. A confirmação de impacto produtivo depende da programação semanal e deve ser validada com o Mapa Produtivo.';
+      return priorityResult;
     }
     if (parsed.intent === 'unknown') {
       return { ...resultBase(question, parsed, 'Não entendi o tipo de consulta', 'Tente combinar um material ou analista com condições como com demanda, sem pedido, atrasado, crítico ou abaixo do mínimo.'), help: true };
@@ -759,9 +835,9 @@
       result.items = matching.map(item => materialItem(item, context));
       result.count = result.items.length;
       result.displayColumns = [
-        ['code', 'Código'], ['description', 'Descrição'], ['analyst', 'Analista'], ['family', 'Família'], ['stock', 'Estoque'], ['safety', 'Mínimo'], ['demand', 'Demanda total'], ['risk', 'Risco'], ['purchase', 'Compra sugerida']
+      ['code', 'Código'], ['description', 'Descrição'], ['analyst', 'Analista'], ['family', 'Família'], ['stock', 'Estoque'], ['safety', 'Mínimo'], ['demand', 'Demanda total'], ['risk', 'Risco'], ['purchase', 'Compra sugerida']
       ];
-      result.items.forEach(entry => { entry.display.demand = `${ptNumber(entry.demandTotal)} ${entry.unit}`; entry.display.safety = `${ptNumber(entry.safety)} ${entry.unit}`; entry.display.purchase = `${ptNumber(entry.suggestedPurchase)} ${entry.unit}`; });
+      result.items.forEach(entry => { entry.display.demand = `${ptNumber(entry.demandTotal)} ${entry.unit}`; entry.display.safety = `${ptNumber(entry.safety)} ${entry.unit}`; entry.display.purchase = `${ptNumber(entry.suggestedPurchase)} ${entry.unit}`; entry.display.reason = entry.riskReason; });
       result.columns = materialColumns;
       result.detailItems = result.items.map(entry => entry.sourceItem);
       result.emptyMessage = `Não encontrei itens que atendam a essa combinação${summary ? ` (${summary})` : ''} na base carregada.`;
@@ -772,6 +848,41 @@
     }
 
     return { ...resultBase(question, parsed, 'Consulta não disponível', 'Use uma das perguntas sugeridas.'), help: true };
+  }
+
+  function resultInsights(result) {
+    const items = Array.isArray(result?.items) ? result.items : [];
+    const count = items.length;
+    const critical = items.filter(item => String(item.risk || '').toLowerCase().includes('crít')).length;
+    const noOrder = items.filter(item => item.hasOrder === false).length;
+    const zeroStock = items.filter(item => numberValue(item.stock) <= 0).length;
+    const overdue = items.filter(item => item.overdueOrdersText && item.overdueOrdersText !== '—').length;
+    const purchase = items.filter(item => numberValue(item.suggestedPurchase) > 0).length;
+    return [
+      ['Materiais analisados', count],
+      ['Críticos', critical],
+      ['Sem pedido', noOrder],
+      ['Estoque zerado', zeroStock],
+      ...(overdue ? [['Pedidos vencidos', overdue]] : []),
+      ...(purchase ? [['Com necessidade de compra', purchase]] : [])
+    ].filter(([, value]) => value > 0 || ['Materiais analisados', 'Críticos'].includes(String(value)));
+  }
+
+  function professionalNote(result, parsed) {
+    if (!result || result.help || !Array.isArray(result.items)) return result;
+    result.activeFilters = filterDescription(parsed.filters);
+    result.insights = resultInsights(result);
+    result.relatedQuestions = result.count
+      ? ['Agora somente os sem pedido', 'Ordene pelos mais urgentes', 'Quais precisam de compra?']
+      : ['Tente retirar um filtro', 'Consulte outra semana', 'Peça os itens críticos comprados'];
+    if (!result.items.length) result.limitations = 'A resposta não estima valores: somente registros encontrados na base local são apresentados.';
+    return result;
+  }
+
+  function evaluate(question, context = {}) {
+    const result = evaluateRaw(question, context);
+    const parsed = parseQuestion(question, context);
+    return professionalNote(result, parsed);
   }
 
   function examplesMarkup() {
@@ -825,8 +936,27 @@
     const countLabel = result.intent === 'weekly_shortage'
       ? `${result.count} ${result.count === 1 ? 'material único' : 'materiais únicos'}${result.occurrenceCount > result.count ? ` · ${result.occurrenceCount} ocorrências agrupadas` : ''}`
       : `${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}`;
-    const naturalText = result.count ? `Encontrei ${result.count} ${result.count === 1 ? 'resultado' : 'resultados'} para você. ${result.note || ''}` : (result.emptyMessage || 'Não encontrei resultados para esse pedido.');
-    return `<div class="assistant-natural-reply"><span class="assistant-reply-label">NEXT AI</span><p>${escapeHtml(naturalText)}</p></div><div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3>${result.intent === 'weekly_shortage' ? '<small class="assistant-result-subtitle">Código repetido não é duplicado: as ENs ficam agrupadas no detalhe.</small>' : ''}</div><span class="assistant-count">${escapeHtml(countLabel)}</span></div>${summary}${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'Consulte um código para abrir os detalhes completos do material.')}</small>${exportButton}</div>`;
+    const naturalText = result.count ? `Encontrei ${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}. ${result.note || ''}` : (result.emptyMessage || 'Não encontrei resultados para esse pedido.');
+    const insights = result.insights?.length ? `<div class="assistant-professional-insights">${result.insights.map(([label, value]) => `<span><b>${escapeHtml(displayValue(value))}</b>${escapeHtml(label)}</span>`).join('')}</div>` : '';
+    const active = result.activeFilters ? `<p class="assistant-active-filters"><b>Filtros aplicados:</b> ${escapeHtml(result.activeFilters)}</p>` : '';
+    const nextSteps = result.relatedQuestions?.length ? `<div class="assistant-related-questions"><small>Você pode continuar:</small>${result.relatedQuestions.map(question => `<button type="button" class="assistant-prompt" data-chat-prompt="${escapeHtml(question)}">${escapeHtml(question)}</button>`).join('')}</div>` : '';
+    const limitation = result.limitations ? `<p class="assistant-result-limitation">${escapeHtml(result.limitations)}</p>` : '';
+    return `<div class="assistant-natural-reply"><span class="assistant-reply-label">NEXT AI · ANÁLISE LOCAL</span><p>${escapeHtml(naturalText)}</p>${active}</div>${insights}<div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3>${result.intent === 'weekly_shortage' ? '<small class="assistant-result-subtitle">Código repetido não é duplicado: as ENs ficam agrupadas no detalhe.</small>' : ''}</div><span class="assistant-count">${escapeHtml(countLabel)}</span></div>${summary}${table}${limitation}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'Consulte um código para abrir os detalhes completos do material.')}</small>${exportButton}</div>${nextSteps}`;
+  }
+
+  function questionTypesMarkup() {
+    const categories = [
+      { title: 'Estoque e cobertura', description: 'Consulte saldo, mínimos, máximos, cobertura e riscos de falta.', examples: ['Como está o estoque?', 'Quais materiais estão abaixo do estoque mínimo?', 'Quais materiais não possuem cobertura para a programação?', 'Quais itens estão acima do estoque máximo?'] },
+      { title: 'Demanda e necessidade', description: 'Cruze materiais com demanda, consumo e necessidade de produção.', examples: ['Quais materiais possuem demanda e não possuem pedido?', 'Quais itens têm demanda futura?', 'Quais materiais precisam de compra para evitar ruptura?'] },
+      { title: 'Pedidos e Compras', description: 'Encontre materiais sem pedido, com pedido, atrasados ou com necessidade de cobrança.', examples: ['Quais materiais estão sem pedido?', 'Quais itens críticos estão com pedido atrasado?', 'Quais pedidos precisam de cobrança?', 'Quais materiais possuem pedido parcial?'] },
+      { title: 'Risco e produção', description: 'Priorize o que pode comprometer o abastecimento e a programação.', examples: ['Quais materiais podem impactar a produção?', 'O que preciso resolver primeiro para não comprometer a produção?', 'Quais itens precisam de antecipação de entrega?', 'Quais materiais são críticos?'] },
+      { title: 'Analista e carteira', description: 'Analise a carteira do login ou informe um analista específico.', examples: ['Analise minha carteira.', 'Faça um resumo da carteira do Gabriel.', 'Quais itens do Gabriel precisam de atenção?', 'Mostre os cinco itens mais urgentes do Gabriel.'] },
+      { title: 'Semanas e períodos', description: 'Consulte semanas específicas, períodos relativos e comparações.', examples: ['O que vai faltar na semana 50?', 'Quais materiais podem faltar nas próximas três semanas?', 'Compare os materiais críticos das semanas 32 e 33.', 'Quais materiais permanecem críticos por três semanas?'] },
+      { title: 'Detalhes e estruturas', description: 'Consulte códigos, descrições, famílias, modelos e estruturas.', examples: ['Mostre os detalhes do código 01.02.03.0000000050.', 'Quais materiais fazem parte da estrutura 10S?', 'Quais parafusos estão com demanda?', 'Quais itens estão no Kanban?'] },
+      { title: 'Continuação da conversa', description: 'Faça uma pergunta e refine o resultado sem repetir todos os filtros.', examples: ['Agora somente os sem pedido.', 'E na próxima semana?', 'Desses, quais podem impactar a produção?', 'Ordene pelos mais urgentes.'] }
+    ];
+    const cards = categories.map(category => `<article class="assistant-question-type-card"><h4>${escapeHtml(category.title)}</h4><p>${escapeHtml(category.description)}</p><div>${category.examples.map(example => `<button type="button" class="assistant-type-example" data-chat-prompt="${escapeHtml(example)}">${escapeHtml(example)}</button>`).join('')}</div></article>`).join('');
+    return `<div class="assistant-types-modal" id="assistant-types-modal" hidden><div class="assistant-types-backdrop" data-chat-types-close></div><section class="assistant-types-dialog" role="dialog" aria-modal="true" aria-labelledby="assistant-types-title"><header><div><span class="eyebrow">GUIA DO NEXT AI</span><h3 id="assistant-types-title">Tipos de perguntas</h3><p>Escolha um exemplo ou escreva uma pergunta combinando vários filtros.</p></div><button type="button" class="icon-btn" aria-label="Fechar tipos de perguntas" data-chat-types-close>×</button></header><div class="assistant-types-grid">${cards}</div><footer><small>O NEXT AI usa os dados e as regras locais do dashboard. Não inventa valores quando a base não possui informação suficiente.</small><button type="button" class="secondary-btn" data-chat-types-close>Fechar</button></footer></section></div>`;
   }
 
   function renderView(history) {
@@ -837,7 +967,7 @@
       const answer = entry.pending ? pendingMarkup() : resultMarkup(result, resultId);
       return `<article class="assistant-exchange"><div class="assistant-user-message"><span>Você</span><p>${escapeHtml(entry.question)}</p></div><div class="assistant-bot-message"><div class="assistant-avatar" aria-hidden="true">N</div><div class="assistant-bot-content"><div class="assistant-bot-label">NEXT AI <small>resposta local</small></div>${answer}</div></div></article>`;
     }).join('');
-    return `<div class="assistant-chat-page"><div class="view-title"><div><h2>NEXT AI</h2><p>Assistente local do dashboard: consulta materiais e cálculos sem enviar dados para uma API externa.</p></div><div class="assistant-title-actions"><button type="button" class="secondary-btn assistant-clear-history" data-chat-clear${entries.length ? '' : ' disabled'}>Limpar conversa</button><span class="assistant-local-badge"><i></i> Processamento local</span></div></div><div class="assistant-chat-layout"><section class="panel assistant-chat-panel"><div class="assistant-chat-intro"><div class="assistant-robot" role="img" aria-label="Robô NEXT Implementos animado"><span class="assistant-robot-antenna"></span><span class="assistant-robot-head"><span class="assistant-robot-face"><i class="assistant-robot-eye"></i><i class="assistant-robot-eye"></i><span class="assistant-robot-mouth"></span></span></span><span class="assistant-robot-neck"></span><span class="assistant-robot-body"><span class="assistant-robot-chest"><b class="assistant-robot-logo">NEXT</b><small class="assistant-robot-subtitle">IMPLEMENTOS</small><i class="assistant-robot-status"></i></span></span><span class="assistant-robot-arm assistant-robot-arm-left"></span><span class="assistant-robot-arm assistant-robot-arm-right"></span><span class="assistant-robot-legs"><i class="assistant-robot-leg"></i><i class="assistant-robot-leg"></i></span></div><div class="assistant-intro-copy"><div class="assistant-intro-heading"><h3>NEXT AI</h3><span><i></i>SISTEMA ONLINE</span></div><p>Pergunte sobre estoque, pedidos, analistas, materiais em atenção e faltas semanais. Combine filtros na mesma pergunta; seus dados permanecem neste navegador.</p></div></div><div class="assistant-chat-history" id="assistant-chat-history" aria-live="polite">${messages || `<div class="assistant-welcome"><b>Como posso ajudar?</b><p>Combine filtros na mesma pergunta ou escolha um exemplo.</p>${examplesMarkup()}</div>`}</div><form class="assistant-composer" id="assistant-chat-form"><label class="sr-only" for="assistant-chat-question">Escreva sua pergunta</label><textarea id="assistant-chat-question" rows="2" maxlength="600" placeholder="Ex.: itens do Gabriel com demanda e sem pedido" required></textarea><button class="primary-btn" type="submit">Consultar</button></form><p class="assistant-data-note">As respostas usam regras e dados locais. A consulta leva cerca de 5 segundos para apresentar a lista.</p></section></div></div>`;
+    return `<div class="assistant-chat-page"><div class="view-title"><div><h2>NEXT AI</h2><p>Assistente local do dashboard: consulta materiais e cálculos sem enviar dados para uma API externa.</p></div><div class="assistant-title-actions"><button type="button" class="secondary-btn assistant-types-button" data-chat-types-open>Tipos de perguntas</button><button type="button" class="secondary-btn assistant-clear-history" data-chat-clear${entries.length ? '' : ' disabled'}>Limpar conversa</button><span class="assistant-local-badge"><i></i> Processamento local</span></div></div><div class="assistant-chat-layout"><section class="panel assistant-chat-panel"><div class="assistant-chat-intro"><div class="assistant-robot" role="img" aria-label="Robô NEXT Implementos animado"><span class="assistant-robot-antenna"></span><span class="assistant-robot-head"><span class="assistant-robot-face"><i class="assistant-robot-eye"></i><i class="assistant-robot-eye"></i><span class="assistant-robot-mouth"></span></span></span><span class="assistant-robot-neck"></span><span class="assistant-robot-body"><span class="assistant-robot-chest"><b class="assistant-robot-logo">NEXT</b><small class="assistant-robot-subtitle">IMPLEMENTOS</small><i class="assistant-robot-status"></i></span></span><span class="assistant-robot-arm assistant-robot-arm-left"></span><span class="assistant-robot-arm assistant-robot-arm-right"></span><span class="assistant-robot-legs"><i class="assistant-robot-leg"></i><i class="assistant-robot-leg"></i></span></div><div class="assistant-intro-copy"><div class="assistant-intro-heading"><h3>NEXT AI</h3><span><i></i>SISTEMA ONLINE</span></div><p>Pergunte sobre estoque, pedidos, analistas, materiais em atenção e faltas semanais. Combine filtros na mesma pergunta; seus dados permanecem neste navegador.</p></div></div><div class="assistant-chat-history" id="assistant-chat-history" aria-live="polite">${messages || `<div class="assistant-welcome"><b>Como posso ajudar?</b><p>Combine filtros na mesma pergunta ou escolha um exemplo.</p>${examplesMarkup()}</div>`}</div><form class="assistant-composer" id="assistant-chat-form"><label class="sr-only" for="assistant-chat-question">Escreva sua pergunta</label><textarea id="assistant-chat-question" rows="2" maxlength="600" placeholder="Ex.: itens do Gabriel com demanda e sem pedido" required></textarea><button class="primary-btn" type="submit">Consultar</button></form><p class="assistant-data-note">As respostas usam regras e dados locais. A consulta leva cerca de 5 segundos para apresentar a lista.</p></section></div>${questionTypesMarkup()}</div>`;
   }
 
   async function buildWorkbook(result, ExcelJS) {

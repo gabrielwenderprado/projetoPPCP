@@ -3025,6 +3025,7 @@ function bindView() {
     const makeContext = () => ({
       items: DATA?.items || [],
       analysts: [...new Set((DATA?.items || []).map(item => String(item.analyst || '').trim()).filter(Boolean))],
+      currentAnalyst: currentUser?.analyst || '',
       today: new Date(),
       totalDemand,
       hasOpenOrder,
@@ -3091,6 +3092,11 @@ function bindView() {
       assistantChatHistory = [];
       render();
     };
+    const typesModal = $('#assistant-types-modal');
+    const typesOpenButton = $('[data-chat-types-open]');
+    const closeTypesModal = () => { if (typesModal) typesModal.hidden = true; };
+    if (typesOpenButton && typesModal) typesOpenButton.onclick = () => { typesModal.hidden = false; typesModal.querySelector('.assistant-types-dialog')?.focus(); };
+    document.querySelectorAll('[data-chat-types-close]').forEach(button => button.onclick = closeTypesModal);
     if (form) form.onsubmit = event => { event.preventDefault(); submitQuestion(input?.value); };
     if (input) input.onkeydown = event => {
       if (event.key === 'Enter' && !event.shiftKey) {
@@ -3099,7 +3105,7 @@ function bindView() {
       }
     };
     document.querySelectorAll('.assistant-material-code').forEach(button => button.onclick = () => openMaterialDetail(button.dataset.code || ''));
-    document.querySelectorAll('[data-chat-prompt]').forEach(button => button.onclick = () => submitQuestion(button.dataset.chatPrompt));
+    document.querySelectorAll('[data-chat-prompt]').forEach(button => button.onclick = () => { if (typesModal) typesModal.hidden = true; submitQuestion(button.dataset.chatPrompt); });
     document.querySelectorAll('[data-chat-more]').forEach(button => button.onclick = () => {
       const entry = assistantChatHistory.find(item => item.id === button.dataset.chatMore);
       if (!entry) return;

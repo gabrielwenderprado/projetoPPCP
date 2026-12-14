@@ -512,11 +512,11 @@ async function run() {
   const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(htmlSource, /data-view="assistantChat"><span>◌<\/span> NEXT AI/, 'A navegação deve exibir NEXT AI.');
   assert.match(htmlSource, /assistant-question-bank\.js[\s\S]*assistant-chat\.js[\s\S]*assets\/app\.js/, 'O catálogo deve carregar antes do chat e do app.js.');
-  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261214-next-ai-v7[\s\S]*assistant-chat\.js\?v=20261214-next-ai-v9[\s\S]*assets\/app\.js\?v=20261214-next-ai-v10/, 'O HTML deve carregar a versão atualizada do app.');
+  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261214-next-ai-v8[\s\S]*assistant-chat\.js\?v=20261214-next-ai-v11[\s\S]*assets\/app\.js\?v=20261214-next-ai-v10/, 'O HTML deve carregar a versão interativa atualizada do app.');
   const workerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v38-next-ai-natural-language'/, 'O cache PWA deve avançar para esta revisão.');
-  assert.match(workerSource, /assistant-question-bank\.js\?v=20261214-next-ai-v7/, 'O service worker deve armazenar o catálogo offline atualizado.');
-  assert.match(workerSource, /assistant-chat\.js\?v=20261214-next-ai-v9/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
+  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v40-next-ai-question-types'/, 'O cache PWA deve avançar para a revisão interativa.');
+  assert.match(workerSource, /assistant-question-bank\.js\?v=20261214-next-ai-v8/, 'O service worker deve armazenar o catálogo offline atualizado.');
+  assert.match(workerSource, /assistant-chat\.js\?v=20261214-next-ai-v11/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
   assert.match(workerSource, /app\.js\?v=20261214-next-ai-v10/, 'O service worker deve armazenar o app atualizado.');
   assert.match(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), /setTimeout\(\(\) => \{[\s\S]*chat\.evaluate\(evaluationQuestion, makeContext\(\)\)/, 'A resposta só deve ser entregue depois da preparação.');
   const chatSource = fs.readFileSync(path.join(root, 'assets/assistant-chat.js'), 'utf8');

@@ -45,8 +45,9 @@
       aboveMaximum: ['acima do maximo', 'acima do estoque maximo', 'maior que o maximo', 'maior que o estoque maximo', 'estoque elevado', 'estoque alto', 'estoque parado', 'excesso de estoque', 'estoque excedente', 'saldo alto', 'possui estoque sobrando'],
       sufficientStock: ['estoque suficiente', 'saldo suficiente', 'atende a demanda', 'atende à demanda', 'cobre a demanda', 'cobertura de estoque', 'com cobertura', 'estoque para atender', 'estoque para mais de', 'sem falta hoje'],
       needsPurchase: ['precisa de compra', 'precisam de compra', 'necessidade de compra', 'necessidade de reposicao', 'necessidade de reposição', 'precisa comprar', 'precisam comprar', 'compra urgente', 'comprar urgente', 'pendente de compra', 'pendentes de compra', 'acao do comprador', 'ação do comprador'],
-      impactProduction: ['impacta a producao', 'impacta a produção', 'impactar a producao', 'impactar a produção', 'compromete a producao', 'compromete a produção', 'comprometer a programação', 'comprometer a programacao', 'pode parar a fabrica', 'pode parar a fábrica', 'parar a montagem', 'atrasar a montagem', 'risco de producao', 'risco de produção', 'gargalo de producao', 'gargalo de produção'],
+      impactProduction: ['impacta a producao', 'impacta a produção', 'impactar a producao', 'impactar a produção', 'compromete a producao', 'compromete a produção', 'comprometer a producao', 'comprometer a produção', 'comprometer a programação', 'comprometer a programacao', 'não comprometer a produção', 'nao comprometer a producao', 'não comprometa a produção', 'nao comprometa a producao', 'sem comprometer a produção', 'sem comprometer a producao', 'pode parar a fabrica', 'pode parar a fábrica', 'parar a montagem', 'atrasar a montagem', 'risco de producao', 'risco de produção', 'gargalo de producao', 'gargalo de produção'],
       comparison: ['compare', 'comparar', 'comparação', 'comparacao', 'diferença', 'diferenca', 'maior demanda', 'maior risco', 'maior necessidade', 'ranking', 'ordene', 'ordenar', 'top', 'mais críticos', 'mais criticos'],
+      summary: ['resumo da carteira', 'resuma a carteira', 'analise a carteira', 'analisa a carteira', 'analise minha carteira', 'analisa minha carteira', 'minha carteira', 'visao da carteira', 'visão da carteira', 'panorama da carteira'],
       inStock: ['com estoque', 'tem estoque', 'possui estoque', 'estoque positivo', 'estoque disponivel', 'com saldo disponivel'],
       outOfStock: ['sem estoque', 'estoque zerado', 'estoque zero', 'sem saldo', 'saldo zerado', 'estoque igual a zero'],
       purchased: ['comprado', 'comprados', 'comprada', 'compradas', 'item de compra', 'itens de compra'],
@@ -78,7 +79,13 @@
       { label: 'Em atenção sem pedido', question: 'Itens em atenção que não têm mais pedido' },
       { label: 'Críticos sem pedido', question: 'Liste os itens críticos sem pedido' },
       { label: 'Estoque abaixo do mínimo', question: 'Quais materiais estão abaixo do estoque mínimo?' },
-      { label: 'Estoque zerado', question: 'Quais materiais estão sem estoque?' }
+      { label: 'Estoque zerado', question: 'Quais materiais estão sem estoque?' },
+      { label: 'Risco de produção', question: 'Quais materiais podem comprometer a produção na semana 50?' },
+      { label: 'Compra urgente', question: 'Quais itens precisam de compra para evitar ruptura?' },
+      { label: 'Cobertura insuficiente', question: 'Quais materiais não possuem cobertura para a programação?' },
+      { label: 'Pedidos para cobrar', question: 'Quais pedidos estão atrasados e precisam de cobrança?' },
+      { label: 'Resumo da carteira', question: 'Faça um resumo da carteira do Gabriel' },
+      { label: 'Mais urgentes', question: 'Ordene os materiais pela maior urgência' }
     ])
   });
 
@@ -107,12 +114,14 @@
     list.splice(0, list.length, ...expanded);
   });
   const extraNaturalTerms = {
-    demand: ['tem consumo', 'gera consumo', 'possui consumo', 'tem utilização', 'tem utilizacao', 'entra no plano', 'está planejado', 'esta planejado', 'vai ser usado', 'será usado'],
-    noOrder: ['não foi comprado', 'nao foi comprado', 'ainda não comprei', 'ainda nao comprei', 'sem solicitação', 'sem solicitacao', 'sem requisição', 'sem requisicao', 'não tem oc aberta', 'nao tem oc aberta'],
-    overdue: ['pedido antigo', 'pedido pendente', 'pedido vencido', 'compra atrasada', 'compras atrasadas', 'está pendente', 'esta pendente', 'fora da data'],
-    critical: ['faltando no estoque', 'falta de material', 'risco alto', 'risco vermelho', 'precisa comprar urgente', 'urgente para compras'],
-    attention: ['precisa acompanhar', 'em acompanhamento', 'com acompanhamento', 'risco amarelo', 'atenção de compras', 'atencao de compras'],
-    belowMinimum: ['abaixo da segurança', 'abaixo da seguranca', 'não atinge o mínimo', 'nao atinge o minimo', 'saldo menor que segurança', 'saldo menor que seguranca']
+    demand: ['tem consumo', 'gera consumo', 'possui consumo', 'tem utilização', 'tem utilizacao', 'entra no plano', 'está planejado', 'esta planejado', 'vai ser usado', 'será usado', 'necessidade de produção', 'consumo previsto', 'quantidade necessária'],
+    noOrder: ['não foi comprado', 'nao foi comprado', 'ainda não comprei', 'ainda nao comprei', 'sem solicitação', 'sem solicitacao', 'sem requisição', 'sem requisicao', 'não tem oc aberta', 'nao tem oc aberta', 'compra inexistente', 'não comprado', 'nao comprado'],
+    withOrder: ['com oc aberta', 'ordem aberta', 'pedido em aberto', 'pedido parcialmente recebido', 'compra já feita', 'compra ja feita'],
+    overdue: ['pedido antigo', 'pedido pendente', 'pedido vencido', 'compra atrasada', 'compras atrasadas', 'está pendente', 'esta pendente', 'fora da data', 'entrega não recebida', 'entrega nao recebida', 'precisa cobrar fornecedor'],
+    critical: ['faltando no estoque', 'falta de material', 'risco alto', 'risco vermelho', 'precisa comprar urgente', 'urgente para compras', 'pode comprometer a programação', 'pode comprometer a programacao', 'pode impedir a fabricação', 'pode impedir a fabricacao'],
+    attention: ['precisa acompanhar', 'em acompanhamento', 'com acompanhamento', 'risco amarelo', 'atenção de compras', 'atencao de compras', 'monitorar recebimento'],
+    belowMinimum: ['abaixo da segurança', 'abaixo da seguranca', 'não atinge o mínimo', 'nao atinge o minimo', 'saldo menor que segurança', 'saldo menor que seguranca', 'próximo do limite mínimo', 'proximo do limite minimo'],
+    needsPurchase: ['evitar ruptura', 'evitar falta', 'ação do comprador', 'acao do comprador', 'precisa de reposição', 'precisa de reposicao', 'antecipar compra', 'antecipação de entrega', 'antecipacao de entrega']
   };
   Object.entries(extraNaturalTerms).forEach(([key, values]) => {
     if (Array.isArray(bank.synonyms?.[key])) {
