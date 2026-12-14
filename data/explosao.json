@@ -10631,8 +10631,8 @@
       "demands": {
         "DEM 10/2026": 0,
         "DEM 11/2026": 0,
-        "DEM 12/2026": 0,
-        "DEM 01/2026": 0,
+        "DEM 12/2026": 400,
+        "DEM 01/2026": 1000,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
@@ -10640,7 +10640,7 @@
         "DEM 10/2026": 0,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 2000
+        "DEM 01/2026": 1000
       },
       "obtention": [
         {
@@ -292045,6 +292045,13 @@
         "description": "SUPORTE CINTA/LIMITADOR INTERNO DA PORTA 50 X 20 (GANCHO U Ø5,00)",
         "quantity": 4,
         "stock": 850,
+        "demand": 0
+      },
+      {
+        "code": "01.02.02.0000000028",
+        "description": "ARRUELA LISA ABA LARGA M16 X 50 X 3,00MM ZINCADO BRANCO DIN 9021",
+        "quantity": 20,
+        "stock": 0,
         "demand": 0
       }
     ],
