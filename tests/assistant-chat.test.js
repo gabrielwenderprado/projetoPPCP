@@ -284,8 +284,13 @@ async function run() {
   assertIntent('Críticos sem pedidos', 'critical_without_orders');
   assertIntent('Materiais com demanda e sem pedido', 'demand_without_orders');
   assertIntent('O que falta na semana 52?', 'weekly_shortage');
+  assertIntent('Quais materiais podem faltar na W32?', 'weekly_shortage');
   assertIntent('Qual semana 50?', 'week_clarification');
   assertIntent('Itens críticos', 'critical_items');
+  assertIntent('Quais materiais estão acima do estoque máximo?', 'material_query');
+  assertIntent('Quais itens possuem estoque suficiente para atender à demanda?', 'material_query');
+  assertIntent('Quais materiais precisam de compra urgente?', 'material_query');
+  assertIntent('Quais materiais podem impactar a produção?', 'material_query');
   assertIntent('Itens em atenção que têm demanda', 'attention_items');
   assertIntent('Itens em atenção que não têm demanda', 'attention_items');
   assertIntent('Itens em atenção que não têm mais pedido', 'materials_without_orders');
@@ -382,7 +387,7 @@ async function run() {
   assert.equal(weekly.items[0].shortageQuantity, 2);
   assert.equal(weekly.summary[0].value, 1);
   assert.equal(weekly.summary[2].value, 1);
-  assert.equal(weekly.summary.length, 3, 'A resposta padrão não deve resumir novos materiais na crítica.');
+  assert.equal(weekly.summary.length, 4, 'A resposta padrão deve separar materiais únicos de ocorrências agrupadas.');
   assert.equal(weekly.items[0].newCritical, false);
   assert.doesNotMatch(weekly.displayColumns.map(([, label]) => label).join(' '), /novo na crítica/i);
   assert.doesNotMatch(weekly.columns.map(([, label]) => label).join(' '), /novo material crítico/i);
@@ -395,7 +400,7 @@ async function run() {
   const onlyNewCritical = chat.evaluate('Quais materiais novos entraram na crítica na semana 50?', fixture);
   assert.equal(onlyNewCritical.count, 1);
   assert.equal(onlyNewCritical.items[0].newCritical, true);
-  assert.equal(onlyNewCritical.summary.length, 4);
+  assert.equal(onlyNewCritical.summary.length, 5);
   assert.ok(onlyNewCritical.displayColumns.some(([, label]) => /novo na crítica/i.test(label)));
   assert.ok(onlyNewCritical.columns.some(([, label]) => /novo material crítico/i.test(label)));
   assert.equal(chat.evaluate('Quais materiais novos entraram na crítica?', fixture).intent, 'new_critical_missing_week');
@@ -446,12 +451,15 @@ async function run() {
   assert.ok(option50, 'O Mapa Produtivo deve oferecer a semana 50 de 2026.');
   const actualWeekly = chat.evaluate('O que vai faltar na semana 50?', actualContext);
   assert.equal(actualWeekly.week.key, option50.key);
-  assert.equal(actualWeekly.count, actualContext.getWeeklyRows(option50.key).length);
+  assert.equal(actualWeekly.count, new Set(actualContext.getWeeklyRows(option50.key).map(row => row.code)).size,
+    'A tabela semanal deve mostrar cada código de material uma única vez.');
+  assert.equal(actualWeekly.occurrenceCount, actualContext.getWeeklyRows(option50.key).length,
+    'A resposta deve preservar a quantidade original de ocorrências para conferência.');
   assert.ok(actualWeekly.items.every(item => item.code && item.en && item.required > 0));
   assert.equal(actualWeekly.summary[0].value, actualContext.getWeeklyCars(option50.key).length);
-  assert.equal(actualWeekly.summary[0].value, new Set(actualWeekly.items.map(item => item.en)).size,
-    'O resumo deve contar as mesmas ENs únicas presentes na lista semanal.');
-  assert.equal(actualWeekly.summary.length, 3, 'A resposta semanal padrão não deve exibir novidades.');
+  assert.equal(actualWeekly.summary[0].value, new Set(actualContext.getWeeklyRows(option50.key).map(row => row.en)).size,
+    'O resumo deve contar as ENs únicas presentes nas ocorrências semanais.');
+  assert.equal(actualWeekly.summary.length, 4, 'A resposta semanal padrão deve mostrar materiais e ocorrências sem novidades.');
   const actualNewCritical = chat.evaluate('Quantos materiais novos entraram na crítica da semana 50?', actualContext);
   assert.equal(actualNewCritical.week.key, option50.key);
   assert.ok(actualNewCritical.items.every(item => item.newCritical));
@@ -463,9 +471,9 @@ async function run() {
   if (option53) {
     actualWeek53 = chat.evaluate('Traga os itens críticos da semana 53', actualContext);
     assert.equal(actualWeek53.week.key, option53.key);
-    assert.equal(actualWeek53.summary[0].value, new Set(actualWeek53.items.map(item => item.en)).size,
-      'A semana 53 deve contar ENs distintas das mesmas linhas críticas apresentadas.');
-    assert.equal(actualWeek53.summary.length, 3, 'A novidade não deve aparecer na crítica semanal sem solicitação.');
+    assert.equal(actualWeek53.summary[0].value, new Set(actualContext.getWeeklyRows(option53.key).map(row => row.en)).size,
+      'A semana 53 deve contar ENs distintas das ocorrências críticas apresentadas.');
+    assert.equal(actualWeek53.summary.length, 4, 'A novidade não deve aparecer na crítica semanal sem solicitação.');
   }
 
   const buffer = await chat.buildWorkbook(overdue, ExcelJS);
@@ -504,13 +512,13 @@ async function run() {
   const htmlSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   assert.match(htmlSource, /data-view="assistantChat"><span>◌<\/span> NEXT AI/, 'A navegação deve exibir NEXT AI.');
   assert.match(htmlSource, /assistant-question-bank\.js[\s\S]*assistant-chat\.js[\s\S]*assets\/app\.js/, 'O catálogo deve carregar antes do chat e do app.js.');
-  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261211-next-ai-v6[\s\S]*assistant-chat\.js\?v=20261211-next-ai-v7[\s\S]*assets\/app\.js\?v=20261211-next-ai-v8/, 'O HTML deve carregar a versão atualizada do app.');
+  assert.match(htmlSource, /assistant-question-bank\.js\?v=20261214-next-ai-v7[\s\S]*assistant-chat\.js\?v=20261214-next-ai-v9[\s\S]*assets\/app\.js\?v=20261214-next-ai-v10/, 'O HTML deve carregar a versão atualizada do app.');
   const workerSource = fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8');
-  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v36-next-ai-weekly-critical-notices'/, 'O cache PWA deve avançar para esta revisão.');
-  assert.match(workerSource, /assistant-question-bank\.js\?v=20261211-next-ai-v6/, 'O service worker deve armazenar o catálogo offline atualizado.');
-  assert.match(workerSource, /assistant-chat\.js\?v=20261211-next-ai-v7/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
-  assert.match(workerSource, /app\.js\?v=20261211-next-ai-v8/, 'O service worker deve armazenar o app atualizado.');
-  assert.match(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), /setTimeout\(\(\) => \{[\s\S]*chat\.evaluate\(text, makeContext\(\)\)/, 'A resposta só deve ser entregue depois da preparação.');
+  assert.match(workerSource, /CACHE_NAME = 'dashboard-estoque-v38-next-ai-natural-language'/, 'O cache PWA deve avançar para esta revisão.');
+  assert.match(workerSource, /assistant-question-bank\.js\?v=20261214-next-ai-v7/, 'O service worker deve armazenar o catálogo offline atualizado.');
+  assert.match(workerSource, /assistant-chat\.js\?v=20261214-next-ai-v9/, 'O service worker deve armazenar o módulo do chat offline atualizado.');
+  assert.match(workerSource, /app\.js\?v=20261214-next-ai-v10/, 'O service worker deve armazenar o app atualizado.');
+  assert.match(fs.readFileSync(path.join(root, 'assets/app.js'), 'utf8'), /setTimeout\(\(\) => \{[\s\S]*chat\.evaluate\(evaluationQuestion, makeContext\(\)\)/, 'A resposta só deve ser entregue depois da preparação.');
   const chatSource = fs.readFileSync(path.join(root, 'assets/assistant-chat.js'), 'utf8');
   assert.match(chatSource, /<table class="data-table assistant-results-table"/, 'A resposta deve usar o modelo original de tabela.');
   assert.doesNotMatch(chatSource, /\b(fetch|XMLHttpRequest|WebSocket)\b/, 'O chat não deve enviar consultas para serviços externos.');

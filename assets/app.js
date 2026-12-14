@@ -3047,6 +3047,13 @@ function bindView() {
     const submitQuestion = question => {
       const text = String(question || '').trim();
       if (!text || !chat) return;
+      const previousEntry = [...assistantChatHistory].reverse().find(item => !item.pending && item.result);
+      const continuation = /^(agora|e\s|desses?\b|dessas?\b|somente|apenas|mostre apenas|retire|faça o mesmo|faca o mesmo|compare|ordene)/i.test(text);
+      const normalizeAssistantText = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const hasExplicitAnalyst = makeContext().analysts.some(name => normalizeAssistantText(text).includes(normalizeAssistantText(name)));
+      const evaluationQuestion = continuation && previousEntry && !hasExplicitAnalyst
+        ? `${previousEntry.question} ${text}`
+        : text;
       const id = `chat-${Date.now()}-${++assistantChatCounter}`;
       const entry = { id, question: text, pending: true };
       assistantChatHistory.push(entry);
@@ -3066,7 +3073,7 @@ function bindView() {
         assistantChatTimers.delete(id);
         const pendingEntry = assistantChatHistory.find(item => item.id === id);
         if (!pendingEntry || !pendingEntry.pending) return;
-        pendingEntry.result = chat.evaluate(text, makeContext());
+        pendingEntry.result = chat.evaluate(evaluationQuestion, makeContext());
         pendingEntry.pending = false;
         if (view !== 'assistantChat') return;
         render();

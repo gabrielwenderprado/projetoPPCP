@@ -21,7 +21,7 @@
   };
 
   function parseWeek(text) {
-    const match = normalize(text).match(/\b(?:semana|s)\s*0?(\d{1,2})(?:\s*[/-]\s*(20\d{2}))?\b/);
+    const match = normalize(text).match(/\b(?:semana|s|w|week)\s*0?(\d{1,2})(?:\s*[/-]\s*(20\d{2}))?\b/);
     if (!match) return null;
     const week = Number(match[1]);
     if (week < 1 || week > 53) return null;
@@ -122,6 +122,11 @@
     const asksAttention = hasPhrase(text, synonyms.attention);
     const asksNewCritical = hasPhrase(text, synonyms.newCritical);
     const asksBelowMinimum = hasPhrase(text, synonyms.belowMinimum);
+    const asksAboveMaximum = hasPhrase(text, synonyms.aboveMaximum);
+    const asksSufficientStock = hasPhrase(text, synonyms.sufficientStock);
+    const asksNeedsPurchase = hasPhrase(text, synonyms.needsPurchase);
+    const asksProductionImpact = hasPhrase(text, synonyms.impactProduction);
+    const asksComparison = hasPhrase(text, synonyms.comparison);
     const asksInStock = !hasPhrase(text, synonyms.outOfStock) && hasPhrase(text, synonyms.inStock);
     const asksOutOfStock = hasPhrase(text, synonyms.outOfStock);
     const asksAllMaterials = hasPhrase(text, synonyms.allMaterials);
@@ -140,6 +145,11 @@
       requireCritical: asksCritical,
       requireAttention: asksAttention,
       requireBelowMinimum: asksBelowMinimum,
+      requireAboveMaximum: asksAboveMaximum,
+      requireSufficientStock: asksSufficientStock,
+      requireNeedsPurchase: asksNeedsPurchase,
+      requireProductionImpact: asksProductionImpact,
+      comparison: asksComparison,
       requireInStock: asksInStock,
       requireOutOfStock: asksOutOfStock,
       allMaterials: asksAllMaterials,
@@ -151,9 +161,10 @@
     const asksHelp = hasPhrase(text, synonyms.help);
     const asksKanbanData = asksKanban && (asksCritical || asksAttention || asksShortage || asksAllMaterials
       || asksNoOrder || asksWithOrder || asksDemand || asksNoDemand || asksBelowMinimum || asksInStock || asksOutOfStock || mentionsItems);
+    const extendedFilter = asksAboveMaximum || asksSufficientStock || asksNeedsPurchase || asksProductionImpact || asksComparison;
     const hasSpecificFilter = analyst || categoryTerms.length || codes.length || asksShortage || asksOverdue
       || asksNoOrder || asksWithOrder || asksDemand || asksNoDemand || asksCritical || asksAttention || asksNewCritical || asksBelowMinimum
-      || asksInStock || asksOutOfStock || asksAllMaterials || asksPurchased || asksManufactured || asksKanbanData || asksStructure;
+      || asksInStock || asksOutOfStock || asksAllMaterials || asksPurchased || asksManufactured || asksKanbanData || asksStructure || extendedFilter;
 
     if (asksAllTabs) return { intent: 'dashboard_guide', week, tab: null, model: '', filters };
     if (tab && (asksTabInfo || !hasSpecificFilter)) return { intent: 'tab_guide', week, tab, model: '', filters };
@@ -167,9 +178,12 @@
     if (asksNoOrder && asksDemand) return { intent: 'demand_without_orders', week, filters };
     if (asksNoOrder) return { intent: 'materials_without_orders', week, filters };
     if (asksNewCritical && !week) return { intent: 'new_critical_missing_week', week, filters };
-    if (asksShortage && !week) return { intent: 'weekly_missing_week', week, filters };
+    if (asksShortage && !week && (asksProductionImpact || asksNeedsPurchase)) return { intent: 'material_query', week, filters: { ...filters, _extendedFilter: true } };
+    if (asksShortage && !week && !mentionsItems) return { intent: 'weekly_missing_week', week, filters };
+    if (asksShortage && !week) return { intent: 'critical_items', week, filters: { ...filters, requireCritical: true, purchasedOnly: true } };
     if (asksAttention) return { intent: 'attention_items', week, filters };
     if (asksCritical) return { intent: 'critical_items', week, filters };
+    if (extendedFilter) return { intent: 'material_query', week, filters: { ...filters, _extendedFilter: extendedFilter } };
     if (week) return { intent: 'week_clarification', week, filters };
     if (hasSpecificFilter) return { intent: 'material_query', week, filters };
     return { intent: 'unknown', week, filters };
@@ -361,6 +375,59 @@
     };
   }
 
+  // A fonte semanal tem uma linha por material em cada EN. Para o NEXT AI,
+  // a unidade visual é o material: uma linha por código, com as ocorrências
+  // agrupadas nos detalhes do código clicável.
+  function consolidateWeeklyRows(rows, context, weekOption) {
+    const groups = new Map();
+    (rows || []).forEach(row => {
+      const code = String(row.code || row.item?.code || '').trim();
+      if (!code) return;
+      if (!groups.has(code)) groups.set(code, []);
+      groups.get(code).push(row);
+    });
+    return [...groups.entries()].map(([code, occurrences]) => {
+      const first = occurrences[0];
+      const item = first.item || {};
+      const stock = numberValue(item.stock);
+      const required = occurrences.reduce((sum, row) => sum + numberValue(row.required), 0);
+      const receiptQuantity = occurrences.reduce((sum, row) => sum + numberValue(row.weeklyReceiptQuantity ?? row.receiptQuantity ?? row.order?.quantity ?? row.order), 0);
+      const enList = [...new Set(occurrences.map(row => String(row.en || row.record?.en || '').trim()).filter(Boolean))];
+      const pvList = [...new Set(occurrences.map(row => String(row.pv || row.record?.pv || row.record?.pedidoVenda || '').trim()).filter(Boolean))];
+      const clientList = [...new Set(occurrences.map(row => String(row.record?.client || row.record?.cliente || '').trim()).filter(Boolean))];
+      const representative = {
+        ...first,
+        code,
+        en: enList.join(' · '),
+        pv: pvList.join(' · '),
+        required,
+        weeklyReceiptQuantity: receiptQuantity,
+        receiptQuantity,
+        balanceWithOrder: stock + receiptQuantity - required,
+        order: first.order || {},
+        _weeklyOccurrenceCount: occurrences.length
+      };
+      const entry = weeklyItem(representative, context, weekOption);
+      entry.occurrenceCount = occurrences.length;
+      entry.display.en = enList.length ? enList.join(' · ') : '—';
+      entry.display.required = `${ptNumber(required)} ${entry.unit}`;
+      entry.display.receipt = `${first.orderMonth || 'Sem recebimento previsto'} · ${receiptQuantity ? `${ptNumber(receiptQuantity)} ${entry.unit}` : '0'}`;
+      entry.display.balance = `${ptNumber(representative.balanceWithOrder)} ${entry.unit}`;
+      entry.details['ENs relacionadas'] = enList.join(' · ') || '—';
+      entry.details['Pedidos de venda relacionados'] = pvList.join(' · ') || '—';
+      entry.details['Clientes relacionados'] = clientList.join(' · ') || '—';
+      entry.details['Ocorrências agrupadas'] = `${occurrences.length} ${occurrences.length === 1 ? 'ocorrência' : 'ocorrências'} para este código`;
+      entry.details['Necessidade total agrupada'] = `${ptNumber(required)} ${entry.unit}`;
+      entry.export.en = enList.join(' · ');
+      entry.export.pv = pvList.join(' · ');
+      entry.export.required = required;
+      entry.export.receiptQuantity = receiptQuantity;
+      entry.export.projectedBalance = representative.balanceWithOrder;
+      entry.export.shortageQuantity = Math.max(0, -representative.balanceWithOrder);
+      return entry;
+    });
+  }
+
   const weeklyColumns = [
     ['en', 'EN', 16], ['pv', 'Pedido de venda', 20], ['client', 'Cliente', 28], ['model', 'Modelo / estrutura', 28],
     ['date', 'Data programada', 16], ['productionStatus', 'Status de produção', 20], ['week', 'Semana', 18],
@@ -453,6 +520,10 @@
     if (filters.requireCritical && riskLabel(item, context).toLowerCase() !== 'crítico') return false;
     if (filters.requireAttention && riskLabel(item, context).toLowerCase() !== 'em atenção') return false;
     if (filters.requireBelowMinimum && numberValue(item.stock) >= minimum(item, context)) return false;
+    if (filters.requireAboveMaximum && (!numberValue(item.stockMax) || numberValue(item.stock) <= numberValue(item.stockMax))) return false;
+    if (filters.requireSufficientStock && (demand <= 0 || numberValue(item.stock) < demand)) return false;
+    if (filters.requireNeedsPurchase && suggested(item, context, demand) <= 0) return false;
+    if (filters.requireProductionImpact && !(demand > 0 && (riskLabel(item, context).toLowerCase() === 'crítico' || numberValue(item.stock) < demand))) return false;
     if (filters.requireInStock && numberValue(item.stock) <= 0) return false;
     if (filters.requireOutOfStock && numberValue(item.stock) > 0) return false;
     if (filters.purchasedOnly && !isPurchased(item, context)) return false;
@@ -472,6 +543,10 @@
     if (filters.requireCritical) parts.push('críticos');
     if (filters.requireAttention) parts.push('em atenção');
     if (filters.requireBelowMinimum) parts.push('abaixo do mínimo');
+    if (filters.requireAboveMaximum) parts.push('acima do máximo');
+    if (filters.requireSufficientStock) parts.push('com estoque suficiente');
+    if (filters.requireNeedsPurchase) parts.push('com necessidade de compra');
+    if (filters.requireProductionImpact) parts.push('com impacto potencial na produção');
     if (filters.requireInStock) parts.push('com estoque');
     if (filters.requireOutOfStock) parts.push('sem estoque');
     if (filters.purchasedOnly && !filters.requireNoOrder) parts.push('comprados');
@@ -592,18 +667,19 @@
       const title = parsed.filters.onlyNewCritical
         ? `Novos itens críticos da ${option.label}`
         : parsed.filters.requireCritical ? `Itens críticos da ${option.label}` : `Faltas previstas para ${option.label}`;
-      result = resultBase(question, parsed, title, 'Claro, aqui estão os itens críticos da semana que podem impactar a saída dos carros.');
+      result = resultBase(question, parsed, title, 'Claro, aqui estão os materiais críticos da semana. Cada código aparece uma única vez; as ENs relacionadas ficam agrupadas nos detalhes.');
       result.week = option;
       result.comparisonWeek = priorWeek;
+      const consolidatedItems = consolidateWeeklyRows(filteredRows, context, option);
       result.summary = [
         { label: 'Carros com itens críticos', value: carCount },
-        { label: 'Ocorrências críticas', value: `${filteredRows.length} · ${materialCodes.size} material(is) único(s)` },
+        { label: 'Materiais únicos', value: materialCodes.size },
+        { label: 'Ocorrências agrupadas', value: filteredRows.length },
         { label: 'Materiais sem solicitação', value: noRequestCodes.size }
       ];
       if (showNovelty) result.summary.push({ label: priorWeek ? `Novos materiais vs. ${priorWeek.label}` : 'Novos materiais críticos', value: priorWeek ? newCodesInResult.size : 'Sem semana anterior' });
       result.note = `Na ${option.label}, há ${carCount} carro(s) na lista semanal de itens críticos, ${filteredRows.length} ocorrência(s) em ${materialCodes.size} material(is) único(s), dos quais ${noRequestCodes.size} sem solicitação.${showNovelty ? ` ${priorWeek ? `${newCodesInResult.size} material(is) entraram na crítica em comparação com ${priorWeek.label}.` : 'Não há uma semana anterior disponível para medir novas entradas na crítica.'}` : ''}`;
-      result.items = filteredRows.map(row => {
-        const entry = weeklyItem(row, context, option);
+      result.items = consolidatedItems.map(entry => {
         entry.newCritical = showNovelty && newCriticalCodes.has(entry.code);
         if (showNovelty) {
           entry.display.newCritical = entry.newCritical ? 'Sim · novo nesta semana' : 'Não';
@@ -615,6 +691,7 @@
         return entry;
       });
       result.count = result.items.length;
+      result.occurrenceCount = filteredRows.length;
       result.displayColumns = [
         ['en', 'EN'], ['code', 'Código'], ['description', 'Descrição'], ['model', 'Modelo'],
         ['required', 'Necessário'], ['stock', 'Estoque'], ['receipt', 'Recebimento considerado'], ['balance', 'Saldo projetado'],
@@ -745,8 +822,11 @@
       ? `<div class="assistant-week-summary" role="group" aria-label="Resumo da semana">${result.summary.map(metric => `<div class="assistant-week-summary-card"><b>${escapeHtml(displayValue(metric.value))}</b><span>${escapeHtml(metric.label)}</span></div>`).join('')}</div>`
       : '';
     const exportButton = result.items.length ? `<button type="button" class="primary-btn assistant-export" data-chat-export="${escapeHtml(id)}">Exportar ${result.items.length} itens para Excel</button>` : '';
+    const countLabel = result.intent === 'weekly_shortage'
+      ? `${result.count} ${result.count === 1 ? 'material único' : 'materiais únicos'}${result.occurrenceCount > result.count ? ` · ${result.occurrenceCount} ocorrências agrupadas` : ''}`
+      : `${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}`;
     const naturalText = result.count ? `Encontrei ${result.count} ${result.count === 1 ? 'resultado' : 'resultados'} para você. ${result.note || ''}` : (result.emptyMessage || 'Não encontrei resultados para esse pedido.');
-    return `<div class="assistant-natural-reply"><span class="assistant-reply-label">NEXT AI</span><p>${escapeHtml(naturalText)}</p></div><div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3></div><span class="assistant-count">${result.count} ${result.count === 1 ? 'resultado' : 'resultados'}</span></div>${summary}${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'Consulte um código para abrir os detalhes completos do material.')}</small>${exportButton}</div>`;
+    return `<div class="assistant-natural-reply"><span class="assistant-reply-label">NEXT AI</span><p>${escapeHtml(naturalText)}</p></div><div class="assistant-result-head"><div><h3>${escapeHtml(result.title)}</h3>${result.intent === 'weekly_shortage' ? '<small class="assistant-result-subtitle">Código repetido não é duplicado: as ENs ficam agrupadas no detalhe.</small>' : ''}</div><span class="assistant-count">${escapeHtml(countLabel)}</span></div>${summary}${table}<div class="assistant-result-footer"><small>${escapeHtml(result.footerNote || 'Consulte um código para abrir os detalhes completos do material.')}</small>${exportButton}</div>`;
   }
 
   function renderView(history) {
