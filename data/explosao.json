@@ -6797,7 +6797,7 @@
     {
       "code": "02.03.03.0000068280",
       "description": "CHAVETA DE FIXAÇAO DA ENGRENAGEM DO EQUIPAMENTO SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -15545,7 +15545,7 @@
       "description": "BASE APOIO SUPORTE CESTO SKYCITY 10",
       "analyst": "PEDRO",
       "family": "PEÇA",
-      "obtentionType": "Fabricado",
+      "obtentionType": "Comprado",
       "unit": "UN",
       "stock": 52,
       "stockMax": 0,
@@ -19237,7 +19237,7 @@
     {
       "code": "02.02.03.0000085002",
       "description": "LANÇA INFERIOR - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -21517,7 +21517,7 @@
     {
       "code": "02.02.01.0000067329",
       "description": "PERFIL EXTERNO DA SAPATA DOS EQUIPAMENTOS SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -22889,7 +22889,7 @@
     {
       "code": "02.02.01.0000068218",
       "description": "PINO DE TRAVAMENTO DO COMANDO SUPERIOR SISTEMA MANUAL",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -23001,7 +23001,7 @@
     {
       "code": "02.02.01.0000085286",
       "description": "PINO ENGRENAGEM DE APOIO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -23879,7 +23879,7 @@
     {
       "code": "01.02.02.0000000045",
       "description": "ARRUELA LISA MEDIA M14 X 28 X 2,50MM ZINCADO BRANCO DIN 125 A",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -28253,7 +28253,7 @@
     {
       "code": "02.01.03.0000085063",
       "description": "BORRACHA FECHAMENTO TRASEIRO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "PEÇA",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -34807,7 +34807,7 @@
     {
       "code": "01.15.02.0000000009",
       "description": "INCLINOMETRO COM ADESIVO 127 X 51 X 15MM",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -34951,7 +34951,7 @@
     {
       "code": "01.15.02.0000000117",
       "description": "CAPA DE BANCO COURVIN PARA CAMINHAO IVECO TECTOR 17.210",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -34999,7 +34999,7 @@
     {
       "code": "01.15.02.0000000061",
       "description": "CAPA DE BANCO COURVIN PARA CAMINHAO VW17.210",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35047,7 +35047,7 @@
     {
       "code": "01.15.02.0000000013",
       "description": "CAPA DE BANCO COURVIN PARA CAMINHAO VW24.280",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35095,7 +35095,7 @@
     {
       "code": "01.15.02.0000000022",
       "description": "CAPA DE BANCO COURVIN PARA CAMINHAO VW-8160",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35143,7 +35143,7 @@
     {
       "code": "01.15.02.0000000063",
       "description": "CAPA DE BANCO COURVIN PARA CAMINHAO VW9.180",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35191,7 +35191,7 @@
     {
       "code": "01.15.02.0000000023",
       "description": "CAPA DE BANCO COURVIN PARA TOYOTA HILUX CABINE SIMPLES",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35239,7 +35239,7 @@
     {
       "code": "01.15.02.0000000011",
       "description": "CAPA DE BANCO PRETO PELUCIA",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35287,7 +35287,7 @@
     {
       "code": "01.15.02.0000000026",
       "description": "CAPA DE BANCO TRASEIRO COURVIN PARA CAMINHAO VW14.190",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35335,7 +35335,7 @@
     {
       "code": "01.15.02.0000000027",
       "description": "CAPA DE BANCO TRASEIRO COURVIN PARA CAMINHAO VW17.190",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -35742,7 +35742,7 @@
     {
       "code": "01.15.02.0000000073",
       "description": "CAPA DE VOLANTE PARA CAMINHAO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -36366,7 +36366,7 @@
     {
       "code": "01.15.02.0000000108",
       "description": "NIVEL DE BOLHA TIPO AMPOLA",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39101,7 +39101,7 @@
     {
       "code": "01.02.01.0000000240",
       "description": "PINO DE CENTRO 3/8\"(9,52MM) X 1,50 X 3\"(76,20MM) CLASSE 8.8 ROSCA PARCIAL ZINCADO BRANCO",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39149,7 +39149,7 @@
     {
       "code": "01.02.07.0000000001",
       "description": "PINO QUEBRA DEDO 1/4\" X 2\"",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39197,7 +39197,7 @@
     {
       "code": "01.02.07.0000000005",
       "description": "PINO QUEBRA DEDO 1/4\" X 2\" COM CABO DE AÇO",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39308,7 +39308,7 @@
     {
       "code": "01.09.04.0000000002",
       "description": "PLACA DE ALUMINIO GRAVADO GMYR-9767 30 X 80 X 0,8MM",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39399,7 +39399,7 @@
     {
       "code": "01.09.04.0000000010",
       "description": "PLACA DE ALUMINIO GRAVADO N. NIEV 150X74X0,5MM",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39490,7 +39490,7 @@
     {
       "code": "01.09.04.0000000003",
       "description": "PLACA DE ALUMINO ID (PBT 10 A 23,5 TON) 75 X 60 X 0,5MM",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -39538,7 +39538,7 @@
     {
       "code": "01.09.04.0000000004",
       "description": "PLACA DE ALUMINO ID (PBT ATE 10 TON) 75 X 60 X 0,5MM",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -41785,7 +41785,7 @@
     {
       "code": "01.02.11.0000000032",
       "description": "ABRAÇADEIRA EM NYLON K8 105 X 2.60MM AZUL",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -42689,62 +42689,6 @@
       "obtention": []
     },
     {
-      "code": "04.02.04.0000000003",
-      "description": "GAS MISTURA PADRAO - CAPACIDADE 10M3",
-      "analyst": "BRUNO",
-      "family": "CONSUMIVEL",
-      "obtentionType": "Comprado",
-      "unit": "M³",
-      "stock": 100,
-      "stockMax": 0,
-      "stockValue": 564.4,
-      "safety": 0,
-      "orders": {
-        "PED 06/2026": 0,
-        "PED 07/2026": 0,
-        "PED 08/2026": 0,
-        "PED 09/2026": 0,
-        "PED 10/2026": 1300,
-        "PED 11/2026": 0,
-        "PED 12/2026": 0,
-        "PED 01/2027": 0,
-        "PED 02/2027": 0,
-        "PED 03/2027": 0,
-        "PED 04/2027": 0,
-        "PED 05/2027": 0,
-        "PED 06/2027": 0,
-        "PED 07/2027": 0,
-        "PED 08/2027": 0,
-        "PED 09/2027": 0,
-        "PED 10/2027": 0,
-        "PED 11/2027": 0,
-        "PED 12/2027": 0
-      },
-      "demands": {
-        "DEM 10/2026": 0,
-        "DEM 11/2026": 0,
-        "DEM 12/2026": 0,
-        "DEM 01/2026": 0,
-        "DEM 02/2026": 0,
-        "DEM 03/2027": 0
-      },
-      "colocarSC": {
-        "DEM 10/2026": 0,
-        "DEM 11/2026": 0,
-        "DEM 12/2026": 319.29,
-        "DEM 01/2026": 0
-      },
-      "obtention": [
-        {
-          "request": "0000017705",
-          "quantity": 1300,
-          "plannedDate": "2026-10-30",
-          "status": "AP",
-          "purchaseOrder": ""
-        }
-      ]
-    },
-    {
       "code": "01.02.17.0000000002",
       "description": "ENGATE RAPIDO DOBRADIÇA (SP048)",
       "analyst": "BRUNO",
@@ -42906,7 +42850,7 @@
     {
       "code": "01.02.11.0000000057",
       "description": "ABRAÇADEIRA EM NYLON K8 105 X 2.60MM AMARELO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -46964,7 +46908,7 @@
     {
       "code": "01.02.13.0000000003",
       "description": "CINTA PUXADORA CARROCERIA DE BEBIDAS 690 X 50MM",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -48430,7 +48374,7 @@
     {
       "code": "01.09.03.0000000054",
       "description": "ADESIVO EM VINIL PADRAO (ENEL)",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -48973,7 +48917,7 @@
     {
       "code": "01.13.01.0000000025",
       "description": "CINTA PARA AMARRAÇAO 25MM X 4,5M 0,8TON COM CATRACA E GANCHO J - LARANJA",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "AMARRAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -50413,7 +50357,7 @@
     {
       "code": "01.15.03.0000000006",
       "description": "CESTO AEREO EM FIBRA AUTO NIVELADO NR12",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -50605,7 +50549,7 @@
     {
       "code": "02.03.03.0000069411",
       "description": "ENGRENAGEM GUIA DO EQUIPAMENTO SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -50701,7 +50645,7 @@
     {
       "code": "02.02.01.0000068263",
       "description": "BRAÇO SUPERIOR DO EQUIPAMENTO SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -50749,7 +50693,7 @@
     {
       "code": "01.13.04.0000000009",
       "description": "ESTICADOR 5/16\" GALVANIZADO",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "AMARRAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -51244,7 +51188,7 @@
     {
       "code": "02.02.01.0000066782",
       "description": "BRAÇO INFERIOR ISOLADO DO EQUIPAMENTO SKYCITY 13 LDI",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -51532,7 +51476,7 @@
     {
       "code": "02.02.01.0000002923",
       "description": "BASE CESTA AEREA SKYCITY 13 L / LD / LDI / LDDI",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -51580,7 +51524,7 @@
     {
       "code": "02.02.01.0000072657",
       "description": "TORRE DO EQUIPAMENTO SKYCITY 13 LDI",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -51966,7 +51910,7 @@
       "description": "chapa guia do mancal  - 45.23.01.017",
       "analyst": "KELEN",
       "family": "PEÇA",
-      "obtentionType": "Comprado",
+      "obtentionType": "#REF!",
       "unit": "UN",
       "stock": 0,
       "stockMax": 0,
@@ -52110,7 +52054,7 @@
       "description": "CHAPA INFERIOR BRAÇO PARA SUPORTE GANCHO - 16.40.016",
       "analyst": "KELEN",
       "family": "PEÇA",
-      "obtentionType": "Comprado",
+      "obtentionType": "#REF!",
       "unit": "UN",
       "stock": 0,
       "stockMax": 0,
@@ -52396,7 +52340,7 @@
     {
       "code": "01.15.03.0000000019",
       "description": "GUINCHO ELETRICO 12V - CAPACIDADE 13.000 LIBRAS (5.896 KG)",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -52492,7 +52436,7 @@
     {
       "code": "01.09.03.0000000052",
       "description": "ADESIVO EM VINIL ESCADA 500KV 150 X 600MM - 500KV",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -52588,7 +52532,7 @@
     {
       "code": "02.03.03.0000080778",
       "description": "ENGRENAGEM ARTICULAÇAO",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -52732,7 +52676,7 @@
     {
       "code": "01.02.10.0000000035",
       "description": "VEDA ROSCA JUNTA LIQUIDA SEMI SECATIVA (REF: 1453)",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -53659,7 +53603,7 @@
     {
       "code": "02.03.03.0000068178",
       "description": "CHAVETA DO COMANDO SUPERIOR DO SISTEMA MANUAL",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -53755,7 +53699,7 @@
     {
       "code": "02.03.03.0000068179",
       "description": "CHAVETA RETA EIXO SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -68695,7 +68639,7 @@
     {
       "code": "02.03.03.0000064983",
       "description": "ENGRENAGEM DE ARTICULAÇAO DA CESTA",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -77971,7 +77915,7 @@
     {
       "code": "02.03.05.0000000014",
       "description": "CREMALHEIRA EM AÇO TREFILADO -  Ø76,2 × 835 MM - NX21.505T",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -80725,7 +80669,7 @@
     {
       "code": "01.07.05.0000000003",
       "description": "TUBO DE NYLON 16 X 12MM (ROLO DE 50M)",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "PNEUMATICA",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -80965,7 +80909,7 @@
     {
       "code": "01.07.05.0000000002",
       "description": "TUBO DE NYLON 10 X 7MM (ROLO DE 50M)",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "PNEUMATICA",
       "obtentionType": "Comprado",
       "unit": "MT",
@@ -81013,7 +80957,7 @@
     {
       "code": "01.07.05.0000000004",
       "description": "TUBO DE NYLON 12 X 9MM PRETO (ROLO DE 50M) - J844",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "PNEUMATICA",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -82534,7 +82478,7 @@
     {
       "code": "02.02.01.0000068385",
       "description": "CONJUNTO TUBO INTERNO DA SAPATA SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -82582,7 +82526,7 @@
     {
       "code": "02.02.01.0000068386",
       "description": "CONJUNTO BASE DA SAPATA SKYCITY",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -83043,7 +82987,7 @@
     {
       "code": "01.02.11.0000000059",
       "description": "ABRAÇADEIRA MANGOTE 7/8\" FITA 20MM AÇO CARBONO ZINCADO BRANCO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -84817,7 +84761,7 @@
     {
       "code": "02.02.01.0000077108",
       "description": "CONJUNTO DE ESTRUTURA SKYCITY 10 L",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -101528,7 +101472,7 @@
     {
       "code": "01.15.02.0000000058",
       "description": "INCLINOMETRO SEM ADESIVO 127 X 51 X 15MM",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -101864,7 +101808,7 @@
     {
       "code": "01.09.04.0000000007",
       "description": "PLACA DE ALUMINIO DE IDENTIFICAÇAO DO EQUIPAMENTO SKYCITY - 130 X 150 X 0,5MM CANTOS RETOS",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "IDENTIFICAÇÃO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -104097,7 +104041,7 @@
     {
       "code": "02.03.03.0000074706",
       "description": "PINO DA ARTICULAÇAO DO CILINDRO SKYCITY 10L / 10 HDOC",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -106047,54 +105991,6 @@
       "code": "02.01.01.0000072553",
       "description": "CHAPA DA ARTICULAÇAO DO SUPORTE DO CILINDRO",
       "analyst": "PEDRO",
-      "family": "PEÇA",
-      "obtentionType": "Comprado",
-      "unit": "UN",
-      "stock": 0,
-      "stockMax": 0,
-      "stockValue": 0,
-      "safety": 0,
-      "orders": {
-        "PED 06/2026": 0,
-        "PED 07/2026": 0,
-        "PED 08/2026": 0,
-        "PED 09/2026": 0,
-        "PED 10/2026": 0,
-        "PED 11/2026": 0,
-        "PED 12/2026": 0,
-        "PED 01/2027": 0,
-        "PED 02/2027": 0,
-        "PED 03/2027": 0,
-        "PED 04/2027": 0,
-        "PED 05/2027": 0,
-        "PED 06/2027": 0,
-        "PED 07/2027": 0,
-        "PED 08/2027": 0,
-        "PED 09/2027": 0,
-        "PED 10/2027": 0,
-        "PED 11/2027": 0,
-        "PED 12/2027": 0
-      },
-      "demands": {
-        "DEM 10/2026": 0,
-        "DEM 11/2026": 0,
-        "DEM 12/2026": 0,
-        "DEM 01/2026": 0,
-        "DEM 02/2026": 0,
-        "DEM 03/2027": 0
-      },
-      "colocarSC": {
-        "DEM 10/2026": 0,
-        "DEM 11/2026": 0,
-        "DEM 12/2026": 0,
-        "DEM 01/2026": 0
-      },
-      "obtention": []
-    },
-    {
-      "code": "02.01.01.0000071837",
-      "description": "CARCAÇA DO COMANDO 10 HDOC",
-      "analyst": "BRUNO",
       "family": "PEÇA",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -131005,7 +130901,7 @@
     {
       "code": "01.15.02.0000000109",
       "description": "MANOMETRO DE SATURAÇAO INDICADOR VISUAL - ESCALA 0-4 BAR (60 PSI) 1/8\" NPT",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -131053,7 +130949,7 @@
     {
       "code": "01.15.02.0000000046",
       "description": "MANOMETRO VERTICAL 0-400 BAR 6000 PSI - 1/4 BSP",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "ACESSORIOS",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134060,7 +133956,7 @@
     {
       "code": "01.02.11.0000000081",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - VERMELHO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134108,7 +134004,7 @@
     {
       "code": "01.02.11.0000000082",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - LARANJA",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134156,7 +134052,7 @@
     {
       "code": "01.02.11.0000000074",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - AMARELO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134204,7 +134100,7 @@
     {
       "code": "01.02.11.0000000080",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - VERDE",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134252,7 +134148,7 @@
     {
       "code": "01.02.11.0000000075",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - AZUL",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134300,7 +134196,7 @@
     {
       "code": "01.02.11.0000000076",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - BRANCO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134348,7 +134244,7 @@
     {
       "code": "01.02.11.0000000083",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - PRETO",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -134396,7 +134292,7 @@
     {
       "code": "01.02.11.0000000078",
       "description": "ABRAÇADEIRA DE NYLON PARA LACRE (FITA HELLERMANN) 2,5 X 100 - LILAS",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -167518,7 +167414,7 @@
       "description": "PLACA ANTI-CONTACTO ANTERIOR - 30.48.23.065",
       "analyst": "PEDRO",
       "family": "CONJUNTO",
-      "obtentionType": "Fabricado",
+      "obtentionType": "Comprado",
       "unit": "UN",
       "stock": 16,
       "stockMax": 0,
@@ -182385,7 +182281,7 @@
       "description": "REFORCO INFERIR DA COLUNA INTERNA",
       "analyst": "PEDRO",
       "family": "PEÇA",
-      "obtentionType": "Fabricado",
+      "obtentionType": "Comprado",
       "unit": "UN",
       "stock": 0,
       "stockMax": 0,
@@ -199105,7 +199001,7 @@
     {
       "code": "02.02.02.0000082541",
       "description": "LANÇA SUPERIOR - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -199432,7 +199328,7 @@
     {
       "code": "02.02.01.0000083441",
       "description": "PINO FIX. CRUZETA EXTERNA - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -199730,7 +199626,7 @@
     {
       "code": "02.02.01.0000086617",
       "description": "PINO ARTIC. LANÇAS - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -200235,7 +200131,7 @@
     {
       "code": "02.02.01.0000086624",
       "description": "PINO FIXAÇAO CILINDROS - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -200312,7 +200208,7 @@
     {
       "code": "02.02.01.0000086618",
       "description": "PINO ARTIC. LANÇAS - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -200582,7 +200478,7 @@
     {
       "code": "02.02.01.0000086369",
       "description": "PINO ARTICULAÇAO LANÇAS - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -201022,7 +200918,7 @@
     {
       "code": "02.02.01.0000085339",
       "description": "CONJUNTO PINO TOMBAMENTO CESTO",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Fabricado",
       "unit": "UN",
@@ -211489,7 +211385,7 @@
     {
       "code": "02.01.01.0000086298",
       "description": "FIXAÇAO INFERIOR",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "PEÇA",
       "obtentionType": "#REF!",
       "unit": "UN",
@@ -239596,7 +239492,7 @@
     {
       "code": "02.03.05.0000085024",
       "description": "PINHÃO DO 25.5 - 30.5 T",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "SOBRE CHASSI BASE",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -250736,7 +250632,7 @@
     {
       "code": "02.03.05.0000085030",
       "description": "PINHÃO DO 21T",
-      "analyst": "BRUNO",
+      "analyst": "KELEN",
       "family": "SOBRE CHASSI BASE",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -251408,7 +251304,7 @@
     {
       "code": "02.03.05.0000085031",
       "description": "BASTÃO DE ACIONAMENTO DA VÁLVULA",
-      "analyst": "BRUNO",
+      "analyst": "PEDRO",
       "family": "SOBRE CHASSI BASE",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -270251,7 +270147,7 @@
       "description": "BASE APOIO SUPORTE CESTO",
       "analyst": "PEDRO",
       "family": "PEÇA",
-      "obtentionType": "Fabricado",
+      "obtentionType": "Comprado",
       "unit": "UN",
       "stock": 134,
       "stockMax": 0,
@@ -270544,7 +270440,7 @@
       "description": "PROTEÇÃO DO TUBO EXTERNO DA SAPATA",
       "analyst": "PEDRO",
       "family": "PEÇA",
-      "obtentionType": "Fabricado",
+      "obtentionType": "Comprado",
       "unit": "UN",
       "stock": 0,
       "stockMax": 0,
@@ -271936,7 +271832,7 @@
     {
       "code": "02.01.03.0000078184",
       "description": "PLACA DESLIZE INFERIOR BRAÇO INTERNO 13AT",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "PEÇA",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -274392,7 +274288,7 @@
     {
       "code": "02.02.01.0000078129",
       "description": "PINO CILINDRO BRAÇO SUPERIOR - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "#REF!",
       "unit": "UN",
@@ -274462,7 +274358,7 @@
     {
       "code": "02.02.01.0000078131",
       "description": "PINO BRAÇO INFERIOR - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "#REF!",
       "unit": "UN",
@@ -274539,7 +274435,7 @@
     {
       "code": "02.02.01.0000078132",
       "description": "PINO FRONTAL ARTICULAÇÃO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "#REF!",
       "unit": "UN",
@@ -274609,7 +274505,7 @@
     {
       "code": "02.02.01.0000078133",
       "description": "PINO BRAÇO SUPERIOR / LINK - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -274693,7 +274589,7 @@
     {
       "code": "02.02.01.0000078134",
       "description": "PINO TRASEIRO ARTICULAÇÃO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -274763,7 +274659,7 @@
     {
       "code": "02.02.01.0000078135",
       "description": "PINO BASE EXTENSÃO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -274847,7 +274743,7 @@
     {
       "code": "02.02.01.0000078136",
       "description": "PINO ARTICULAÇÃO CAÇAMBA - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "#REF!",
       "unit": "UN",
@@ -275001,7 +274897,7 @@
     {
       "code": "02.02.01.0000078138",
       "description": "PINO ARTICULAÇÃO TORRE - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "#REF!",
       "unit": "UN",
@@ -275085,7 +274981,7 @@
     {
       "code": "02.02.01.0000078583",
       "description": "PINO CILINDRO BRAÇO SUPERIOR - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -275330,7 +275226,7 @@
     {
       "code": "02.02.01.0000080644",
       "description": "VARAO AÇO NIVELAMENTO COMPR. 1100 MM - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -275393,7 +275289,7 @@
     {
       "code": "02.02.01.0000080813",
       "description": "PINO BASCULAMENTO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -275818,7 +275714,7 @@
     {
       "code": "02.02.01.0000082263",
       "description": "PINO FIXAÇAO CILINDROS - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -275993,7 +275889,7 @@
     {
       "code": "02.02.01.0000083442",
       "description": "PINO ARTICULAÇAO BRAÇO INF. - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -276105,7 +276001,7 @@
     {
       "code": "02.02.01.0000083444",
       "description": "PINO ARTICULAÇAO BASE - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -276238,7 +276134,7 @@
     {
       "code": "02.02.01.0000085281",
       "description": "PINO ENGRENAGEM APOIO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -276440,7 +276336,7 @@
     {
       "code": "02.02.01.0000086243",
       "description": "TORRE BASE COM BASCULAMENTO HIDRAULICO - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -276850,7 +276746,7 @@
     {
       "code": "02.02.02.0000082242",
       "description": "LANÇA SUPERIOR - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -277002,7 +276898,7 @@
     {
       "code": "02.02.03.0000080634",
       "description": "VARAO ISOLADO NIVELAMENTO COMPR. 4205 MM - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -277050,7 +276946,7 @@
     {
       "code": "02.02.03.0000080638",
       "description": "VARAO ISOLADO NIVELAMENTO COMPR. 3505 MM - AS",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "CONJUNTO",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -279305,7 +279201,7 @@
     {
       "code": "02.03.02.0000085089",
       "description": "ESPAÇADOR ENGRENAGEM CESTO",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -279627,7 +279523,7 @@
     {
       "code": "02.03.02.0000085191",
       "description": "BUCHA ARTICULACAO COMANDO SUPERIOR DIAM. 38 X 89",
-      "analyst": "BRUNO",
+      "analyst": "GABRIEL",
       "family": "USINAGEM",
       "obtentionType": "Comprado",
       "unit": "UN",
