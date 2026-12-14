@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-11-12-2026 (1).xlsm",
-  "generatedAt": "2026-12-11",
+  "sourceFile": "Cópia de EXPLOSAO-14-12-2026.xlsm",
+  "generatedAt": "2026-12-14",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -45,7 +45,7 @@
         {
           "code": "02.03.01.0000069405",
           "description": "PINO DE ARTICULAÇAO DO CILINDRO SKYRITZ 10L",
-          "nextStock": 75,
+          "nextStock": 74,
           "quantityPerMachine": 1,
           "calferStock": 2,
           "row": 8
@@ -53,7 +53,7 @@
         {
           "code": "01.01.14.0000071344",
           "description": "BUCHA AUTOLUBRIFICANTE 30 X 34 X 30MM",
-          "nextStock": 994,
+          "nextStock": 990,
           "quantityPerMachine": 12,
           "calferStock": 76,
           "row": 9
@@ -99,7 +99,7 @@
         {
           "code": "02.03.01.0000069578",
           "description": "PINO OLHAL COM FURO DE 10 MM POR 65 MM",
-          "nextStock": 1067,
+          "nextStock": 1062,
           "quantityPerMachine": 13,
           "calferStock": 20,
           "row": 16
@@ -115,7 +115,7 @@
         {
           "code": "01.02.02.0000000010",
           "description": "ARRUELA LISA MEDIA M10 X 21 X 2,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 5500,
+          "nextStock": 4500,
           "quantityPerMachine": 13,
           "calferStock": 0,
           "row": 18
@@ -123,7 +123,7 @@
         {
           "code": "01.02.03.0000000044",
           "description": "PORCA SEXTAVADA AUTO TRAVANTE BAIXA M24 X 2,00MM CLASSE 8 ZINCADO BRANCO DIN 985",
-          "nextStock": 3961,
+          "nextStock": 5067,
           "quantityPerMachine": 1,
           "calferStock": 65,
           "row": 19
@@ -201,7 +201,7 @@
         {
           "code": "01.01.14.0000000048",
           "description": "BUCHA AUTOLUBRIFICANTE 40 X 44 X 30 MM",
-          "nextStock": 3128,
+          "nextStock": 3110,
           "quantityPerMachine": 6,
           "calferStock": 450,
           "row": 30
@@ -233,7 +233,7 @@
         {
           "code": "01.02.02.0000000010",
           "description": "ARRA 1/2\" MÉDIA M10 X 21 X 28 DIN 125 A",
-          "nextStock": 5500,
+          "nextStock": 4500,
           "quantityPerMachine": 5,
           "calferStock": 0,
           "row": 34
@@ -305,7 +305,7 @@
         {
           "code": "02.03.02.0000083460",
           "description": "ENGRENAGEM ARTICULAÇÃO LANÇAS",
-          "nextStock": 274,
+          "nextStock": 474,
           "quantityPerMachine": 1,
           "calferStock": 88,
           "row": 43
@@ -353,7 +353,7 @@
         {
           "code": "01.01.14.0000000052",
           "description": "BUCHA AUTOLUBRIFICANTE SEM FLANGE 25,4 X 28 X 12,7 - GS1-1618-08",
-          "nextStock": 1944,
+          "nextStock": 1932,
           "quantityPerMachine": 1,
           "calferStock": 164,
           "row": 49
@@ -399,7 +399,7 @@
         {
           "code": "01.02.02.0000000010",
           "description": "ARRUELA LISA MEDIA M10 X 21 X 2,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 5500,
+          "nextStock": 4500,
           "quantityPerMachine": 5,
           "calferStock": 0,
           "row": 56
@@ -431,7 +431,7 @@
         {
           "code": "01.01.14.0000000048",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 40 X 44 X 30",
-          "nextStock": 3128,
+          "nextStock": 3110,
           "quantityPerMachine": 6,
           "calferStock": 450,
           "row": 60
@@ -439,7 +439,7 @@
         {
           "code": "02.03.02.0000083460",
           "description": "ENGRENAGEM ARTICULAÇÃO LANÇAS",
-          "nextStock": 274,
+          "nextStock": 474,
           "quantityPerMachine": 1,
           "calferStock": 88,
           "row": 61
@@ -479,7 +479,7 @@
         {
           "code": "01.01.14.0000000052",
           "description": "BUCHA AUTOLUBRIFICANTE LISA 25,4 X 28 X 12,7",
-          "nextStock": 1944,
+          "nextStock": 1932,
           "quantityPerMachine": 1,
           "calferStock": 164,
           "row": 66
@@ -562,7 +562,7 @@
       "models": [
         "10L"
       ],
-      "nextStock": 75,
+      "nextStock": 74,
       "calferStock": 2
     },
     {
@@ -571,7 +571,7 @@
       "models": [
         "10L"
       ],
-      "nextStock": 994,
+      "nextStock": 990,
       "calferStock": 76
     },
     {
@@ -618,7 +618,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 1067,
+      "nextStock": 1062,
       "calferStock": 20
     },
     {
@@ -638,7 +638,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 5500,
+      "nextStock": 4500,
       "calferStock": 0
     },
     {
@@ -647,7 +647,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 3961,
+      "nextStock": 5067,
       "calferStock": 65
     },
     {
@@ -721,7 +721,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 3128,
+      "nextStock": 3110,
       "calferStock": 450
     },
     {
@@ -835,7 +835,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 274,
+      "nextStock": 474,
       "calferStock": 88
     },
     {
@@ -893,7 +893,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 1944,
+      "nextStock": 1932,
       "calferStock": 164
     },
     {

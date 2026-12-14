@@ -1,7 +1,7 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-11-12-2026 (1).xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-14-12-2026.xlsm",
   "sourceSheet": "cilindros",
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-14",
   "models": [
     "18LDDI",
     "13",
@@ -118,7 +118,7 @@
       "code": "01.01.10.0000074194",
       "description": "CILINDRO HIDRAULICO INFERIOR 10L",
       "unit": "UN",
-      "stock": 62,
+      "stock": 61,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
@@ -237,7 +237,7 @@
       "code": "01.01.10.0000083471",
       "description": "CILINDRO HIDRAULICO INFERIOR 15LDDI",
       "unit": "UN",
-      "stock": 13,
+      "stock": 10,
       "modelNeeds": {
         "18LDDI": 0,
         "13": 0,
