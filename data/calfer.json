@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-15-12-2026.xlsm",
-  "generatedAt": "2026-12-15",
+  "sourceFile": "Cópia de EXPLOSAO-16-12-2026.xlsm",
+  "generatedAt": "2026-12-16",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -75,7 +75,7 @@
         {
           "code": "02.01.03.0000071287",
           "description": "TUBO SEÇÃO QUADRADA PULTRUDADO",
-          "nextStock": 19,
+          "nextStock": 10,
           "quantityPerMachine": 1,
           "calferStock": 0,
           "row": 13
@@ -91,7 +91,7 @@
         {
           "code": "01.01.14.0000000046",
           "description": "BUCHA AUTOLUBRIFICANTE COM FLANGE 20 X 23 X 21,5",
-          "nextStock": 1570,
+          "nextStock": 1470,
           "quantityPerMachine": 8,
           "calferStock": 437,
           "row": 15
@@ -99,7 +99,7 @@
         {
           "code": "02.03.01.0000069578",
           "description": "PINO OLHAL COM FURO DE 10 MM POR 65 MM",
-          "nextStock": 1062,
+          "nextStock": 1100,
           "quantityPerMachine": 13,
           "calferStock": 20,
           "row": 16
@@ -147,7 +147,7 @@
         {
           "code": "02.03.01.0000084348",
           "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
-          "nextStock": 158,
+          "nextStock": 301,
           "quantityPerMachine": 2,
           "calferStock": 7,
           "row": 22
@@ -155,7 +155,7 @@
         {
           "code": "02.03.01.0000084349",
           "description": "PINO BASTAO TENSOR SUPERIOR E ARTICULACAO",
-          "nextStock": 268,
+          "nextStock": 513,
           "quantityPerMachine": 2,
           "calferStock": 38,
           "row": 23
@@ -163,7 +163,7 @@
         {
           "code": "02.03.01.0000084356",
           "description": "PINO BASTAO TENSOR E ARTICULACAO",
-          "nextStock": 75,
+          "nextStock": 350,
           "quantityPerMachine": 2,
           "calferStock": 6,
           "row": 24
@@ -289,7 +289,7 @@
         {
           "code": "04.02.01.0000000107",
           "description": "ADESIVO PU 55 PARA-BRISA SACHE 600ML",
-          "nextStock": 803,
+          "nextStock": 778,
           "quantityPerMachine": 1.5,
           "calferStock": 58,
           "row": 41
@@ -589,7 +589,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 19,
+      "nextStock": 10,
       "calferStock": 0
     },
     {
@@ -609,7 +609,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 1570,
+      "nextStock": 1470,
       "calferStock": 437
     },
     {
@@ -618,7 +618,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 1062,
+      "nextStock": 1100,
       "calferStock": 20
     },
     {
@@ -675,7 +675,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 158,
+      "nextStock": 301,
       "calferStock": 7
     },
     {
@@ -684,7 +684,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 268,
+      "nextStock": 513,
       "calferStock": 38
     },
     {
@@ -693,7 +693,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 75,
+      "nextStock": 350,
       "calferStock": 6
     },
     {
@@ -816,7 +816,7 @@
       "models": [
         "13LDI"
       ],
-      "nextStock": 803,
+      "nextStock": 778,
       "calferStock": 58
     },
     {
