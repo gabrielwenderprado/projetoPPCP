@@ -1,6 +1,6 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-16-12-2026.xlsm",
-  "generatedAt": "2026-12-16",
+  "sourceFile": "Cópia de EXPLOSAO-17-12-2026.xlsm",
+  "generatedAt": "2026-12-17",
   "sourceSheets": {
     "calfer": "calfer"
   },
@@ -13,7 +13,7 @@
         {
           "code": "02.01.03.0000069390",
           "description": "FIBRA DO BRAÇO SUPERIOR ISOLADO DO EQUIPAMENTO SKYRITZ 10L",
-          "nextStock": 4,
+          "nextStock": 0,
           "quantityPerMachine": 1,
           "calferStock": 15,
           "row": 4
@@ -67,7 +67,7 @@
         {
           "code": "02.01.03.0000085070",
           "description": "TUBO FIBRA BRAÇO SUPERIOR SKYCITY 10",
-          "nextStock": 12,
+          "nextStock": 2,
           "quantityPerMachine": 1,
           "calferStock": 34,
           "row": 12
@@ -75,7 +75,7 @@
         {
           "code": "02.01.03.0000071287",
           "description": "TUBO SEÇÃO QUADRADA PULTRUDADO",
-          "nextStock": 10,
+          "nextStock": 0,
           "quantityPerMachine": 1,
           "calferStock": 0,
           "row": 13
@@ -249,7 +249,7 @@
         {
           "code": "01.02.02.0000000006",
           "description": "ARRA ALLEN MÉDIA M30 X 56 X 48 DIN 125 A",
-          "nextStock": 945,
+          "nextStock": 745,
           "quantityPerMachine": 1,
           "calferStock": 80,
           "row": 36
@@ -391,7 +391,7 @@
         {
           "code": "01.02.02.0000000006",
           "description": "ARRUELA LISA MEDIA M30 X 56 X 4,00MM ZINCADO BRANCO DIN 125 A",
-          "nextStock": 945,
+          "nextStock": 745,
           "quantityPerMachine": 1,
           "calferStock": 50,
           "row": 55
@@ -526,7 +526,7 @@
       "models": [
         "10L"
       ],
-      "nextStock": 4,
+      "nextStock": 0,
       "calferStock": 15
     },
     {
@@ -580,7 +580,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 12,
+      "nextStock": 2,
       "calferStock": 34
     },
     {
@@ -589,7 +589,7 @@
       "models": [
         "10S"
       ],
-      "nextStock": 10,
+      "nextStock": 0,
       "calferStock": 0
     },
     {
@@ -770,7 +770,7 @@
         "13LDI",
         "10HDOC"
       ],
-      "nextStock": 945,
+      "nextStock": 745,
       "calferStock": 50
     },
     {
