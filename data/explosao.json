@@ -1,5 +1,5 @@
 {
-  "sourceFile": "Cópia de EXPLOSAO-17-12-2026.xlsm",
+  "sourceFile": "Cópia de EXPLOSAO-17-12-2026 (1).xlsm",
   "generatedAt": "2026-12-17",
   "items": [
     {
@@ -79992,7 +79992,7 @@
     {
       "code": "01.02.03.0000000004",
       "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
-      "analyst": "KELEN",
+      "analyst": "PEDRO",
       "family": "FIXADOR",
       "obtentionType": "Comprado",
       "unit": "UN",
@@ -80024,8 +80024,8 @@
       "demands": {
         "DEM 10/2026": 0,
         "DEM 11/2026": 0,
-        "DEM 12/2026": 0,
-        "DEM 01/2026": 0,
+        "DEM 12/2026": 20,
+        "DEM 01/2026": 180,
         "DEM 02/2026": 0,
         "DEM 03/2027": 0
       },
@@ -80033,7 +80033,7 @@
         "DEM 10/2026": 0,
         "DEM 11/2026": 0,
         "DEM 12/2026": 0,
-        "DEM 01/2026": 0
+        "DEM 01/2026": -180
       },
       "obtention": []
     },
@@ -296329,6 +296329,13 @@
         "quantity": 20,
         "stock": 24000,
         "demand": 0
+      },
+      {
+        "code": "01.02.03.0000000004",
+        "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
+        "quantity": 20,
+        "stock": 104,
+        "demand": 0
       }
     ],
     "13AT": [
@@ -297800,6 +297807,13 @@
         "description": "PARAFUSO SEXTAVADO 3/8 X 1.1/2\" UNC-16 GR.5 ROSCA INTEI",
         "quantity": 8,
         "stock": 24000,
+        "demand": 0
+      },
+      {
+        "code": "01.02.03.0000000004",
+        "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
+        "quantity": 20,
+        "stock": 104,
         "demand": 0
       }
     ],
@@ -299370,6 +299384,13 @@
         "description": "PARAFUSO SEXTAVADO 3/8 X 1.1/2\" UNC-16 GR.5 ROSCA INTEI",
         "quantity": 20,
         "stock": 24000,
+        "demand": 0
+      },
+      {
+        "code": "01.02.03.0000000004",
+        "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
+        "quantity": 20,
+        "stock": 104,
         "demand": 0
       }
     ],
@@ -300947,6 +300968,13 @@
         "description": "PARAFUSO SEXTAVADO 3/8 X 1.1/2\" UNC-16 GR.5 ROSCA INTEI",
         "quantity": 20,
         "stock": 24000,
+        "demand": 0
+      },
+      {
+        "code": "01.02.03.0000000004",
+        "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
+        "quantity": 20,
+        "stock": 104,
         "demand": 0
       }
     ],
@@ -321573,6 +321601,13 @@
         "quantity": 2,
         "stock": 48,
         "demand": 0
+      },
+      {
+        "code": "01.02.03.0000000004",
+        "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
+        "quantity": 20,
+        "stock": 104,
+        "demand": 0
       }
     ],
     "10HDOC": [
@@ -322848,6 +322883,13 @@
         "description": "PARAFUSO SEXTAVADO 3/8 X 1.1/2\" UNC-16 GR.5 ROSCA INTEI",
         "quantity": 20,
         "stock": 24000,
+        "demand": 0
+      },
+      {
+        "code": "01.02.03.0000000004",
+        "description": "PORCA SEXTAVADA AUTO TRAVANTE ALTA 5/8\" 11-UNC ZINCADO BRANCO IFI 100 DIN 982",
+        "quantity": 20,
+        "stock": 104,
         "demand": 0
       }
     ],
