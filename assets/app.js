@@ -3431,13 +3431,7 @@ function startAuthentication() {
     $('#login-error').textContent = '';
      alert(`Bem-vindo, ${user.name}! 👋
 
-O sistema será carregado em instantes. Pedimos atenção às informações apresentadas, pois esta plataforma ainda está em fase de testes e alguns dados podem sofrer ajustes.
-
-Nossa equipe de analistas está realizando um duplo check das informações, buscando identificar possíveis inconsistências e garantir cada vez mais a confiabilidade dos dados.
-
-Caso identifique alguma informação incorreta, agradecemos pela compreensão e colaboração. Estamos trabalhando continuamente para aprimorar o sistema.
-
-Obrigado!.`);
+`);
     showSplashThenDashboard(user);
   };
 }
